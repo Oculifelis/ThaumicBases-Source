@@ -34,17 +34,37 @@
       "amount": 6
     }
   ],
-  "catalyst": "thaumaturge:log_greatwood",
+  "catalyst": {
+    "item": "thaumaturge:log_greatwood"
+  },
   "components": [
-    "minecraft:note_block",
-    "thaumaturge:arcane_ear",
-    "minecraft:string",
-    "minecraft:note_block",
-    "minecraft:ghast_tear",
-    "thaumaturge:liquid_death_bucket",
-    "minecraft:nether_wart",
-    "minecraft:fermented_spider_eye",
-    "minecraft:ender_pearl"
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:arcane_ear"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "thaumaturge:liquid_death_bucket"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
   ],
   "instability": 5,
   "research": {

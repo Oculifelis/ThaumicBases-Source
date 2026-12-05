@@ -15,9 +15,15 @@
     }
   ],
   "key": {
-    "#": "thaumaturge:ingot_thaumium",
-    "@": "thaumaturge:smelter_basic",
-    "$": "thaumaturge:bellows"
+    "#": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "@": {
+      "item": "thaumaturge:smelter_basic"
+    },
+    "$": {
+      "item": "thaumaturge:bellows"
+    }
   },
   "pattern": [
     "# #",

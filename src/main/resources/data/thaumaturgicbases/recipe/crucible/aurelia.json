@@ -20,7 +20,9 @@
       "amount": 2
     }
   ],
-  "catalyst": "minecraft:pink_tulip",
+  "catalyst": {
+    "item": "minecraft:pink_tulip"
+  },
   "research": {
     "entry": "thaumaturgicbases:aurelia"
   },

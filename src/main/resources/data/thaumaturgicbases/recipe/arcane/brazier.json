@@ -11,9 +11,15 @@
     }
   ],
   "key": {
-    "S": "thaumaturge:slab_arcane_stone",
-    "C": "#minecraft:coals",
-    "V": "thaumaturge:stone_arcane"
+    "S": {
+      "item": "thaumaturge:slab_arcane_stone"
+    },
+    "C": {
+      "tag": "minecraft:coals"
+    },
+    "V": {
+      "item": "thaumaturge:stone_arcane"
+    }
   },
   "pattern": [
     "SCS",

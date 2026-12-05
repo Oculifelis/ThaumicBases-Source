@@ -20,16 +20,34 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturgicbases:greatwood_pipe",
+  "catalyst": {
+    "item": "thaumaturgicbases:greatwood_pipe"
+  },
   "components": [
-    "thaumaturge:salis_mundus",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:plank_silverwood",
-    "thaumaturge:plank_silverwood",
-    "thaumaturge:plank_silverwood",
-    "thaumaturge:plank_silverwood",
-    "thaumaturge:shimmerleaf"
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    }
   ],
   "instability": 4,
   "research": {

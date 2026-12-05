@@ -2,9 +2,15 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "C": "thaumaturge:wand_cap_gold",
-    "I": "#c:ingots/gold",
-    "N": "#c:nuggets/gold"
+    "C": {
+      "item": "thaumaturge:wand_cap_gold"
+    },
+    "I": {
+      "tag": "c:ingots/gold"
+    },
+    "N": {
+      "tag": "c:nuggets/gold"
+    }
   },
   "pattern": [
     "CIC",
@@ -21,11 +27,7 @@
         "rod": "thaumaturgicbases:bracelet_gold",
         "sceptre": false
       },
-      "minecraft:custom_model_data": {
-        "strings": [
-          "gold"
-        ]
-      }
+      "minecraft:custom_model_data": 2
     }
   },
   "vis": 5

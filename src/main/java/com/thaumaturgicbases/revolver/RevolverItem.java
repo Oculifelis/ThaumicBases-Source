@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.revolver;
 
+import net.minecraft.world.InteractionResultHolder;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -12,7 +13,6 @@ import com.thaumaturgicbases.revolver.TBRevolver.Level;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -20,7 +20,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +38,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 
 /**
@@ -141,37 +140,37 @@ public class RevolverItem extends Item {
         return true;
     }
 
-    public record Applied(Identifier id, RevolverUpgrade upgrade, int level) {
+    public record Applied(ResourceLocation id, RevolverUpgrade upgrade, int level) {
     }
 
     @Override
-    public InteractionResult use(net.minecraft.world.level.Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isShiftKeyDown()) {
             if (player instanceof ServerPlayer sp) {
-                int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().getSelectedSlot() : Inventory.SLOT_OFFHAND;
+                int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().selected : Inventory.SLOT_OFFHAND;
                 sp.openMenu(new SimpleMenuProvider((id, inv, p) -> new AmmoJarMenu(id, inv, slot), stack.getHoverName()), buf -> buf.writeVarInt(slot));
             }
-            return InteractionResult.SUCCESS;
+            return InteractionResultHolder.success(stack);
         }
-        if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+        if (!(level instanceof ServerLevel server)) return InteractionResultHolder.success(stack);
         int shots = stack.getOrDefault(TBRevolver.SHOTS.get(), 0);
-        player.getCooldowns().addCooldown(stack, frame(stack, level.registryAccess()).delay());
+        player.getCooldowns().addCooldown(this, frame(stack, level.registryAccess()).delay());
         float cost = frame(stack, level.registryAccess()).emptyCost();
         if (shots <= 0 && cost <= 0.0F && reloadFromJars(stack, level)) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), TBRevolver.RELOAD.get(), SoundSource.PLAYERS, 1.0F, 2.0F);
-            return InteractionResult.SUCCESS;
+            return InteractionResultHolder.success(stack);
         }
         if (shots <= 0 && !(cost > 0.0F && bleed(server, player, cost))) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), TBRevolver.NO_AMMO.get(), SoundSource.PLAYERS, 1.0F, 2.0F);
-            return InteractionResult.FAIL;
+            return InteractionResultHolder.fail(stack);
         }
         RevolverBullet bullet = new RevolverBullet(server, player, stack);
         server.addFreshEntity(bullet);
         stack.set(TBRevolver.SHOTS.get(), Math.max(0, shots - 1));
         stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), TBRevolver.SHOT.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-        return InteractionResult.SUCCESS;
+        return InteractionResultHolder.consume(stack);
     }
 
     /** Takes a shot out of its shooter. It neither waits for the hurt cooldown nor starts one. */
@@ -179,7 +178,7 @@ public class RevolverItem extends Item {
         if (player.hasInfiniteMaterials()) return true;
         int invulnerable = player.invulnerableTime;
         player.invulnerableTime = 0;
-        boolean hurt = player.hurtServer(level, player.damageSources().magic(), cost);
+        boolean hurt = player.hurt(player.damageSources().magic(), cost);
         player.invulnerableTime = invulnerable;
         return hurt;
     }
@@ -220,8 +219,8 @@ public class RevolverItem extends Item {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
-        if (!stack.isDamaged() || !(entity instanceof LivingEntity)) return;
+    public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level level, Entity entity, int slot, boolean selected) {
+        if (level.isClientSide() || !stack.isDamaged() || !(entity instanceof LivingEntity)) return;
         for (Applied a : upgrades(stack, level.registryAccess())) {
             int interval = a.upgrade().gun().repairInterval();
             if (interval > 0 && entity.tickCount % Math.max(1, interval / a.level()) == 0) stack.setDamageValue(stack.getDamageValue() - 1);
@@ -230,8 +229,8 @@ public class RevolverItem extends Item {
 
     @Override
     @SuppressWarnings("deprecation")
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        out.accept(Component.translatable("item.thaumaturgicbases.revolver.shots", stack.getOrDefault(TBRevolver.SHOTS.get(), 0))
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> out, TooltipFlag flag) {
+        out.add(Component.translatable("item.thaumaturgicbases.revolver.shots", stack.getOrDefault(TBRevolver.SHOTS.get(), 0))
                 .withStyle(ChatFormatting.GRAY));
         for (var c : TBRevolver.SLOT_COMPONENTS.values()) {
             Level l = stack.get(c.get());
@@ -239,7 +238,7 @@ public class RevolverItem extends Item {
             var name = Component.translatable("revolver_upgrade." + l.upgrade().getNamespace() + "." + l.upgrade().getPath());
             boolean frame = c == TBRevolver.SLOT_COMPONENTS.get(TBRevolver.FRAME_SLOT);
             if (!frame) name.append(" ").append(Component.translatable("enchantment.level." + l.level()));
-            out.accept(name.withStyle(frame ? ChatFormatting.GOLD : ChatFormatting.DARK_PURPLE));
+            out.add(name.withStyle(frame ? ChatFormatting.GOLD : ChatFormatting.DARK_PURPLE));
         }
     }
 }

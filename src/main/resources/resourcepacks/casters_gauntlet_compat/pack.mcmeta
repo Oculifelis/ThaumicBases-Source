@@ -1,10 +1,10 @@
 {
   "pack": {
     "description": "Thaumic Bases parts for Caster's Gauntlet",
-    "min_format": 84,
-    "max_format": [
-      101,
-      1
+    "pack_format": 34,
+    "supported_formats": [
+      34,
+      48
     ]
   }
 }

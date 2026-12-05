@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "thaumaturgicbases:ender_log"
+    "#": {
+      "item": "thaumaturgicbases:ender_log"
+    }
   },
   "pattern": [
     "##",

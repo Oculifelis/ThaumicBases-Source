@@ -1,13 +1,13 @@
 package com.thaumaturgicbases.block;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntitySmelter;
 import com.thaumaturgicbases.TBDataMaps;
 import com.thaumaturgicbases.TBDevices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /** Remembers the boost of the fuel item it last lit (TB's isFuelAlumentum) and divides the smelt interval by it. */
 public class AdvancedFurnaceBlockEntity extends BlockEntitySmelter {
@@ -21,8 +21,8 @@ public class AdvancedFurnaceBlockEntity extends BlockEntitySmelter {
     /** Called before each smelter tick: while nothing burns, the fuel waiting in the slot decides the next boost. */
     void checkFuel() {
         if (fuelRemaining == 0) {
-            var fuel = itemSlots().getResource(FUEL_SLOT);
-            Integer value = fuel.isEmpty() ? null : fuel.typeHolder().getData(TBDataMaps.FURNACE_FUEL_BOOST);
+            var fuel = itemSlots().getStackInSlot(FUEL_SLOT);
+            Integer value = fuel.isEmpty() ? null : fuel.getItemHolder().getData(TBDataMaps.FURNACE_FUEL_BOOST);
             boost = value == null ? 1 : Math.max(1, value);
         }
     }
@@ -38,14 +38,14 @@ public class AdvancedFurnaceBlockEntity extends BlockEntitySmelter {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput out) {
-        super.saveAdditional(out);
+    protected void saveAdditional(CompoundTag out, HolderLookup.Provider registries) {
+        super.saveAdditional(out, registries);
         out.putInt("FuelBoost", boost);
     }
 
     @Override
-    protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in);
-        boost = in.getIntOr("FuelBoost", 1);
+    protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
+        super.loadAdditional(in, registries);
+        boost = in.contains("FuelBoost") ? in.getInt("FuelBoost") : 1;
     }
 }

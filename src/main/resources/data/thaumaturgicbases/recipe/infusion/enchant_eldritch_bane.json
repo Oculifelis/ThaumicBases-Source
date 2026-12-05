@@ -14,12 +14,22 @@
       "amount": 2
     }
   ],
-  "catalyst": "minecraft:book",
+  "catalyst": {
+    "item": "minecraft:book"
+  },
   "components": [
-    "minecraft:ender_pearl",
-    "minecraft:ender_eye",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 2,
   "research": {

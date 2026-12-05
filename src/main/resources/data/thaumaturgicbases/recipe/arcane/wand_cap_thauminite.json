@@ -27,8 +27,12 @@
     }
   ],
   "key": {
-    "#": "#c:nuggets/thauminite",
-    "@": "thaumaturge:salis_mundus"
+    "#": {
+      "tag": "c:nuggets/thauminite"
+    },
+    "@": {
+      "item": "thaumaturge:salis_mundus"
+    }
   },
   "pattern": [
     "###",

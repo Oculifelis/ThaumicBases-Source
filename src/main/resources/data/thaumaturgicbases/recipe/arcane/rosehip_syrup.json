@@ -8,9 +8,15 @@
   "type": "thaumaturge:arcane_workbench_shapeless",
   "crystals": [],
   "ingredients": [
-    "thaumaturge:phial",
-    "thaumaturgicbases:briar_seedbag",
-    "minecraft:sugar"
+    {
+      "item": "thaumaturge:phial"
+    },
+    {
+      "item": "thaumaturgicbases:briar_seedbag"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
   ],
   "research": {
     "entry": "thaumaturgicbases:briar"

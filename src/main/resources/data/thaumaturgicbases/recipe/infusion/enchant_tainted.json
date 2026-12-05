@@ -6,11 +6,19 @@
       "amount": 4
     }
   ],
-  "catalyst": "minecraft:book",
+  "catalyst": {
+    "item": "minecraft:book"
+  },
   "components": [
-    "thaumaturge:tainted_goo",
-    "thaumaturge:taint_tendril",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "thaumaturge:tainted_goo"
+    },
+    {
+      "item": "thaumaturge:taint_tendril"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 5,
   "research": {

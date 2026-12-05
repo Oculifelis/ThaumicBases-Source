@@ -18,13 +18,25 @@
       "amount": 48
     }
   ],
-  "catalyst": "thaumaturgicbases:thaumic_anvil",
+  "catalyst": {
+    "item": "thaumaturgicbases:thaumic_anvil"
+  },
   "components": [
-    "thaumaturge:metal_void",
-    "thaumaturge:metal_void",
-    "thaumaturge:metal_void",
-    "thaumaturge:metal_void",
-    "thaumaturge:metal_void"
+    {
+      "item": "thaumaturge:metal_void"
+    },
+    {
+      "item": "thaumaturge:metal_void"
+    },
+    {
+      "item": "thaumaturge:metal_void"
+    },
+    {
+      "item": "thaumaturge:metal_void"
+    },
+    {
+      "item": "thaumaturge:metal_void"
+    }
   ],
   "instability": 3,
   "research": {

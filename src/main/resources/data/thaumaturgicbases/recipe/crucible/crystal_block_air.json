@@ -30,7 +30,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "thaumaturge:crystal_aer",
+  "catalyst": {
+    "item": "thaumaturge:crystal_aer"
+  },
   "research": {
     "entry": "thaumaturgicbases:crystal_blocks"
   },

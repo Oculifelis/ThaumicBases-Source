@@ -6,7 +6,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "minecraft:iron_bars",
+  "catalyst": {
+    "item": "minecraft:iron_bars"
+  },
   "research": {
     "entry": "thaumaturgicbases:strong_entropy"
   },

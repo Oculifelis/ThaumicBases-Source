@@ -22,16 +22,34 @@
       "amount": 6
     }
   ],
-  "catalyst": "thaumaturgicbases:wand_rod_void",
+  "catalyst": {
+    "item": "thaumaturgicbases:wand_rod_void"
+  },
   "components": [
-    "thaumaturge:wand_cap_thaumium",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturge:ingot_void",
-    "thaumaturgicbases:crystal_block_mixed",
-    "thaumaturge:wand_cap_thaumium",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturge:ingot_void",
-    "thaumaturgicbases:crystal_block_mixed"
+    {
+      "item": "thaumaturge:wand_cap_thaumium"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_mixed"
+    },
+    {
+      "item": "thaumaturge:wand_cap_thaumium"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_mixed"
+    }
   ],
   "instability": 8,
   "research": {
@@ -45,11 +63,7 @@
         "rod": "thaumaturgicbases:bracelet_void",
         "sceptre": false
       },
-      "minecraft:custom_model_data": {
-        "strings": [
-          "void"
-        ]
-      }
+      "minecraft:custom_model_data": 12
     }
   }
 }

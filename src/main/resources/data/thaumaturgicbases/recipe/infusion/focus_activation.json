@@ -10,12 +10,22 @@
       "amount": 2
     }
   ],
-  "catalyst": "thaumaturge:mirrored_glass",
+  "catalyst": {
+    "item": "thaumaturge:mirrored_glass"
+  },
   "components": [
-    "thaumaturge:curio_knowledge",
-    "thaumaturge:curio_knowledge",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "thaumaturge:curio_knowledge"
+    },
+    {
+      "item": "thaumaturge:curio_knowledge"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 0,
   "research": {
@@ -35,9 +45,7 @@
           ]
         }
       },
-      "minecraft:item_name": {
-        "translate": "item.thaumaturgicbases.focus_activation"
-      }
+      "minecraft:item_name": "{\"translate\":\"item.thaumaturgicbases.focus_activation\"}"
     }
   }
 }

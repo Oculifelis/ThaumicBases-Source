@@ -2,28 +2,28 @@ package com.thaumaturgicbases.client;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.fml.common.asm.enumextension.EnumProxy;
 import net.neoforged.neoforge.client.IArmPoseTransformer;
 
 /** The third-person holds. Revolver: the gun arm straight out along the look, the other arm left at the side. Musket: both arms on it. */
 public final class RevolverPose {
-    public static final EnumProxy<HumanoidModel.ArmPose> PISTOL = new EnumProxy<>(HumanoidModel.ArmPose.class, false, false,
+    public static final EnumProxy<HumanoidModel.ArmPose> PISTOL = new EnumProxy<>(HumanoidModel.ArmPose.class, false,
             (IArmPoseTransformer) RevolverPose::pistol);
 
-    public static final EnumProxy<HumanoidModel.ArmPose> MUSKET = new EnumProxy<>(HumanoidModel.ArmPose.class, true, true,
+    public static final EnumProxy<HumanoidModel.ArmPose> MUSKET = new EnumProxy<>(HumanoidModel.ArmPose.class, true,
             (IArmPoseTransformer) RevolverPose::musket);
 
-    private static void pistol(HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm arm) {
+    private static void pistol(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
         ModelPart a = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
         a.xRot = model.head.xRot - Mth.HALF_PI;
         a.yRot = model.head.yRot + (arm == HumanoidArm.RIGHT ? -0.08F : 0.08F);
         a.zRot = 0.0F;
     }
 
-    private static void musket(HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm arm) {
+    private static void musket(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
         boolean right = arm == HumanoidArm.RIGHT;
         ModelPart grip = right ? model.rightArm : model.leftArm, fore = right ? model.leftArm : model.rightArm;
         float s = right ? 1.0F : -1.0F;

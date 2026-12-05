@@ -8,11 +8,21 @@
   "type": "thaumaturge:arcane_workbench_shapeless",
   "crystals": [],
   "ingredients": [
-    "minecraft:bowl",
-    "#c:rods/wooden",
-    "#minecraft:wooden_slabs",
-    "#minecraft:wooden_slabs",
-    "#minecraft:wooden_slabs"
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    }
   ],
   "research": {
     "entry": "thaumaturgicbases:tobacco"

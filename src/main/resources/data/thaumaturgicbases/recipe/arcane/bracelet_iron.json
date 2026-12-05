@@ -2,9 +2,15 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "C": "thaumaturge:wand_cap_iron",
-    "I": "#c:ingots/iron",
-    "N": "#c:nuggets/iron"
+    "C": {
+      "item": "thaumaturge:wand_cap_iron"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    }
   },
   "pattern": [
     "CIC",
@@ -21,11 +27,7 @@
         "rod": "thaumaturgicbases:bracelet_iron",
         "sceptre": false
       },
-      "minecraft:custom_model_data": {
-        "strings": [
-          "iron"
-        ]
-      }
+      "minecraft:custom_model_data": 1
     }
   },
   "vis": 1

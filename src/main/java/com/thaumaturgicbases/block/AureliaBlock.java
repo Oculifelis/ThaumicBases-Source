@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * TB's Aurelia: opens under a full moon (moon brightness 1) at night with open sky above, and while open sheds petals onto soil up to four
  * blocks away.
  */
-public class AureliaBlock extends VegetationBlock {
+public class AureliaBlock extends BushBlock {
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
     private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 13.6, 12);
 
@@ -32,7 +32,7 @@ public class AureliaBlock extends VegetationBlock {
     }
 
     @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
+    protected MapCodec<? extends BushBlock> codec() {
         return codec;
     }
 
@@ -53,7 +53,7 @@ public class AureliaBlock extends VegetationBlock {
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        boolean open = level.canSeeSky(pos.above()) && level.isDarkOutside() && level.getMoonBrightness(pos) >= 1.0F;
+        boolean open = level.canSeeSky(pos.above()) && level.isNight() && level.getMoonBrightness() >= 1.0F;
         if (open != state.getValue(OPEN)) {
             level.setBlockAndUpdate(pos, state.setValue(OPEN, open));
         }

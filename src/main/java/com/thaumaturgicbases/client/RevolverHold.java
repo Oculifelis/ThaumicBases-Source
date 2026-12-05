@@ -8,11 +8,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
@@ -73,7 +73,7 @@ public final class RevolverHold {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
         ItemStack stack = player.getMainHandItem();
-        int slot = stack.getItem() instanceof RevolverItem ? player.getInventory().getSelectedSlot() : -1;
+        int slot = stack.getItem() instanceof RevolverItem ? player.getInventory().selected : -1;
         int shots = slot < 0 ? 0 : stack.getOrDefault(TBRevolver.SHOTS.get(), 0);
         if (slot >= 0 && slot == lastSlot && shots < lastShots) sinceShot = 0;
         lastSlot = slot;
@@ -127,14 +127,13 @@ public final class RevolverHold {
         pose.translate(0.0F, back / 16.0F, -(FIST_H / 2.0F - depth) / 16.0F);
         boolean right = arm == HumanoidArm.RIGHT;
         pose.translate((right ? 6.0F : -6.0F) / 16.0F, -12.0F / 16.0F, 0.0F);
-        var renderer = Minecraft.getInstance().getEntityRenderDispatcher().getPlayerRenderer(player);
-        var skin = player.getSkin().body().texturePath();
-        SubmitNodeCollector out = event.getSubmitNodeCollector();
+        var renderer = (PlayerRenderer) Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player);
+        MultiBufferSource out = event.getMultiBufferSource();
         int light = event.getPackedLight();
         if (right) {
-            renderer.renderRightHand(pose, out, light, skin, player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE), player);
+            renderer.renderRightHand(pose, out, light, player);
         } else {
-            renderer.renderLeftHand(pose, out, light, skin, player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE), player);
+            renderer.renderLeftHand(pose, out, light, player);
         }
         pose.popPose();
     }

@@ -11,7 +11,7 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
+    "type": "neoforge:components",
     "items": [
       "thaumaturgicbases:revolver",
       "thaumaturgicbases:musket"
@@ -24,13 +24,27 @@
     }
   },
   "components": [
-    "minecraft:arrow",
-    "minecraft:arrow",
-    "minecraft:arrow",
-    "minecraft:diamond_sword",
-    "minecraft:arrow",
-    "minecraft:arrow",
-    "minecraft:arrow"
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "minecraft:diamond_sword"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "minecraft:arrow"
+    }
   ],
   "instability": 12,
   "research": {

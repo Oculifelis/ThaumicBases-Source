@@ -15,7 +15,7 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
+    "type": "neoforge:components",
     "items": [
       "thaumaturgicbases:revolver",
       "thaumaturgicbases:musket"
@@ -28,10 +28,18 @@
     }
   },
   "components": [
-    "minecraft:spider_eye",
-    "minecraft:fermented_spider_eye",
-    "minecraft:spider_eye",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 13,
   "research": {

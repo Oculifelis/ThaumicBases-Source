@@ -5,26 +5,26 @@ import com.thaumaturgicbases.item.UkuleleItem;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.entity.ClientAvatarEntity;
+import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.player.AvatarRenderer;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.world.entity.Avatar;
+import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.PlayerModelPart;
-import net.minecraft.world.entity.player.PlayerModelType;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
-import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
@@ -32,10 +32,10 @@ import org.joml.Vector3f;
 
 /** Draws the ukuleles in hand and the player strumming one, in third and first person. */
 public final class UkuleleClient {
-    private static final Map<PlayerModelType, Arms> ARMS = new EnumMap<>(PlayerModelType.class);
+    private static final Map<PlayerSkin.Model, Arms> ARMS = new EnumMap<>(PlayerSkin.Model.class);
     private static Map<String, UkuleleModel> models = Map.of();
 
-    private record Arms(ModelPart right, ModelPart left) {
+    private record Arms(ModelPart right, ModelPart rightSleeve, ModelPart left, ModelPart leftSleeve) {
     }
 
     private UkuleleClient() {
@@ -45,25 +45,31 @@ public final class UkuleleClient {
         modBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, e -> {
             for (String name : UkuleleModel.names()) e.registerLayerDefinition(UkuleleModel.layer(name), () -> UkuleleModel.create(name));
         });
-        modBus.addListener(RegisterSpecialModelRendererEvent.class, e -> e.register(UkuleleModel.id("ukulele"), UkuleleItemRenderer.Unbaked.CODEC));
-        modBus.addListener(EntityRenderersEvent.AddLayers.class, UkuleleClient::addLayers);
-        modBus.addListener(RegisterRenderStateModifiersEvent.class, e -> e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
+        modBus.addListener(RegisterClientExtensionsEvent.class, e -> e.registerItem(new IClientItemExtensions() {
+            private BlockEntityWithoutLevelRenderer renderer;
+
             @Override
-            public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
-                extract(avatar, state);
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) renderer = new UkuleleItemRenderer();
+                return renderer;
             }
-        }));
+        }, BuiltInRegistries.ITEM.stream().filter(UkuleleItem.class::isInstance).toArray(Item[]::new)));
+        modBus.addListener(EntityRenderersEvent.AddLayers.class, UkuleleClient::addLayers);
         NeoForge.EVENT_BUS.addListener(UkuleleClient::renderHand);
+    }
+
+    static UkuleleModel model(String name) {
+        return models.get(name);
     }
 
     private static void addLayers(EntityRenderersEvent.AddLayers event) {
         EntityModelSet set = event.getEntityModels();
         models = UkuleleModel.bakeAll(set);
-        for (PlayerModelType type : event.getSkins()) {
-            AvatarRenderer<?> player = event.getPlayerRenderer(type);
-            if (player != null) player.addLayer(new UkuleleLayer(player, set));
-            ModelPart root = set.bakeLayer(type == PlayerModelType.SLIM ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER);
-            ARMS.put(type, new Arms(still(root.getChild("right_arm")), still(root.getChild("left_arm"))));
+        for (PlayerSkin.Model type : event.getSkins()) {
+            if (event.getSkin(type) instanceof PlayerRenderer player) player.addLayer(new UkuleleLayer(player));
+            ModelPart root = set.bakeLayer(type == PlayerSkin.Model.SLIM ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER);
+            ARMS.put(type, new Arms(still(root.getChild("right_arm")), still(root.getChild("right_sleeve")),
+                    still(root.getChild("left_arm")), still(root.getChild("left_sleeve"))));
         }
     }
 
@@ -73,53 +79,69 @@ public final class UkuleleClient {
         return arm;
     }
 
-    private static void extract(Avatar avatar, AvatarRenderState state) {
-        UkulelePlaying playing = UkulelePlaying.of(avatar, false, state.partialTick, state.skin.model() == PlayerModelType.SLIM);
-        state.setRenderData(UkulelePlaying.KEY, playing);
+    /** Puts the arms of a playing player on the ukulele, after the game has posed the rest. */
+    public static void pose(PlayerModel<?> model, AbstractClientPlayer player, float partialTick) {
+        UkulelePlaying playing = UkulelePlaying.of(player, partialTick);
         if (playing == null) return;
-        state.rightArmPose = state.leftArmPose = UkuleleArmPose.PLAYING.getValue();
-        state.rightHandItemState.clear();
-        state.leftHandItemState.clear();
-        state.attackTime = 0;
+        model.body.yRot = 0;
+        model.jacket.copyFrom(model.body);
+        set(model.rightArm, model.rightSleeve, playing.pose().right, playing.pose().rightPos, model.crouching);
+        set(model.leftArm, model.leftSleeve, playing.pose().left, playing.pose().leftPos, model.crouching);
+        model.head.xRot += playing.pose().nod;
+        model.hat.copyFrom(model.head);
+    }
+
+    private static void set(ModelPart arm, ModelPart sleeve, Matrix3f rot, Vector3f pos, boolean crouching) {
+        Matrix3f r = new Matrix3f(rot);
+        Vector3f p = new Vector3f(pos);
+        if (crouching) {
+            r.rotateLocalX(0.5F);
+            p.rotateX(0.5F).add(0, 3.2F, 0);
+        }
+        Vector3f e = r.getEulerAnglesZYX(new Vector3f());
+        arm.setPos(p.x, p.y, p.z);
+        arm.setRotation(e.x, e.y, e.z);
+        sleeve.copyFrom(arm);
     }
 
     private static void renderHand(RenderHandEvent event) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || !(player.getUseItem().getItem() instanceof UkuleleItem)) return;
-        PlayerModelType type = player.getSkin().model();
-        UkulelePlaying playing = UkulelePlaying.of(player, true, event.getPartialTick(), type == PlayerModelType.SLIM);
+        PlayerSkin.Model type = player.getSkin().model();
+        UkulelePlaying playing = UkulelePlaying.of(player, true, event.getPartialTick(), type == PlayerSkin.Model.SLIM);
         UkuleleModel model = playing == null ? null : models.get(playing.name());
         if (model == null) return;
         event.setCanceled(true);
         if (event.getHand() != player.getUsedItemHand()) return;
 
         PoseStack stack = event.getPoseStack();
-        SubmitNodeCollector collector = event.getSubmitNodeCollector();
+        MultiBufferSource buffers = event.getMultiBufferSource();
         int light = event.getPackedLight();
-        float rise = 1 - Math.min(1, player.getTicksUsingItem(event.getPartialTick()) / 5);
+        float rise = 1 - Math.min(1, (player.getTicksUsingItem() + event.getPartialTick()) / 5);
         stack.pushPose();
         stack.mulPose(new Quaternionf().rotationZ((float) Math.PI));
         stack.translate(0, (4 + 6 * rise * rise) / 16, 0);
-        model.submit(stack, collector, playing.pose(), light, OverlayTexture.NO_OVERLAY, 0);
+        model.render(stack, buffers, playing.pose(), light, OverlayTexture.NO_OVERLAY);
         if (!player.isInvisible()) {
             Arms arms = ARMS.get(type);
-            RenderType skin = RenderTypes.entityTranslucent(player.getSkin().body().texturePath());
-            arms.right.getChild("right_sleeve").visible = player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE);
-            arms.left.getChild("left_sleeve").visible = player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE);
-            arm(stack, collector, arms.right, playing.pose().right, playing.pose().rightPos, skin, light);
-            arm(stack, collector, arms.left, playing.pose().left, playing.pose().leftPos, skin, light);
+            RenderType skin = RenderType.entityTranslucent(player.getSkin().texture());
+            arms.rightSleeve.visible = player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE);
+            arms.leftSleeve.visible = player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE);
+            arm(stack, buffers, arms.right, arms.rightSleeve, playing.pose().right, playing.pose().rightPos, skin, light);
+            arm(stack, buffers, arms.left, arms.leftSleeve, playing.pose().left, playing.pose().leftPos, skin, light);
         }
         stack.popPose();
     }
 
     /** One arm, drawn longer towards the shoulder so its end never shows on screen. */
-    private static void arm(PoseStack stack, SubmitNodeCollector collector, ModelPart arm, Matrix3f rot, Vector3f pos, RenderType skin, int light) {
+    private static void arm(PoseStack stack, MultiBufferSource buffers, ModelPart arm, ModelPart sleeve, Matrix3f rot, Vector3f pos, RenderType skin, int light) {
         stack.pushPose();
         UkuleleModel.move(stack, rot, pos);
         stack.translate(0, 10 / 16.0F, 0);
         stack.scale(1, 1.45F, 1);
         stack.translate(0, -10 / 16.0F, 0);
-        collector.submitModelPart(arm, stack, skin, light, OverlayTexture.NO_OVERLAY, null);
+        arm.render(stack, buffers.getBuffer(skin), light, OverlayTexture.NO_OVERLAY);
+        sleeve.render(stack, buffers.getBuffer(skin), light, OverlayTexture.NO_OVERLAY);
         stack.popPose();
     }
 }

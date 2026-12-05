@@ -1,5 +1,7 @@
 package com.thaumaturgicbases.block;
 
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.ItemInteractionResult;
 import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -21,7 +23,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
-import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -30,7 +31,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -82,14 +82,14 @@ public class SpikeBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir,
-                                     BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbourState, LevelAccessor level, BlockPos pos,
+                                     BlockPos neighbourPos) {
         return dir == Direction.DOWN && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, level, ticks, pos, dir, neighbourPos, neighbourState, random);
+                : super.updateShape(state, dir, neighbourState, level, pos, neighbourPos);
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean precise) {
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!(level instanceof ServerLevel server)) return;
         Stats stats = state.getBlock().builtInRegistryHolder().getData(TBDataMaps.SPIKE);
         if (stats == null) return;
@@ -100,22 +100,22 @@ public class SpikeBlock extends Block {
         DamageSource source = stats.asPlayer()
                 ? server.damageSources().playerAttack(FakePlayerFactory.get(server, SPIKE_PROFILE))
                 : server.damageSources().cactus();
-        entity.hurtServer(server, source, stats.damage());
+        entity.hurt(source, stats.damage());
         if (!state.getValue(BLOODY) && entity instanceof LivingEntity living && living.isDeadOrDying()) {
             level.setBlock(pos, state.setValue(BLOODY, true), Block.UPDATE_ALL);
         }
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (!state.getValue(BLOODY) || !stack.is(TBBloodyMess.CLEANS_SPIKES)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!state.getValue(BLOODY) || !stack.is(TBBloodyMess.CLEANS_SPIKES)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             stack.consume(1, player);
             player.getInventory().placeItemBackInInventory(new ItemStack(TBBloodyMess.BLOODY_CLOTH.get()));
             level.setBlock(pos, state.setValue(BLOODY, false), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
         }
-        return InteractionResult.SUCCESS;
+        return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 }

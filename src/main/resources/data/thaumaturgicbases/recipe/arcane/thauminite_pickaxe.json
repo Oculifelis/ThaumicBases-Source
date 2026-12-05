@@ -27,8 +27,12 @@
     }
   ],
   "key": {
-    "#": "#c:ingots/thauminite",
-    "|": "#c:rods/wooden"
+    "#": {
+      "tag": "c:ingots/thauminite"
+    },
+    "|": {
+      "tag": "c:rods/wooden"
+    }
   },
   "pattern": [
     "###",

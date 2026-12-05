@@ -8,8 +8,12 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "#": "thaumaturge:plank_greatwood",
-    "@": "thaumaturge:salis_mundus"
+    "#": {
+      "item": "thaumaturge:plank_greatwood"
+    },
+    "@": {
+      "item": "thaumaturge:salis_mundus"
+    }
   },
   "pattern": [
     "#@ ",

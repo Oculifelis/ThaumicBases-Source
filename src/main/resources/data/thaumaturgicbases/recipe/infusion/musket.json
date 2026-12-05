@@ -26,16 +26,34 @@
       "amount": 32
     }
   ],
-  "catalyst": "thaumaturge:metal_thaumium",
+  "catalyst": {
+    "item": "thaumaturge:metal_thaumium"
+  },
   "components": [
-    "minecraft:crossbow",
-    "minecraft:gunpowder",
-    "thaumaturge:log_greatwood",
-    "minecraft:iron_block",
-    "minecraft:gunpowder",
-    "minecraft:fire_charge",
-    "thaumaturge:log_greatwood",
-    "minecraft:flint_and_steel"
+    {
+      "item": "minecraft:crossbow"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "thaumaturge:log_greatwood"
+    },
+    {
+      "item": "minecraft:iron_block"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "item": "thaumaturge:log_greatwood"
+    },
+    {
+      "item": "minecraft:flint_and_steel"
+    }
   ],
   "instability": 5,
   "research": {

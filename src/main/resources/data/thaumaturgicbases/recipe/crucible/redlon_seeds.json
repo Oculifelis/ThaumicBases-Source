@@ -16,7 +16,9 @@
       "amount": 16
     }
   ],
-  "catalyst": "minecraft:melon_seeds",
+  "catalyst": {
+    "item": "minecraft:melon_seeds"
+  },
   "research": {
     "entry": "thaumaturgicbases:redlon"
   },

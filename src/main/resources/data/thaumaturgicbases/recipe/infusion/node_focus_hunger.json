@@ -18,16 +18,34 @@
       "amount": 32
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "thaumaturge:salis_mundus",
-    "thaumaturge:thaumometer",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:node_stabilizer_advanced",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:thaumometer",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:node_stabilizer_advanced"
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:thaumometer"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:node_stabilizer_advanced"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:thaumometer"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:node_stabilizer_advanced"
+    }
   ],
   "instability": 7,
   "research": {

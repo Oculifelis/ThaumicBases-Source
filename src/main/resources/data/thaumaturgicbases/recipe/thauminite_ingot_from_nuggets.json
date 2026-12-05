@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "N": "#c:nuggets/thauminite"
+    "N": {
+      "tag": "c:nuggets/thauminite"
+    }
   },
   "pattern": [
     "NNN",

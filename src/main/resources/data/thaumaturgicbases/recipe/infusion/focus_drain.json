@@ -11,16 +11,24 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "thaumaturge:focus_element",
+    "type": "thaumaturge:focus_element",
     "parts": [
       "thaumaturge:break"
     ]
   },
   "components": [
-    "minecraft:bucket",
-    "minecraft:bucket",
-    "thaumaturge:jar_void",
-    "thaumaturge:jar_void"
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "item": "thaumaturge:jar_void"
+    },
+    {
+      "item": "thaumaturge:jar_void"
+    }
   ],
   "instability": 0,
   "research": {
@@ -40,9 +48,7 @@
           ]
         }
       },
-      "minecraft:item_name": {
-        "translate": "item.thaumaturgicbases.focus_drain"
-      }
+      "minecraft:item_name": "{\"translate\":\"item.thaumaturgicbases.focus_drain\"}"
     }
   }
 }

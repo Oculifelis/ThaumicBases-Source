@@ -6,7 +6,7 @@ import com.thaumaturgicbases.ThaumaturgicBases;
 import java.util.Optional;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -49,19 +49,19 @@ public record RevolverUpgrade(String slot, int maxLevel, Optional<Match> match, 
     }
 
     /** A mob effect the bullet gives {@code chance} of the time. */
-    public record OnHit(Identifier effect, int duration, int amplifier, float chance) {
+    public record OnHit(ResourceLocation effect, int duration, int amplifier, float chance) {
         public static final Codec<OnHit> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Identifier.CODEC.fieldOf("effect").forGetter(OnHit::effect),
+                ResourceLocation.CODEC.fieldOf("effect").forGetter(OnHit::effect),
                 Codec.INT.optionalFieldOf("duration", 200).forGetter(OnHit::duration),
                 Codec.INT.optionalFieldOf("amplifier", 1).forGetter(OnHit::amplifier),
                 Codec.FLOAT.optionalFieldOf("chance", 1.0F).forGetter(OnHit::chance)).apply(i, OnHit::new));
     }
 
     /** On a kill, one chance in {@code max(1, odds - level)} to gain {@code amount} observation in {@code category}. */
-    public record Knowledge(int odds, Identifier category, int amount) {
+    public record Knowledge(int odds, ResourceLocation category, int amount) {
         public static final Codec<Knowledge> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.optionalFieldOf("odds", 7).forGetter(Knowledge::odds),
-                Identifier.CODEC.fieldOf("category").forGetter(Knowledge::category),
+                ResourceLocation.CODEC.fieldOf("category").forGetter(Knowledge::category),
                 Codec.INT.optionalFieldOf("amount", 1).forGetter(Knowledge::amount)).apply(i, Knowledge::new));
     }
 
@@ -73,7 +73,7 @@ public record RevolverUpgrade(String slot, int maxLevel, Optional<Match> match, 
      * Each hit in a row on one target adds {@code streakDamage}, up to {@code streakMax} in all; a miss or another target
      * starts over. With {@code emptyCost} an empty gun still fires, for that much of the shooter's health, and loads only by hand.
      */
-    public record Frame(Optional<Identifier> item, float damage, float speed, int delay, int shots, int life, float burn,
+    public record Frame(Optional<ResourceLocation> item, float damage, float speed, int delay, int shots, int life, float burn,
             float burnRadius, float executeDamage, float executeBelow,
             float streakDamage, float streakMax, float emptyCost) {
         public static final Frame STANDARD = new Frame(Optional.empty(), 14.0F, 3.0F, 10, 2, 200, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F,
@@ -81,7 +81,7 @@ public record RevolverUpgrade(String slot, int maxLevel, Optional<Match> match, 
         public static final Frame MUSKET = new Frame(Optional.empty(), 22.0F, 4.5F, 30, 1, 200, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F,
                 0.0F);
         public static final Codec<Frame> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Identifier.CODEC.optionalFieldOf("item").forGetter(Frame::item),
+                ResourceLocation.CODEC.optionalFieldOf("item").forGetter(Frame::item),
                 Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("damage", STANDARD.damage).forGetter(Frame::damage),
                 Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("speed", STANDARD.speed).forGetter(Frame::speed),
                 Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("delay", STANDARD.delay).forGetter(Frame::delay),

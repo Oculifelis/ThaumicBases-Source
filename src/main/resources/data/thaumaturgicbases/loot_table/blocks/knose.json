@@ -42,12 +42,7 @@
                 },
                 {
                   "function": "minecraft:set_custom_model_data",
-                  "strings": {
-                    "values": [
-                      "air"
-                    ],
-                    "mode": "replace_all"
-                  }
+                  "value": 1
                 }
               ],
               "conditions": [
@@ -83,12 +78,7 @@
                 },
                 {
                   "function": "minecraft:set_custom_model_data",
-                  "strings": {
-                    "values": [
-                      "fire"
-                    ],
-                    "mode": "replace_all"
-                  }
+                  "value": 2
                 }
               ],
               "conditions": [
@@ -124,12 +114,7 @@
                 },
                 {
                   "function": "minecraft:set_custom_model_data",
-                  "strings": {
-                    "values": [
-                      "water"
-                    ],
-                    "mode": "replace_all"
-                  }
+                  "value": 3
                 }
               ],
               "conditions": [
@@ -165,12 +150,7 @@
                 },
                 {
                   "function": "minecraft:set_custom_model_data",
-                  "strings": {
-                    "values": [
-                      "earth"
-                    ],
-                    "mode": "replace_all"
-                  }
+                  "value": 4
                 }
               ],
               "conditions": [
@@ -206,12 +186,7 @@
                 },
                 {
                   "function": "minecraft:set_custom_model_data",
-                  "strings": {
-                    "values": [
-                      "order"
-                    ],
-                    "mode": "replace_all"
-                  }
+                  "value": 5
                 }
               ],
               "conditions": [
@@ -247,12 +222,7 @@
                 },
                 {
                   "function": "minecraft:set_custom_model_data",
-                  "strings": {
-                    "values": [
-                      "entropy"
-                    ],
-                    "mode": "replace_all"
-                  }
+                  "value": 6
                 }
               ],
               "conditions": [
@@ -313,12 +283,7 @@
                 },
                 {
                   "function": "minecraft:set_custom_model_data",
-                  "strings": {
-                    "values": [
-                      "mixed"
-                    ],
-                    "mode": "replace_all"
-                  }
+                  "value": 7
                 }
               ],
               "conditions": [
@@ -360,12 +325,7 @@
                 },
                 {
                   "function": "minecraft:set_custom_model_data",
-                  "strings": {
-                    "values": [
-                      "tainted"
-                    ],
-                    "mode": "replace_all"
-                  }
+                  "value": 8
                 }
               ],
               "conditions": [

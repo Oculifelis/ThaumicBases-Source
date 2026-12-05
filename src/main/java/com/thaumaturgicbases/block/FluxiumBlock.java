@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * TB's Fluxium: a flower that gathers flux and vents it above itself. TC4 placed a Flux Gas block; Thaumaturge keeps
  * flux in the chunk aura, so each random tick with open air above adds one point of flux there.
  */
-public class FluxiumBlock extends VegetationBlock {
+public class FluxiumBlock extends BushBlock {
     public static final MapCodec<FluxiumBlock> CODEC = simpleCodec(FluxiumBlock::new);
     private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 13.6, 12);
 
@@ -25,7 +25,7 @@ public class FluxiumBlock extends VegetationBlock {
     }
 
     @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
+    protected MapCodec<? extends BushBlock> codec() {
         return CODEC;
     }
 

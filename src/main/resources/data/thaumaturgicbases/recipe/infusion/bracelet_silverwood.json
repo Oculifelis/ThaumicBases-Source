@@ -30,16 +30,34 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturge:wand_rod_silverwood",
+  "catalyst": {
+    "item": "thaumaturge:wand_rod_silverwood"
+  },
   "components": [
-    "thaumaturge:wand_cap_thaumium",
-    "thaumaturge:essentia_crystal",
-    "thaumaturge:log_silverwood",
-    "thaumaturge:essentia_crystal",
-    "thaumaturge:wand_cap_thaumium",
-    "thaumaturge:essentia_crystal",
-    "thaumaturge:log_silverwood",
-    "thaumaturge:essentia_crystal"
+    {
+      "item": "thaumaturge:wand_cap_thaumium"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturge:wand_cap_thaumium"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    }
   ],
   "instability": 5,
   "research": {
@@ -53,11 +71,7 @@
         "rod": "thaumaturgicbases:bracelet_silverwood",
         "sceptre": false
       },
-      "minecraft:custom_model_data": {
-        "strings": [
-          "silverwood"
-        ]
-      }
+      "minecraft:custom_model_data": 5
     }
   }
 }

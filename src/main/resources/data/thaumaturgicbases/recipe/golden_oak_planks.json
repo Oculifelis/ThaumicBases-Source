@@ -8,8 +8,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "P": "minecraft:oak_planks",
-    "L": "thaumaturgicbases:golden_oak_leaves"
+    "P": {
+      "item": "minecraft:oak_planks"
+    },
+    "L": {
+      "item": "thaumaturgicbases:golden_oak_leaves"
+    }
   },
   "pattern": [
     "PPP",

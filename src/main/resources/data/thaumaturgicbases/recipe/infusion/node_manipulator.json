@@ -22,18 +22,40 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturge:node_stabilizer_advanced",
+  "catalyst": {
+    "item": "thaumaturge:node_stabilizer_advanced"
+  },
   "components": [
-    "thaumaturge:node_stabilizer",
-    "thaumaturge:mirror",
-    "thaumaturge:mirror_essentia",
-    "thaumaturge:flux_scrubber",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturge:node_stabilizer",
-    "thaumaturge:mirror",
-    "thaumaturge:mirror_essentia",
-    "thaumaturge:flux_scrubber",
-    "thaumaturgicbases:salis_mundus_block"
+    {
+      "item": "thaumaturge:node_stabilizer"
+    },
+    {
+      "item": "thaumaturge:mirror"
+    },
+    {
+      "item": "thaumaturge:mirror_essentia"
+    },
+    {
+      "item": "thaumaturge:flux_scrubber"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:node_stabilizer"
+    },
+    {
+      "item": "thaumaturge:mirror"
+    },
+    {
+      "item": "thaumaturge:mirror_essentia"
+    },
+    {
+      "item": "thaumaturge:flux_scrubber"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    }
   ],
   "instability": 6,
   "research": {

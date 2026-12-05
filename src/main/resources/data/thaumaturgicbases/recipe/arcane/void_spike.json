@@ -8,9 +8,15 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "*": "thaumaturge:nugget_void",
-    "#": "thaumaturge:ingot_void",
-    "_": "thaumaturgicbases:thaumic_spike"
+    "*": {
+      "item": "thaumaturge:nugget_void"
+    },
+    "#": {
+      "item": "thaumaturge:ingot_void"
+    },
+    "_": {
+      "item": "thaumaturgicbases:thaumic_spike"
+    }
   },
   "pattern": [
     " * ",

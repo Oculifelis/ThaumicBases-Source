@@ -16,7 +16,9 @@
       "amount": 4
     }
   ],
-  "catalyst": "minecraft:rose_bush",
+  "catalyst": {
+    "item": "minecraft:rose_bush"
+  },
   "research": {
     "entry": "thaumaturgicbases:briar"
   },

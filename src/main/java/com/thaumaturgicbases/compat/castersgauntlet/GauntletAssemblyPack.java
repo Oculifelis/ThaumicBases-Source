@@ -10,22 +10,21 @@ import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.registry.TTWandParts;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
-import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.metadata.MetadataSectionType;
+import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackCompatibility;
 import net.minecraft.server.packs.repository.PackSource;
@@ -33,7 +32,7 @@ import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Serves a Caster's Gauntlet recipe for every finger caps and circuit inlay pair that Caster's Gauntlet does not
@@ -49,7 +48,7 @@ public final class GauntletAssemblyPack implements PackResources {
     private static final String INLAY = "magic_circuit_inlay_";
 
     private final PackLocationInfo location;
-    private @Nullable Map<Identifier, byte[]> entries;
+    private @Nullable Map<ResourceLocation, byte[]> entries;
 
     private GauntletAssemblyPack(PackLocationInfo location) {
         this.location = location;
@@ -77,23 +76,25 @@ public final class GauntletAssemblyPack implements PackResources {
         });
     }
 
-    private synchronized Map<Identifier, byte[]> entries() {
+    private synchronized Map<ResourceLocation, byte[]> entries() {
         if (entries == null) {
             entries = generate();
         }
         return entries;
     }
 
-    private static Map<Identifier, byte[]> generate() {
-        Map<Identifier, Identifier> fingerCaps = new LinkedHashMap<>();
-        Map<Identifier, Identifier> settings = new LinkedHashMap<>();
-        Map<Identifier, Identifier> inlays = new LinkedHashMap<>();
+    private static Map<ResourceLocation, byte[]> generate() {
+        Map<ResourceLocation, ResourceLocation> fingerCaps = new LinkedHashMap<>();
+        Map<ResourceLocation, ResourceLocation> settings = new LinkedHashMap<>();
+        Map<ResourceLocation, ResourceLocation> inlays = new LinkedHashMap<>();
+        Registry<WandCap> caps = TTWandParts.CAPS.getRegistry().get();
+        Registry<WandRod> rods = TTWandParts.RODS.getRegistry().get();
         for (Item item : BuiltInRegistries.ITEM) {
-            Identifier itemId = BuiltInRegistries.ITEM.getKey(item);
+            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item);
             String path = itemId.getPath();
-            if (item instanceof GauntletCapItem && !path.endsWith("_inert")) {
-                WandCap cap = part(item, "cap");
-                Identifier capId = cap == null ? null : TTWandParts.caps().getKey(cap);
+            if (item instanceof GauntletCapItem capItem && !path.endsWith("_inert")) {
+                WandCap cap = capItem.cap();
+                ResourceLocation capId = cap == null ? null : caps.getKey(cap);
                 if (capId == null) {
                     continue;
                 }
@@ -102,30 +103,30 @@ public final class GauntletAssemblyPack implements PackResources {
                 } else if (path.startsWith(FOCUS_SETTING)) {
                     settings.putIfAbsent(capId, itemId);
                 }
-            } else if (item instanceof GauntletRodItem && path.startsWith(INLAY)) {
-                WandRod rod = part(item, "rod");
-                Identifier rodId = rod == null ? null : TTWandParts.rods().getKey(rod);
+            } else if (item instanceof GauntletRodItem rodItem && path.startsWith(INLAY)) {
+                WandRod rod = rodItem.rod();
+                ResourceLocation rodId = rod == null ? null : rods.getKey(rod);
                 if (rodId != null) {
                     inlays.putIfAbsent(rodId, itemId);
                 }
             }
         }
-        Map<Identifier, byte[]> out = new LinkedHashMap<>();
-        for (Map.Entry<Identifier, Identifier> capEntry : fingerCaps.entrySet()) {
-            WandCap cap = TTWandParts.caps().getValue(capEntry.getKey());
-            for (Map.Entry<Identifier, Identifier> rodEntry : inlays.entrySet()) {
+        Map<ResourceLocation, byte[]> out = new LinkedHashMap<>();
+        for (Map.Entry<ResourceLocation, ResourceLocation> capEntry : fingerCaps.entrySet()) {
+            WandCap cap = caps.get(capEntry.getKey());
+            for (Map.Entry<ResourceLocation, ResourceLocation> rodEntry : inlays.entrySet()) {
                 if (capEntry.getKey().getNamespace().equals(CG) && rodEntry.getKey().getNamespace().equals(CG)) {
                     continue;
                 }
-                WandRod rod = TTWandParts.rods().getValue(rodEntry.getKey());
+                WandRod rod = rods.get(rodEntry.getKey());
                 if (cap == null || rod == null) {
                     continue;
                 }
-                Identifier capId = capEntry.getKey();
-                Identifier rodId = rodEntry.getKey();
+                ResourceLocation capId = capEntry.getKey();
+                ResourceLocation rodId = rodEntry.getKey();
                 String name = capId.getNamespace() + "_" + capId.getPath() + "_" + rodId.getNamespace() + "_" + rodId.getPath();
-                Identifier file = Identifier.fromNamespaceAndPath(CG, "recipe/gauntlet/compat/" + name + ".json");
-                Identifier setting = settings.get(capId);
+                ResourceLocation file = ResourceLocation.fromNamespaceAndPath(CG, "recipe/gauntlet/compat/" + name + ".json");
+                ResourceLocation setting = settings.get(capId);
                 out.put(file, recipe(capId, rodId, capEntry.getValue(), setting, rodEntry.getValue(), gate(rodId, rod), WandEconomy.PRIMAL_COUNT * cap.craftCost() * rod.craftCost()));
             }
         }
@@ -133,7 +134,7 @@ public final class GauntletAssemblyPack implements PackResources {
     }
 
     /** The research that unlocks a gauntlet with this inlay: the rod's own assembly research, else Caster's Gauntlet's inlay entry. */
-    private static String gate(Identifier rodId, WandRod rod) {
+    private static String gate(ResourceLocation rodId, WandRod rod) {
         if (rod.assemblyResearch() != null) {
             return rod.assemblyResearch().toString();
         }
@@ -143,12 +144,12 @@ public final class GauntletAssemblyPack implements PackResources {
         return rodId.getNamespace() + ":inlay_" + rodId.getPath();
     }
 
-    private static byte[] recipe(Identifier capId, Identifier rodId, Identifier fingerCaps, @Nullable Identifier setting, Identifier inlay, String gate, int vis) {
+    private static byte[] recipe(ResourceLocation capId, ResourceLocation rodId, ResourceLocation fingerCaps, @Nullable ResourceLocation setting, ResourceLocation inlay, String gate, int vis) {
         JsonArray ingredients = new JsonArray();
-        ingredients.add(setting != null ? setting.toString() : "#" + CG + ":focus_setting");
-        ingredients.add(fingerCaps.toString());
-        ingredients.add(inlay.toString());
-        ingredients.add("minecraft:leather");
+        ingredients.add(setting != null ? item(setting.toString()) : tag(CG + ":focus_setting"));
+        ingredients.add(item(fingerCaps.toString()));
+        ingredients.add(item(inlay.toString()));
+        ingredients.add(item("minecraft:leather"));
         JsonObject research = new JsonObject();
         research.addProperty("entry", gate);
         JsonObject parts = new JsonObject();
@@ -170,27 +171,16 @@ public final class GauntletAssemblyPack implements PackResources {
         return json.toString().getBytes(StandardCharsets.UTF_8);
     }
 
-    @SuppressWarnings("unchecked")
-    private static <T> @Nullable T part(Item item, String field) {
-        try {
-            Field f = item.getClass().getSuperclass() == Item.class ? item.getClass().getDeclaredField(field) : findField(item.getClass(), field);
-            f.setAccessible(true);
-            Object value = f.get(item);
-            return value instanceof Supplier<?> supplier ? (T) supplier.get() : null;
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            return null;
-        }
+    private static JsonObject item(String id) {
+        JsonObject o = new JsonObject();
+        o.addProperty("item", id);
+        return o;
     }
 
-    private static Field findField(Class<?> type, String field) throws NoSuchFieldException {
-        for (Class<?> c = type; c != null && c != Item.class; c = c.getSuperclass()) {
-            try {
-                return c.getDeclaredField(field);
-            } catch (NoSuchFieldException ignored) {
-                // keep looking up the hierarchy
-            }
-        }
-        throw new NoSuchFieldException(field);
+    private static JsonObject tag(String id) {
+        JsonObject o = new JsonObject();
+        o.addProperty("tag", id);
+        return o;
     }
 
     @Override
@@ -199,7 +189,7 @@ public final class GauntletAssemblyPack implements PackResources {
     }
 
     @Override
-    public @Nullable IoSupplier<InputStream> getResource(PackType type, Identifier id) {
+    public @Nullable IoSupplier<InputStream> getResource(PackType type, ResourceLocation id) {
         if (type != PackType.SERVER_DATA) {
             return null;
         }
@@ -212,7 +202,7 @@ public final class GauntletAssemblyPack implements PackResources {
         if (type != PackType.SERVER_DATA || !namespace.equals(CG)) {
             return;
         }
-        for (Map.Entry<Identifier, byte[]> entry : entries().entrySet()) {
+        for (Map.Entry<ResourceLocation, byte[]> entry : entries().entrySet()) {
             if (entry.getKey().getPath().startsWith(directory)) {
                 byte[] data = entry.getValue();
                 output.accept(entry.getKey(), () -> new ByteArrayInputStream(data));
@@ -226,7 +216,8 @@ public final class GauntletAssemblyPack implements PackResources {
     }
 
     @Override
-    public <T> @Nullable T getMetadataSection(MetadataSectionType<T> serializer) {
+    @Nullable
+    public <T> T getMetadataSection(MetadataSectionSerializer<T> serializer) {
         return null;
     }
 

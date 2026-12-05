@@ -7,7 +7,7 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
+    "type": "neoforge:components",
     "items": [
       "thaumaturgicbases:revolver",
       "thaumaturgicbases:musket"
@@ -20,11 +20,21 @@
     }
   },
   "components": [
-    "minecraft:gunpowder",
-    "thaumaturge:salis_mundus",
-    "minecraft:fire_charge",
-    "thaumaturge:salis_mundus",
-    "minecraft:firework_rocket"
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:firework_rocket"
+    }
   ],
   "instability": 2,
   "research": {

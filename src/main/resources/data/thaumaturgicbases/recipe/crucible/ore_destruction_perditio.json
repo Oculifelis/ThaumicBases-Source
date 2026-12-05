@@ -10,7 +10,9 @@
       "amount": 5
     }
   ],
-  "catalyst": "thaumaturge:crystal_perditio",
+  "catalyst": {
+    "item": "thaumaturge:crystal_perditio"
+  },
   "research": {
     "entry": "thaumaturgicbases:ore_destruction"
   },

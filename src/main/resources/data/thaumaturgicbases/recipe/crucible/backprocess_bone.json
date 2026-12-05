@@ -22,7 +22,9 @@
       "amount": 4
     }
   ],
-  "catalyst": "minecraft:bone_meal",
+  "catalyst": {
+    "item": "minecraft:bone_meal"
+  },
   "research": {
     "entry": "thaumaturgicbases:backprocessing"
   },

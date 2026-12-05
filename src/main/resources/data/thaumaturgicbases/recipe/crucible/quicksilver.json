@@ -10,7 +10,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "#thaumaturge:silverwood_logs",
+  "catalyst": {
+    "tag": "thaumaturge:silverwood_logs"
+  },
   "research": {
     "entry": "thaumaturgicbases:quicksilver"
   },

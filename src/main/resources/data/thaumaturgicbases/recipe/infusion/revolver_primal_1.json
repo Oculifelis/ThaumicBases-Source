@@ -35,7 +35,7 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
+    "type": "neoforge:components",
     "items": [
       "thaumaturgicbases:revolver",
       "thaumaturgicbases:musket"
@@ -48,11 +48,21 @@
     }
   },
   "components": [
-    "thaumaturge:salis_mundus",
-    "thaumaturge:primordial_pearl",
-    "#c:gems/diamond",
-    "thaumaturge:primordial_pearl",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "tag": "c:gems/diamond"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 12,
   "research": {

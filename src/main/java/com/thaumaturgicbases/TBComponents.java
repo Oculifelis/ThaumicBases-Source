@@ -8,7 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -20,10 +20,10 @@ public final class TBComponents {
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ThaumaturgicBases.MODID);
 
     /** One knowledge grant: {@code amount} points of {@code type} in research category {@code category}. */
-    public record Grant(KnowledgeType type, Identifier category, int amount) {
+    public record Grant(KnowledgeType type, ResourceLocation category, int amount) {
         public static final Codec<Grant> CODEC = RecordCodecBuilder.create(i -> i.group(
                 KnowledgeType.CODEC.fieldOf("type").forGetter(Grant::type),
-                Identifier.CODEC.fieldOf("category").forGetter(Grant::category),
+                ResourceLocation.CODEC.fieldOf("category").forGetter(Grant::category),
                 Codec.INT.fieldOf("amount").forGetter(Grant::amount)
         ).apply(i, Grant::new));
     }
@@ -61,9 +61,9 @@ public final class TBComponents {
                     b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
 
     /** Which node focus this is: an entry of the {@code thaumaturgicbases:node_focus} datapack registry (TB nodeFoci metadata). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> NODE_FOCUS =
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> NODE_FOCUS =
             COMPONENTS.registerComponentType("node_focus",
-                    b -> b.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
+                    b -> b.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
 
     private TBComponents() {
     }

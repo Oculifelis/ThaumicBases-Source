@@ -1,9 +1,7 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": {
-      "sprite": "thaumaturgicbases:block/crystal_block_entropy",
-      "force_translucent": true
-    }
-  }
+    "all": "thaumaturgicbases:block/crystal_block_entropy"
+  },
+  "render_type": "minecraft:translucent"
 }

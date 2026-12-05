@@ -1,0 +1,65 @@
+{
+  "parent": "thaumaturgicbases:item/node_focus_brightness",
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 1
+      },
+      "model": "thaumaturgicbases:item/node_focus_brightness"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 2
+      },
+      "model": "thaumaturgicbases:item/node_focus_destruction"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 3
+      },
+      "model": "thaumaturgicbases:item/node_focus_efficiency"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 4
+      },
+      "model": "thaumaturgicbases:item/node_focus_hunger"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 5
+      },
+      "model": "thaumaturgicbases:item/node_focus_instability"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 6
+      },
+      "model": "thaumaturgicbases:item/node_focus_purity"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 7
+      },
+      "model": "thaumaturgicbases:item/node_focus_sinister"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 8
+      },
+      "model": "thaumaturgicbases:item/node_focus_speed"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 9
+      },
+      "model": "thaumaturgicbases:item/node_focus_stability"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:node_focus": 10
+      },
+      "model": "thaumaturgicbases:item/node_focus_taint"
+    }
+  ]
+}

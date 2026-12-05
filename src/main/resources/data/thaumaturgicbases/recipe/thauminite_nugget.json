@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#c:ingots/thauminite"
+    {
+      "tag": "c:ingots/thauminite"
+    }
   ],
   "result": {
     "id": "thaumaturgicbases:thauminite_nugget",

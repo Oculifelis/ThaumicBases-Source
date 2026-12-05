@@ -1,5 +1,7 @@
 package com.thaumaturgicbases.item;
 
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.InteractionResultHolder;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.thaumaturgicbases.TBDataMaps;
 import java.util.ArrayList;
@@ -21,9 +23,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,19 +42,19 @@ public class UkuleleItem extends Item {
     }
 
     private static UkuleleSong song(ItemStack stack) {
-        return stack.typeHolder().getData(TBDataMaps.UKULELE);
+        return stack.getItemHolder().getData(TBDataMaps.UKULELE);
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (song(player.getItemInHand(hand)) == null) return InteractionResult.FAIL;
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if (song(player.getItemInHand(hand)) == null) return InteractionResultHolder.fail(player.getItemInHand(hand));
         player.startUsingItem(hand);
-        return InteractionResult.CONSUME;
+        return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
 
     @Override
-    public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.TOOT_HORN;
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.TOOT_HORN;
     }
 
     @Override
@@ -75,7 +75,7 @@ public class UkuleleItem extends Item {
         }
         if (played % song.interval() != 0) return;
         if (!player.getAbilities().instabuild && !WandVisHelper.consumeSpecificFromHotbar(player, song.cost(), true)) {
-            player.sendOverlayMessage(Component.translatable("item.thaumaturgicbases.ukulele.no_vis").withStyle(ChatFormatting.RED));
+            player.displayClientMessage(Component.translatable("item.thaumaturgicbases.ukulele.no_vis").withStyle(ChatFormatting.RED), true);
             player.stopUsingItem();
             return;
         }
@@ -99,7 +99,7 @@ public class UkuleleItem extends Item {
                 List<LivingEntity> targets = new ArrayList<>(monsters);
                 for (int i = 0; i < song.count() && !targets.isEmpty(); i++) {
                     LivingEntity target = targets.remove(random.nextInt(targets.size()));
-                    target.hurtServer(level, level.damageSources().lightningBolt(), song.damage());
+                    target.hurt(level.damageSources().lightningBolt(), song.damage());
                     level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ(),
                             12, 0.3, 0.5, 0.3, 0.1);
                 }
@@ -129,7 +129,7 @@ public class UkuleleItem extends Item {
 
     @Override
     @SuppressWarnings("deprecation")
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        out.accept(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> out, TooltipFlag flag) {
+        out.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
     }
 }

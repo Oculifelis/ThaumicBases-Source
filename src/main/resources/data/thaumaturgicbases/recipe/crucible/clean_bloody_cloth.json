@@ -12,7 +12,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "thaumaturgicbases:bloody_cloth",
+  "catalyst": {
+    "item": "thaumaturgicbases:bloody_cloth"
+  },
   "research": {
     "entry": "thaumaturgicbases:iron_spike"
   },

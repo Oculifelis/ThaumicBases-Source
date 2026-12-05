@@ -1,0 +1,41 @@
+{
+  "parent": "thaumaturgicbases:item/revolver/standard",
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 1
+      },
+      "model": "thaumaturgicbases:item/revolver/flintlock"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 2
+      },
+      "model": "thaumaturgicbases:item/revolver/blunderbuss"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 3
+      },
+      "model": "thaumaturgicbases:item/revolver/vis"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 4
+      },
+      "model": "thaumaturgicbases:item/revolver/executioner"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 5
+      },
+      "model": "thaumaturgicbases:item/revolver/watcher"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 6
+      },
+      "model": "thaumaturgicbases:item/revolver/bloodletter"
+    }
+  ]
+}

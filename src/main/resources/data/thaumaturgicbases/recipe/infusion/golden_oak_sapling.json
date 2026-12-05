@@ -16,12 +16,22 @@
       "amount": 16
     }
   ],
-  "catalyst": "minecraft:oak_sapling",
+  "catalyst": {
+    "item": "minecraft:oak_sapling"
+  },
   "components": [
-    "minecraft:apple",
-    "minecraft:apple",
-    "minecraft:golden_apple",
-    "minecraft:golden_apple"
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    }
   ],
   "instability": 2,
   "research": {

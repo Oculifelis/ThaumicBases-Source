@@ -14,16 +14,34 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "thaumaturge:bottle_taint",
-    "thaumaturgicbases:crystal_block_tainted",
-    "thaumaturge:crystal_vitium",
-    "thaumaturgicbases:knose_fragment",
-    "thaumaturge:bottle_taint",
-    "thaumaturgicbases:crystal_block_tainted",
-    "thaumaturge:crystal_vitium",
-    "thaumaturgicbases:knose_fragment"
+    {
+      "item": "thaumaturge:bottle_taint"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_tainted"
+    },
+    {
+      "item": "thaumaturge:crystal_vitium"
+    },
+    {
+      "item": "thaumaturgicbases:knose_fragment"
+    },
+    {
+      "item": "thaumaturge:bottle_taint"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_tainted"
+    },
+    {
+      "item": "thaumaturge:crystal_vitium"
+    },
+    {
+      "item": "thaumaturgicbases:knose_fragment"
+    }
   ],
   "instability": 5,
   "research": {

@@ -1,0 +1,83 @@
+{
+  "parent": "thaumaturgicbases:item/casting_bracelet_iron",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_iron"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_gold"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_greatwood"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_thaumium"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_silverwood"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_reed"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_bone"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_obsidian"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_ice"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_blaze"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_quartz"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_void"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "thaumaturgicbases:item/casting_bracelet_primal"
+    }
+  ]
+}

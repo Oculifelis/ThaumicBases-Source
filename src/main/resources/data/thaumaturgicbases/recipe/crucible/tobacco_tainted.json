@@ -16,7 +16,9 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturgicbases:tobacco_pile",
+  "catalyst": {
+    "item": "thaumaturgicbases:tobacco_pile"
+  },
   "research": {
     "entry": "thaumaturgicbases:tobacco_tainted"
   },

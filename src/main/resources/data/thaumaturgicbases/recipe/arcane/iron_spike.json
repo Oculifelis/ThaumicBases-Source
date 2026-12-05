@@ -8,9 +8,15 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "*": "#c:nuggets/iron",
-    "#": "#c:ingots/iron",
-    "_": "minecraft:heavy_weighted_pressure_plate"
+    "*": {
+      "tag": "c:nuggets/iron"
+    },
+    "#": {
+      "tag": "c:ingots/iron"
+    },
+    "_": {
+      "item": "minecraft:heavy_weighted_pressure_plate"
+    }
   },
   "pattern": [
     " * ",

@@ -1,16 +1,16 @@
 package com.thaumaturgicbases.item;
 
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.InteractionResultHolder;
 import com.thaumaturgicbases.TBDataMaps;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -29,21 +29,21 @@ public class SmokingPipeItem extends Item {
     private static int tobaccoSlot(Player player) {
         for (int i = 0; i < player.getInventory().getContainerSize(); ++i) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (!stack.isEmpty() && stack.typeHolder().getData(TBDataMaps.TOBACCO) != null) return i;
+            if (!stack.isEmpty() && stack.getItemHolder().getData(TBDataMaps.TOBACCO) != null) return i;
         }
         return -1;
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (tobaccoSlot(player) < 0) return InteractionResult.FAIL;
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if (tobaccoSlot(player) < 0) return InteractionResultHolder.fail(player.getItemInHand(hand));
         player.startUsingItem(hand);
-        return InteractionResult.CONSUME;
+        return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
 
     @Override
-    public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.BOW;
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.BOW;
     }
 
     @Override
@@ -74,7 +74,7 @@ public class SmokingPipeItem extends Item {
             return stack;
         }
         ItemStack tobacco = player.getInventory().getItem(slot);
-        TobaccoEffect effect = tobacco.typeHolder().getData(TBDataMaps.TOBACCO);
+        TobaccoEffect effect = tobacco.getItemHolder().getData(TBDataMaps.TOBACCO);
         tobacco.shrink(1);
         if (effect != null && player instanceof ServerPlayer sp && effect.smoke(sp, wood)) {
             player.onEquippedItemBroken(stack.getItem(), user.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);

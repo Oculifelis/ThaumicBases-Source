@@ -10,7 +10,9 @@
       "amount": 2
     }
   ],
-  "catalyst": "minecraft:sugar",
+  "catalyst": {
+    "item": "minecraft:sugar"
+  },
   "research": {
     "entry": "thaumaturgicbases:backprocessing"
   },

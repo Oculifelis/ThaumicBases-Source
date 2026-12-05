@@ -57,15 +57,15 @@ public final class TBDevices {
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(5.0F, 5.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel(s -> 7));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AdvancedFurnaceBlockEntity>> ADVANCED_FURNACE_BE =
-            BLOCK_ENTITIES.register("advanced_alchemical_furnace", () -> new BlockEntityType<>(AdvancedFurnaceBlockEntity::new, ADVANCED_FURNACE.get()));
+            BLOCK_ENTITIES.register("advanced_alchemical_furnace", () -> BlockEntityType.Builder.of(AdvancedFurnaceBlockEntity::new, ADVANCED_FURNACE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RelocatorBlockEntity>> RELOCATOR_BE =
-            BLOCK_ENTITIES.register("relocator", () -> new BlockEntityType<>(RelocatorBlockEntity::new, RELOCATOR.get(), INVERSE_RELOCATOR.get()));
+            BLOCK_ENTITIES.register("relocator", () -> BlockEntityType.Builder.of(RelocatorBlockEntity::new, RELOCATOR.get(), INVERSE_RELOCATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FireBowlBlockEntity>> FIRE_BOWL_BE =
-            BLOCK_ENTITIES.register("fire_bowl", () -> new BlockEntityType<>(FireBowlBlockEntity::new, CAMPFIRE.get(), BRAZIER.get()));
+            BLOCK_ENTITIES.register("fire_bowl", () -> BlockEntityType.Builder.of(FireBowlBlockEntity::new, CAMPFIRE.get(), BRAZIER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DeconstructorBlockEntity>> DECONSTRUCTOR_BE =
-            BLOCK_ENTITIES.register("entity_deconstructor", () -> new BlockEntityType<>(DeconstructorBlockEntity::new, ENTITY_DECONSTRUCTOR.get()));
+            BLOCK_ENTITIES.register("entity_deconstructor", () -> BlockEntityType.Builder.of(DeconstructorBlockEntity::new, ENTITY_DECONSTRUCTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OverchanterBlockEntity>> OVERCHANTER_BE =
-            BLOCK_ENTITIES.register("overchanter", () -> new BlockEntityType<>(OverchanterBlockEntity::new, OVERCHANTER.get()));
+            BLOCK_ENTITIES.register("overchanter", () -> BlockEntityType.Builder.of(OverchanterBlockEntity::new, OVERCHANTER.get()).build(null));
 
     private TBDevices() {
     }

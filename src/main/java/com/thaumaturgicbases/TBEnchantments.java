@@ -17,7 +17,7 @@ import java.util.Map;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,10 +46,10 @@ public final class TBEnchantments {
     public static final ResourceKey<Enchantment> TAINTED = ResourceKey.create(Registries.ENCHANTMENT, ThaumaturgicBases.id("tainted"));
 
     /** Elder Knowledge: with {@code chance}, the victim's aspects teach observations; {@code categories} maps each primal to a category. */
-    public record KillKnowledge(LevelBasedValue chance, Map<ResourceKey<IAspect>, Identifier> categories) {
+    public record KillKnowledge(LevelBasedValue chance, Map<ResourceKey<IAspect>, ResourceLocation> categories) {
         public static final Codec<KillKnowledge> CODEC = RecordCodecBuilder.create(i -> i.group(
                 LevelBasedValue.CODEC.fieldOf("chance").forGetter(KillKnowledge::chance),
-                Codec.unboundedMap(ResourceKey.codec(IAspect.REGISTRY_KEY), Identifier.CODEC).fieldOf("categories").forGetter(KillKnowledge::categories)
+                Codec.unboundedMap(ResourceKey.codec(IAspect.REGISTRY_KEY), ResourceLocation.CODEC).fieldOf("categories").forGetter(KillKnowledge::categories)
         ).apply(i, KillKnowledge::new));
     }
 
@@ -97,7 +97,7 @@ public final class TBEnchantments {
             KillKnowledge knowledge = ench.effects().get(KILL_KNOWLEDGE.get());
             if (knowledge != null && rand.nextFloat() < knowledge.chance().calculate(lvl)) {
                 for (AspectInstance a : aspects.entries()) {
-                    Identifier category = categoryOf(a.aspect(), knowledge.categories());
+                    ResourceLocation category = categoryOf(a.aspect(), knowledge.categories());
                     if (category != null) ScanningManager.addKnowledge(player, KnowledgeType.OBSERVATION, category, 1);
                     if (rand.nextBoolean()) break;
                 }
@@ -129,11 +129,11 @@ public final class TBEnchantments {
     }
 
     /** First category found walking an aspect down to its primals. */
-    private static Identifier categoryOf(Holder<IAspect> aspect, Map<ResourceKey<IAspect>, Identifier> categories) {
-        Identifier direct = aspect.unwrapKey().map(categories::get).orElse(null);
+    private static ResourceLocation categoryOf(Holder<IAspect> aspect, Map<ResourceKey<IAspect>, ResourceLocation> categories) {
+        ResourceLocation direct = aspect.unwrapKey().map(categories::get).orElse(null);
         if (direct != null) return direct;
         for (Holder<IAspect> part : aspect.value().components()) {
-            Identifier c = categoryOf(part, categories);
+            ResourceLocation c = categoryOf(part, categories);
             if (c != null) return c;
         }
         return null;
@@ -158,7 +158,7 @@ public final class TBEnchantments {
     private static void onExpire(ItemExpireEvent event) {
         ItemEntity entity = event.getEntity();
         if (!(entity.level() instanceof ServerLevel level)) return;
-        if (!(level.getBlockEntity(entity.blockPosition()) instanceof BlockEntityNode node) || node.kind() != NodeType.TAINTED) return;
+        if (!(level.getBlockEntity(entity.blockPosition()) instanceof BlockEntityNode node) || node.getNodeType() != NodeType.TAINTED) return;
         Holder<Enchantment> tainted = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(TAINTED).orElse(null);
         ItemStack stack = entity.getItem();
         if (tainted == null || !tainted.value().canEnchant(stack) || EnchantmentHelper.getItemEnchantmentLevel(tainted, stack) > 0) return;

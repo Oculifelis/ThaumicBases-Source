@@ -32,7 +32,7 @@ public class TBAnvilMenu extends AnvilMenu {
     }
 
     @Override
-    protected void createResultInternal() {
+    public void createResult() {
         ItemStack left = inputSlots.getItem(0);
         ItemStack right = inputSlots.getItem(1);
         int leftCost = left.getOrDefault(DataComponents.REPAIR_COST, 0);
@@ -43,7 +43,7 @@ public class TBAnvilMenu extends AnvilMenu {
         setRepairCost(left, leftCost - fromLeft);
         setRepairCost(right, rightCost - (hidden - fromLeft));
         try {
-            super.createResultInternal();
+            super.createResult();
         } finally {
             setRepairCost(left, leftCost);
             setRepairCost(right, rightCost);
@@ -53,9 +53,9 @@ public class TBAnvilMenu extends AnvilMenu {
         int prior = Math.max(leftCost, rightCost);
         result.set(DataComponents.REPAIR_COST, right.isEmpty() ? prior : calculateIncreasedRepairCost(prior));
         if (anvil.isVoid) {
-            setCost(VOID_COST);
+            setMaximumCost(VOID_COST);
         } else {
-            setCost(getCost() + hidden);
+            setMaximumCost(getCost() + hidden);
             if (getCost() >= THAUMIC_CAP && !player.hasInfiniteMaterials()) resultSlots.setItem(0, ItemStack.EMPTY);
         }
     }

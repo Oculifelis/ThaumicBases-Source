@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "thaumaturge:ingot_void"
+    "#": {
+      "item": "thaumaturge:ingot_void"
+    }
   },
   "pattern": [
     " #",

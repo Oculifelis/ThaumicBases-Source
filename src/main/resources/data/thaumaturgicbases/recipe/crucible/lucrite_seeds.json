@@ -16,7 +16,9 @@
       "amount": 4
     }
   ],
-  "catalyst": "minecraft:golden_carrot",
+  "catalyst": {
+    "item": "minecraft:golden_carrot"
+  },
   "research": {
     "entry": "thaumaturgicbases:lucrite"
   },

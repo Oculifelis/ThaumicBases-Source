@@ -16,7 +16,9 @@
       "amount": 6
     }
   ],
-  "catalyst": "minecraft:cactus",
+  "catalyst": {
+    "item": "minecraft:cactus"
+  },
   "research": {
     "entry": "thaumaturgicbases:rainbow_cactus"
   },

@@ -14,11 +14,15 @@
       "amount": 2
     }
   ],
-  "catalyst": "thaumaturge:wand_rod_obsidian",
+  "catalyst": {
+    "item": "thaumaturge:wand_rod_obsidian"
+  },
   "components": [
-    "thaumaturge:wand_cap_thaumium",
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "thaumaturge:wand_cap_thaumium"
+    },
+    {
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:terra"
@@ -26,9 +30,11 @@
       },
       "items": "thaumaturge:essentia_crystal"
     },
-    "thaumaturge:wand_cap_thaumium",
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "thaumaturge:wand_cap_thaumium"
+    },
+    {
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:terra"
@@ -49,11 +55,7 @@
         "rod": "thaumaturgicbases:bracelet_obsidian",
         "sceptre": false
       },
-      "minecraft:custom_model_data": {
-        "strings": [
-          "obsidian"
-        ]
-      }
+      "minecraft:custom_model_data": 8
     }
   }
 }

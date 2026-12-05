@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
@@ -40,11 +40,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class TBRevolver {
     /** An upgrade and its level in one slot; {@code thaumaturgicbases:none} at 0 when the slot is empty. */
-    public record Level(Identifier upgrade, int level) {
-        public static final Identifier NONE_ID = ThaumaturgicBases.id("none");
+    public record Level(ResourceLocation upgrade, int level) {
+        public static final ResourceLocation NONE_ID = ThaumaturgicBases.id("none");
         public static final Level NONE = new Level(NONE_ID, 0);
         public static final Codec<Level> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Identifier.CODEC.fieldOf("upgrade").forGetter(Level::upgrade),
+                ResourceLocation.CODEC.fieldOf("upgrade").forGetter(Level::upgrade),
                 Codec.INT.fieldOf("level").forGetter(Level::level)).apply(i, Level::new));
 
         public boolean empty() {
@@ -57,7 +57,7 @@ public final class TBRevolver {
 
     /** The slot the frame items fill, and the upgrade whose numbers an empty one uses. */
     public static final String FRAME_SLOT = "frame";
-    public static final Identifier STANDARD_FRAME = ThaumaturgicBases.id("standard");
+    public static final ResourceLocation STANDARD_FRAME = ThaumaturgicBases.id("standard");
     /** How many jars the ammo screen holds, and the items it takes. */
     public static final int JAR_SLOTS = 3;
     public static final TagKey<Item> JARS = TagKey.create(Registries.ITEM, ThaumaturgicBases.id("revolver_jars"));
@@ -95,13 +95,13 @@ public final class TBRevolver {
 
     public static final DeferredHolder<EntityType<?>, EntityType<RevolverBullet>> BULLET = ENTITIES.register("revolver_bullet",
             () -> EntityType.Builder.<RevolverBullet>of(RevolverBullet::new, MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(8)
-                    .updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, ThaumaturgicBases.id("revolver_bullet"))));
+                    .updateInterval(1).build("revolver_bullet"));
 
     /** TB: 5 attack damage, 1561 uses, rare. */
-    public static final DeferredItem<RevolverItem> REVOLVER = TBRegistry.ITEMS.registerItem("revolver", RevolverItem::new, TBRevolver::gun);
+    public static final DeferredItem<RevolverItem> REVOLVER = TBRegistry.rawItem("revolver", RevolverItem::new, TBRevolver::gun);
 
     /** Not in TB: the two-handed gun, with the revolver's ammo, upgrades and frames. */
-    public static final DeferredItem<RevolverItem> MUSKET = TBRegistry.ITEMS.registerItem("musket", RevolverItem::new, TBRevolver::gun);
+    public static final DeferredItem<RevolverItem> MUSKET = TBRegistry.rawItem("musket", RevolverItem::new, TBRevolver::gun);
 
     private static Item.Properties gun(Item.Properties p) {
         Item.Properties out = p.stacksTo(1).durability(1561).rarity(Rarity.RARE).component(SHOTS.get(), 0)
@@ -112,7 +112,7 @@ public final class TBRevolver {
     }
 
     public static final List<DeferredItem<RevolverFrameItem>> FRAMES = Stream.of("flintlock", "blunderbuss", "vis", "executioner", "watcher", "bloodletter")
-            .map(n -> TBRegistry.ITEMS.registerItem("revolver_frame_" + n, RevolverFrameItem::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON))).toList();
+            .map(n -> TBRegistry.rawItem("revolver_frame_" + n, RevolverFrameItem::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON))).toList();
 
 
     static {

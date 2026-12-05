@@ -14,16 +14,34 @@
       "amount": 16
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "thaumaturge:sapling_silverwood",
-    "thaumaturge:ethereal_bloom",
-    "thaumaturge:log_silverwood",
-    "thaumaturge:shimmerleaf",
-    "thaumaturge:leaves_silverwood",
-    "thaumaturge:ethereal_bloom",
-    "thaumaturge:log_silverwood",
-    "thaumaturge:shimmerleaf"
+    {
+      "item": "thaumaturge:sapling_silverwood"
+    },
+    {
+      "item": "thaumaturge:ethereal_bloom"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    },
+    {
+      "item": "thaumaturge:leaves_silverwood"
+    },
+    {
+      "item": "thaumaturge:ethereal_bloom"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    }
   ],
   "instability": 0,
   "research": {

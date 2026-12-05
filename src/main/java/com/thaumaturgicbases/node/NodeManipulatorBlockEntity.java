@@ -1,5 +1,7 @@
 package com.thaumaturgicbases.node;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
@@ -15,7 +17,7 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -23,9 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB TileNodeManipulator. Works on the aura node right below it (not a jarred or energised one) with the node focus
@@ -92,7 +92,7 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
     }
 
     private Optional<NodeFocus> focusEntry(Level level) {
-        Identifier id = focus.get(TBComponents.NODE_FOCUS.get());
+        ResourceLocation id = focus.get(TBComponents.NODE_FOCUS.get());
         if (id == null) return Optional.empty();
         return level.registryAccess().lookup(NodeFocus.REGISTRY_KEY)
                 .flatMap(r -> r.get(ResourceKey.create(NodeFocus.REGISTRY_KEY, id))).map(Holder::value);
@@ -116,7 +116,7 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
         if (f.refundChance() > 0) be.refund(level, node, f.refundChance());
         if (f.regenChance() > 0) be.regen(level, node, f.regenChance());
         if (level.getGameTime() % 20 != 0) return;
-        int s = f.stepFor(node.kind(), node.trait());
+        int s = f.stepFor(node.getNodeType(), node.getNodeModifier());
         // the beam shows while a step runs or while the focus's passive effects (refund/regen) act; the latter is
         // focus config, not manipulator state
         boolean passive = f.refundChance() > 0 || f.regenChance() > 0;
@@ -146,10 +146,10 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
             stop();
             return;
         }
-        st.setType().ifPresent(node::reclassify);
+        st.setType().ifPresent(node::setNodeType);
         st.setModifier().ifPresent(m -> {
             NodeModifier mod = NodeFocus.modifier(m);
-            node.assignTrait(mod);
+            node.setNodeModifier(mod);
         });
         node.setChanged();
         stop();
@@ -171,28 +171,27 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
     /** Speed: every aspect below its base gains a point {@code chance} of the time. */
     private static void regen(Level level, BlockEntityNode node, float chance) {
         if (level.getRandom().nextFloat() >= chance) return;
-        for (AspectInstance a : node.capacity().entries()) {
-            if (node.amountOf(a.aspect()) < node.capacityOf(a.aspect())) node.fill(a.aspect(), 1);
+        for (AspectInstance a : node.getAspectsBase().entries()) {
+            if (node.amountOf(a.aspect()) < node.getAspectsBase().amountOf(a.aspect())) node.fill(a.aspect(), 1);
         }
     }
 
     private static void beam(ServerLevel level, BlockPos pos, int color) {
-        DustParticleOptions dust = new DustParticleOptions(color, 0.8F);
+        DustParticleOptions dust = new DustParticleOptions(net.minecraft.world.phys.Vec3.fromRGB24(color).toVector3f(), 0.8F);
         for (int i = 0; i < 4; i++) {
             level.sendParticles(dust, pos.getX() + 0.5, pos.getY() + 0.3 - i * 0.25, pos.getZ() + 0.5, 1, 0.02, 0.02, 0.02, 0.0);
         }
     }
 
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+    /** Drops the focus when the block is broken (called from NodeManipulatorBlock.onRemove). */
+    public void dropFocus(BlockPos pos) {
         if (level != null && !focus.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, focus);
-        super.preRemoveSideEffects(pos, state);
     }
 
     @Override
-    protected void saveAdditional(ValueOutput out) {
-        super.saveAdditional(out);
-        if (!focus.isEmpty()) out.store("focus", ItemStack.CODEC, focus);
+    protected void saveAdditional(CompoundTag out, HolderLookup.Provider registries) {
+        super.saveAdditional(out, registries);
+        if (!focus.isEmpty()) out.put("focus", focus.save(registries));
         out.putString("state", state.id());
         if (state == State.STEPPING) {
             out.putInt("step", step);
@@ -201,11 +200,11 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in);
-        focus = in.read("focus", ItemStack.CODEC).orElse(ItemStack.EMPTY);
-        boolean stepping = State.of(in.getStringOr("state", "")) == State.STEPPING;
-        enter(stepping ? in.getIntOr("step", -1) : -1);
-        if (state == State.STEPPING) workTime = in.getIntOr("work_time", 0);
+    protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
+        super.loadAdditional(in, registries);
+        focus = ItemStack.parseOptional(registries, in.getCompound("focus"));
+        boolean stepping = State.of(in.getString("state")) == State.STEPPING;
+        enter(stepping ? (in.contains("step") ? in.getInt("step") : -1) : -1);
+        if (state == State.STEPPING) workTime = in.getInt("work_time");
     }
 }

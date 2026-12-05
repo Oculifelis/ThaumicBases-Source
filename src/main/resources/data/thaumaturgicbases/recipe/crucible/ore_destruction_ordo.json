@@ -14,7 +14,9 @@
       "amount": 3
     }
   ],
-  "catalyst": "thaumaturge:crystal_ordo",
+  "catalyst": {
+    "item": "thaumaturge:crystal_ordo"
+  },
   "research": {
     "entry": "thaumaturgicbases:ore_destruction"
   },

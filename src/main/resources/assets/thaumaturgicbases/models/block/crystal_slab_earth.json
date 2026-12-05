@@ -1,17 +1,9 @@
 {
   "parent": "minecraft:block/slab",
   "textures": {
-    "bottom": {
-      "sprite": "thaumaturgicbases:block/crystal_block_earth",
-      "force_translucent": true
-    },
-    "side": {
-      "sprite": "thaumaturgicbases:block/crystal_block_earth",
-      "force_translucent": true
-    },
-    "top": {
-      "sprite": "thaumaturgicbases:block/crystal_block_earth",
-      "force_translucent": true
-    }
-  }
+    "bottom": "thaumaturgicbases:block/crystal_block_earth",
+    "side": "thaumaturgicbases:block/crystal_block_earth",
+    "top": "thaumaturgicbases:block/crystal_block_earth"
+  },
+  "render_type": "minecraft:translucent"
 }

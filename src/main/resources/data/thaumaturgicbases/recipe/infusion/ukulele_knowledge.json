@@ -26,15 +26,31 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturge:log_greatwood",
+  "catalyst": {
+    "item": "thaumaturge:log_greatwood"
+  },
   "components": [
-    "minecraft:note_block",
-    "thaumaturge:arcane_ear",
-    "minecraft:string",
-    "minecraft:note_block",
-    "thaumaturge:curio_knowledge",
-    "thaumaturge:scribing_tools",
-    "thaumaturge:thaumonomicon"
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:arcane_ear"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:curio_knowledge"
+    },
+    {
+      "item": "thaumaturge:scribing_tools"
+    },
+    {
+      "item": "thaumaturge:thaumonomicon"
+    }
   ],
   "instability": 5,
   "research": {

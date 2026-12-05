@@ -10,7 +10,9 @@
       "amount": 3
     }
   ],
-  "catalyst": "minecraft:ice",
+  "catalyst": {
+    "item": "minecraft:ice"
+  },
   "research": {
     "entry": "thaumaturgicbases:alchemy_restoration"
   },

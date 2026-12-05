@@ -31,8 +31,8 @@ public class SpawnerCompassItem extends Item {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
-        if ((entity.tickCount + entity.getId()) % 20 != 0) return;
+    public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level world, Entity entity, int slot, boolean selected) {
+        if (!(world instanceof ServerLevel level) || (entity.tickCount + entity.getId()) % 20 != 0) return;
         Optional<GlobalPos> target = nearest(level, entity.blockPosition()).map(p -> GlobalPos.of(level.dimension(), p));
         LodestoneTracker old = stack.get(DataComponents.LODESTONE_TRACKER);
         if (target.isEmpty()) {

@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#thaumaturgicbases:nether_logs"
+    {
+      "tag": "thaumaturgicbases:nether_logs"
+    }
   ],
   "result": {
     "id": "thaumaturgicbases:nether_planks",

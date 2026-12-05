@@ -14,16 +14,34 @@
       "amount": 8
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "thaumaturge:lamp_arcane",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:cinderpearl",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:lamp_arcane",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:cinderpearl",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "thaumaturge:lamp_arcane"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:cinderpearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:lamp_arcane"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:cinderpearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 3,
   "research": {

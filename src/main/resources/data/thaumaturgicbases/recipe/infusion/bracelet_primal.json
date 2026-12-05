@@ -30,74 +30,56 @@
       "amount": 24
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "thaumaturge:wand_cap_void",
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "thaumaturge:wand_cap_void"
+    },
+    {
+      "type": "neoforge:components",
       "items": "thaumaturgicbases:casting_bracelet",
       "components": {
-        "minecraft:custom_model_data": {
-          "strings": [
-            "reed"
-          ]
-        }
+        "minecraft:custom_model_data": 6
       }
     },
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "items": "thaumaturgicbases:casting_bracelet",
       "components": {
-        "minecraft:custom_model_data": {
-          "strings": [
-            "bone"
-          ]
-        }
+        "minecraft:custom_model_data": 7
       }
     },
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "items": "thaumaturgicbases:casting_bracelet",
       "components": {
-        "minecraft:custom_model_data": {
-          "strings": [
-            "obsidian"
-          ]
-        }
-      }
-    },
-    "thaumaturge:wand_cap_void",
-    {
-      "neoforge:ingredient_type": "neoforge:components",
-      "items": "thaumaturgicbases:casting_bracelet",
-      "components": {
-        "minecraft:custom_model_data": {
-          "strings": [
-            "blaze"
-          ]
-        }
+        "minecraft:custom_model_data": 8
       }
     },
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "thaumaturge:wand_cap_void"
+    },
+    {
+      "type": "neoforge:components",
       "items": "thaumaturgicbases:casting_bracelet",
       "components": {
-        "minecraft:custom_model_data": {
-          "strings": [
-            "ice"
-          ]
-        }
+        "minecraft:custom_model_data": 10
       }
     },
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "items": "thaumaturgicbases:casting_bracelet",
       "components": {
-        "minecraft:custom_model_data": {
-          "strings": [
-            "quartz"
-          ]
-        }
+        "minecraft:custom_model_data": 9
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturgicbases:casting_bracelet",
+      "components": {
+        "minecraft:custom_model_data": 11
       }
     }
   ],
@@ -113,11 +95,7 @@
         "rod": "thaumaturgicbases:bracelet_primal",
         "sceptre": false
       },
-      "minecraft:custom_model_data": {
-        "strings": [
-          "primal"
-        ]
-      },
+      "minecraft:custom_model_data": 13,
       "thaumaturge:warp": 3
     }
   }

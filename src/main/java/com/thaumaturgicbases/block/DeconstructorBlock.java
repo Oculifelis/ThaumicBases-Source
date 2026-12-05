@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.block;
 
+import net.minecraft.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.mojang.serialization.MapCodec;
 import com.thaumaturgicbases.TBDevices;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB's Entity Deconstructor: a plate that hurts whatever stands on it and teaches the player who last clicked it
@@ -57,9 +58,9 @@ public class DeconstructorBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof DeconstructorBlockEntity d)) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof DeconstructorBlockEntity d)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             if (KnowledgeAccess.of(player).isResearchComplete(ThaumaturgicBases.id("entity_deconstructor_adv")) && d.addCrystal(stack)) {
                 stack.consume(1, player);
@@ -67,6 +68,6 @@ public class DeconstructorBlock extends BaseEntityBlock {
             d.setOwner(player);
             player.sendSystemMessage(Component.translatable("thaumaturgicbases.deconstructor_linked").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
         }
-        return InteractionResult.SUCCESS;
+        return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 }

@@ -16,7 +16,9 @@
       "amount": 2
     }
   ],
-  "catalyst": "minecraft:allium",
+  "catalyst": {
+    "item": "minecraft:allium"
+  },
   "research": {
     "entry": "thaumaturgicbases:fluxium"
   },

@@ -6,7 +6,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "minecraft:gravel",
+  "catalyst": {
+    "item": "minecraft:gravel"
+  },
   "research": {
     "entry": "thaumaturgicbases:alchemy_restoration"
   },

@@ -14,16 +14,34 @@
       "amount": 16
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "minecraft:ender_pearl",
-    "thaumaturgicbases:crystal_block_entropy",
-    "minecraft:ender_pearl",
-    "thaumaturgicbases:crystal_block_entropy",
-    "minecraft:ender_pearl",
-    "thaumaturgicbases:crystal_block_entropy",
-    "minecraft:ender_pearl",
-    "thaumaturgicbases:crystal_block_entropy"
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_entropy"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_entropy"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_entropy"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_entropy"
+    }
   ],
   "instability": 3,
   "research": {

@@ -23,7 +23,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -66,29 +69,29 @@ public final class TBRegistry {
 
     // Thauminite (TB.Thauminite)
     public static final DeferredItem<Item> THAUMINITE_NUGGET = item("thauminite_nugget", Item::new);
-    public static final DeferredItem<Item> THAUMINITE_INGOT = item("thauminite_ingot", Item::new, p -> p.trimMaterial(TBMaterials.TRIM_THAUMINITE));
+    public static final DeferredItem<Item> THAUMINITE_INGOT = item("thauminite_ingot", Item::new);
     public static final DeferredBlock<Block> THAUMINITE_BLOCK = block("thauminite_block", Block::new,
             p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(5.0f, 8.0f).sound(SoundType.METAL).requiresCorrectToolForDrops());
-    public static final DeferredItem<Item> THAUMINITE_SWORD = item("thauminite_sword", Item::new,
-            p -> p.sword(TBMaterials.TOOL_THAUMINITE, 3.0F, -2.4F));
-    public static final DeferredItem<Item> THAUMINITE_PICKAXE = item("thauminite_pickaxe", Item::new,
-            p -> p.pickaxe(TBMaterials.TOOL_THAUMINITE, 1.0F, -2.8F));
+    public static final DeferredItem<SwordItem> THAUMINITE_SWORD = item("thauminite_sword",
+            p -> new SwordItem(TBMaterials.TOOL_THAUMINITE, p.attributes(SwordItem.createAttributes(TBMaterials.TOOL_THAUMINITE, 3, -2.4F))));
+    public static final DeferredItem<PickaxeItem> THAUMINITE_PICKAXE = item("thauminite_pickaxe",
+            p -> new PickaxeItem(TBMaterials.TOOL_THAUMINITE, p.attributes(DiggerItem.createAttributes(TBMaterials.TOOL_THAUMINITE, 1.0F, -2.8F))));
     public static final DeferredItem<AxeItem> THAUMINITE_AXE = item("thauminite_axe",
-            p -> new AxeItem(TBMaterials.TOOL_THAUMINITE, 5.0F, -3.0F, p));
+            p -> new AxeItem(TBMaterials.TOOL_THAUMINITE, p.attributes(DiggerItem.createAttributes(TBMaterials.TOOL_THAUMINITE, 5.0F, -3.0F))));
     public static final DeferredItem<ShovelItem> THAUMINITE_SHOVEL = item("thauminite_shovel",
-            p -> new ShovelItem(TBMaterials.TOOL_THAUMINITE, 1.5F, -3.0F, p));
+            p -> new ShovelItem(TBMaterials.TOOL_THAUMINITE, p.attributes(DiggerItem.createAttributes(TBMaterials.TOOL_THAUMINITE, 1.5F, -3.0F))));
     public static final DeferredItem<HoeItem> THAUMINITE_HOE = item("thauminite_hoe",
-            p -> new HoeItem(TBMaterials.TOOL_THAUMINITE, -3.0F, 0.0F, p));
+            p -> new HoeItem(TBMaterials.TOOL_THAUMINITE, p.attributes(DiggerItem.createAttributes(TBMaterials.TOOL_THAUMINITE, -3.0F, 0.0F))));
     public static final DeferredItem<ShearsItem> THAUMINITE_SHEARS = item("thauminite_shears", ShearsItem::new,
             p -> p.durability(974).component(DataComponents.TOOL, ShearsItem.createToolProperties()));
-    public static final DeferredItem<VisGearArmorItem> THAUMINITE_HELMET = item("thauminite_helmet", VisGearArmorItem::new,
-            p -> p.humanoidArmor(TBMaterials.ARMOR_THAUMINITE, ArmorType.HELMET));
-    public static final DeferredItem<VisGearArmorItem> THAUMINITE_CHESTPLATE = item("thauminite_chestplate", VisGearArmorItem::new,
-            p -> p.humanoidArmor(TBMaterials.ARMOR_THAUMINITE, ArmorType.CHESTPLATE));
-    public static final DeferredItem<VisGearArmorItem> THAUMINITE_LEGGINGS = item("thauminite_leggings", VisGearArmorItem::new,
-            p -> p.humanoidArmor(TBMaterials.ARMOR_THAUMINITE, ArmorType.LEGGINGS));
-    public static final DeferredItem<VisGearArmorItem> THAUMINITE_BOOTS = item("thauminite_boots", VisGearArmorItem::new,
-            p -> p.humanoidArmor(TBMaterials.ARMOR_THAUMINITE, ArmorType.BOOTS));
+    public static final DeferredItem<VisGearArmorItem> THAUMINITE_HELMET = item("thauminite_helmet",
+            p -> new VisGearArmorItem(ArmorItem.Type.HELMET, p));
+    public static final DeferredItem<VisGearArmorItem> THAUMINITE_CHESTPLATE = item("thauminite_chestplate",
+            p -> new VisGearArmorItem(ArmorItem.Type.CHESTPLATE, p));
+    public static final DeferredItem<VisGearArmorItem> THAUMINITE_LEGGINGS = item("thauminite_leggings",
+            p -> new VisGearArmorItem(ArmorItem.Type.LEGGINGS, p));
+    public static final DeferredItem<VisGearArmorItem> THAUMINITE_BOOTS = item("thauminite_boots",
+            p -> new VisGearArmorItem(ArmorItem.Type.BOOTS, p));
 
     // Wand parts (CAP_thauminite, ROD_tbthaumium, ROD_tbvoid)
     public static final DeferredItem<ItemWandCap> WAND_CAP_THAUMINITE = item("wand_cap_thauminite",
@@ -114,7 +117,7 @@ public final class TBRegistry {
     }
 
     public static final DeferredBlock<PyrofluidBlock> PYROFLUID = BLOCKS.registerBlock("pyrofluid", PyrofluidBlock::new,
-            p -> p.mapColor(MapColor.FIRE).strength(5.0f).lightLevel(s -> 15).noOcclusion().randomTicks()
+            BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).strength(5.0f).lightLevel(s -> 15).noOcclusion().randomTicks()
                     .pushReaction(PushReaction.BLOCK).sound(SoundType.AMETHYST));
     public static final DeferredItem<PyrofluidBucketItem> PYROFLUID_BUCKET = item("pyrofluid_bucket", PyrofluidBucketItem::new,
             p -> p.stacksTo(1).craftRemainder(Items.BUCKET));
@@ -142,21 +145,34 @@ public final class TBRegistry {
     }
 
     static <I extends Item> DeferredItem<I> item(String name, Function<Item.Properties, I> factory, UnaryOperator<Item.Properties> props) {
-        DeferredItem<I> item = ITEMS.registerItem(name, factory, props);
+        DeferredItem<I> item = ITEMS.register(name, id -> factory.apply(props.apply(new Item.Properties())));
         TAB_ITEMS.add(item);
         return item;
     }
 
     static <B extends Block> DeferredBlock<B> block(String name, Function<BlockBehaviour.Properties, B> factory,
                                                     UnaryOperator<BlockBehaviour.Properties> props) {
-        DeferredBlock<B> block = BLOCKS.registerBlock(name, factory, props);
+        DeferredBlock<B> block = BLOCKS.registerBlock(name, factory, props.apply(BlockBehaviour.Properties.of()));
         TAB_ITEMS.add(ITEMS.registerSimpleBlockItem(block));
         return block;
     }
 
+    /** An item that is not added to the creative tab list (1.21.1 DeferredRegister takes built Properties). */
+    public static <I extends Item> DeferredItem<I> rawItem(String name, Function<Item.Properties, I> factory, UnaryOperator<Item.Properties> props) {
+        return ITEMS.register(name, id -> factory.apply(props.apply(new Item.Properties())));
+    }
+
+    /** A block without a block item (1.21.1 DeferredRegister takes built Properties). */
+    public static <B extends Block> DeferredBlock<B> rawBlock(String name, Function<BlockBehaviour.Properties, B> factory,
+                                                             UnaryOperator<BlockBehaviour.Properties> props) {
+        return BLOCKS.registerBlock(name, factory, props.apply(BlockBehaviour.Properties.of()));
+    }
+
     static void register(IEventBus bus) {
+        TBMaterials.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
+        TBParticles.register(bus);
     }
 }

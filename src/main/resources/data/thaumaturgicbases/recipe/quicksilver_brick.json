@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "Q": "#c:storage_blocks/quicksilver"
+    "Q": {
+      "tag": "c:storage_blocks/quicksilver"
+    }
   },
   "pattern": [
     "QQ",

@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "thaumaturgicbases:crystal_block_entropy"
+    "#": {
+      "item": "thaumaturgicbases:crystal_block_entropy"
+    }
   },
   "pattern": [
     "###"

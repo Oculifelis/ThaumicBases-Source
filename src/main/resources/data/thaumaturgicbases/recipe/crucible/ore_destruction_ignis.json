@@ -14,7 +14,9 @@
       "amount": 3
     }
   ],
-  "catalyst": "thaumaturge:crystal_ignis",
+  "catalyst": {
+    "item": "thaumaturge:crystal_ignis"
+  },
   "research": {
     "entry": "thaumaturgicbases:ore_destruction"
   },

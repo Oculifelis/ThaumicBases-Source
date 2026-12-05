@@ -63,7 +63,7 @@ public final class TBBracelets {
         }
     }
 
-    public static final DeferredItem<CastingBraceletItem> CASTING_BRACELET = TBRegistry.ITEMS.registerItem("casting_bracelet",
+    public static final DeferredItem<CastingBraceletItem> CASTING_BRACELET = TBRegistry.rawItem("casting_bracelet",
             CastingBraceletItem::new, p -> p.stacksTo(1));
 
     static {

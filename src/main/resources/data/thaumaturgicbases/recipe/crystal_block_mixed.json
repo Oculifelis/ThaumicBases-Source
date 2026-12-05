@@ -2,12 +2,24 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "thaumaturgicbases:crystal_block_air",
-    "thaumaturgicbases:crystal_block_fire",
-    "thaumaturgicbases:crystal_block_water",
-    "thaumaturgicbases:crystal_block_earth",
-    "thaumaturgicbases:crystal_block_order",
-    "thaumaturgicbases:crystal_block_entropy"
+    {
+      "item": "thaumaturgicbases:crystal_block_air"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_fire"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_water"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_earth"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_order"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_entropy"
+    }
   ],
   "result": {
     "id": "thaumaturgicbases:crystal_block_mixed",

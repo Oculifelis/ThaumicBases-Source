@@ -6,9 +6,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.storage.TagValueInput;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
@@ -47,13 +45,13 @@ final class SelfTest {
     private static void check(HolderLookup.Provider reg, String name, Supplier<BlockEntity> make, CompoundTag in, CompoundTag expect,
             String... absent) {
         BlockEntity a = make.get();
-        a.loadCustomOnly(TagValueInput.create(ProblemReporter.DISCARDING, reg, in));
+        a.loadCustomOnly(in, reg);
         CompoundTag first = a.saveCustomOnly(reg);
         BlockEntity b = make.get();
-        b.loadCustomOnly(TagValueInput.create(ProblemReporter.DISCARDING, reg, first));
+        b.loadCustomOnly(first, reg);
         CompoundTag second = b.saveCustomOnly(reg);
         boolean ok = first.equals(second);
-        for (String k : expect.keySet()) {
+        for (String k : expect.getAllKeys()) {
             ok &= expect.get(k).equals(first.get(k));
         }
         for (String k : absent) {

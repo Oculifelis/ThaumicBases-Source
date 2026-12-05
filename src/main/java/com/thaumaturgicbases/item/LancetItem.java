@@ -5,16 +5,23 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.SimpleTier;
 
 /** The Crimson Lancet: every third hit in a row on one target gives its holder half a heart. */
-public class LancetItem extends Item {
+public class LancetItem extends SwordItem {
     private static final int HITS = 3;
     private static final float HEAL = 1.0F;
+    /** The diamond tier with the lancet's uses. */
+    private static final Tier TIER = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1200, Tiers.DIAMOND.getSpeed(), Tiers.DIAMOND.getAttackDamageBonus(),
+            Tiers.DIAMOND.getEnchantmentValue(), Tiers.DIAMOND::getRepairIngredient);
 
     private record Streak(int target, int hits) {
     }
@@ -22,7 +29,7 @@ public class LancetItem extends Item {
     private static final Map<LivingEntity, Streak> STREAKS = new WeakHashMap<>();
 
     public LancetItem(Properties props) {
-        super(props);
+        super(TIER, props);
     }
 
     @Override

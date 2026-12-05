@@ -6,7 +6,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -102,8 +102,8 @@ public class AmmoJarMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public void clicked(int slot, int button, ContainerInput input, Player player) {
-        if (input == ContainerInput.SWAP && button == revolverSlot) return;
+    public void clicked(int slot, int button, ClickType input, Player player) {
+        if (input == ClickType.SWAP && button == revolverSlot) return;
         super.clicked(slot, button, input, player);
     }
 

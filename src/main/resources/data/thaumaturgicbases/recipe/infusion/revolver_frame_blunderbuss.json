@@ -14,14 +14,28 @@
       "amount": 16
     }
   ],
-  "catalyst": "thaumaturge:metal_thaumium",
+  "catalyst": {
+    "item": "thaumaturge:metal_thaumium"
+  },
   "components": [
-    "minecraft:fire_charge",
-    "minecraft:blaze_rod",
-    "thaumaturge:salis_mundus",
-    "minecraft:dragon_breath",
-    "minecraft:blaze_rod",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 4,
   "research": {

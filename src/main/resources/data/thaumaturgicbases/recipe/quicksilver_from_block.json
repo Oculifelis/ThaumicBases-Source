@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "thaumaturgicbases:quicksilver_block"
+    {
+      "item": "thaumaturgicbases:quicksilver_block"
+    }
   ],
   "result": {
     "id": "thaumaturge:quicksilver",

@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.item;
 
+import net.minecraft.world.InteractionResultHolder;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
@@ -10,7 +11,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -33,11 +33,11 @@ public class KnoseFragmentItem extends Item {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         KnoseInsight insight = stack.get(TBComponents.KNOSE_INSIGHT.get());
         if (insight == null) {
-            return InteractionResult.PASS;
+            return InteractionResultHolder.pass(stack);
         }
         if (player instanceof ServerPlayer server) {
             for (TBComponents.Grant grant : insight.grants()) {
@@ -49,6 +49,6 @@ public class KnoseFragmentItem extends Item {
             stack.consume(1, player);
         }
         level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.0F);
-        return InteractionResult.SUCCESS;
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 }

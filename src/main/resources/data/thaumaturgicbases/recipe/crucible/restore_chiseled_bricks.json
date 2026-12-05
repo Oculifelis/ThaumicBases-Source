@@ -6,7 +6,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "minecraft:stone_bricks",
+  "catalyst": {
+    "item": "minecraft:stone_bricks"
+  },
   "research": {
     "entry": "thaumaturgicbases:alchemy_restoration"
   },

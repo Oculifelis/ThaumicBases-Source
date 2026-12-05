@@ -10,7 +10,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * JEI: the Advanced Alchemical Furnace is a catalyst on Thaumaturge's essentia smelting page and the two anvils on the
@@ -26,14 +26,14 @@ public final class TBJeiPlugin implements IModPlugin {
             "overchanter", "relocator", "inverse_relocator", "campfire", "brazier"};
 
     @Override
-    public Identifier getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return ThaumaturgicBases.id("jei");
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addCraftingStation(AspectFromStacksCategory.RECIPE_TYPE, TBDevices.ADVANCED_FURNACE.get());
-        registration.addCraftingStation(RecipeTypes.ANVIL, TBDevices.THAUMIC_ANVIL.get(), TBDevices.VOID_ANVIL.get());
+        registration.addRecipeCatalysts(AspectFromStacksCategory.RECIPE_TYPE, TBDevices.ADVANCED_FURNACE.get());
+        registration.addRecipeCatalysts(RecipeTypes.ANVIL, TBDevices.THAUMIC_ANVIL.get(), TBDevices.VOID_ANVIL.get());
     }
 
     @Override

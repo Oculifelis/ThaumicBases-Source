@@ -18,14 +18,28 @@
       "amount": 16
     }
   ],
-  "catalyst": "thaumaturge:metal_thaumium",
+  "catalyst": {
+    "item": "thaumaturge:metal_thaumium"
+  },
   "components": [
-    "minecraft:flint",
-    "thaumaturge:log_greatwood",
-    "thaumaturge:salis_mundus",
-    "minecraft:spyglass",
-    "thaumaturge:log_greatwood",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "thaumaturge:log_greatwood"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:spyglass"
+    },
+    {
+      "item": "thaumaturge:log_greatwood"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 4,
   "research": {

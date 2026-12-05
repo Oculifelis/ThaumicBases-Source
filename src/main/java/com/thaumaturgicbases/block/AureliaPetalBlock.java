@@ -4,13 +4,13 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A fallen Aurelia petal lying on the ground; its loot table drops the Aurelia Petal item. */
-public class AureliaPetalBlock extends VegetationBlock {
+public class AureliaPetalBlock extends BushBlock {
     public static final MapCodec<AureliaPetalBlock> CODEC = simpleCodec(AureliaPetalBlock::new);
     private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 4, 12);
 
@@ -19,7 +19,7 @@ public class AureliaPetalBlock extends VegetationBlock {
     }
 
     @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
+    protected MapCodec<? extends BushBlock> codec() {
         return CODEC;
     }
 

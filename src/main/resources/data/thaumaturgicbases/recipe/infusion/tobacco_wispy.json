@@ -16,10 +16,16 @@
       "amount": 2
     }
   ],
-  "catalyst": "thaumaturgicbases:tobacco_pile",
+  "catalyst": {
+    "item": "thaumaturgicbases:tobacco_pile"
+  },
   "components": [
-    "thaumaturge:salis_mundus",
-    "thaumaturge:essentia_crystal"
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    }
   ],
   "instability": 1,
   "research": {

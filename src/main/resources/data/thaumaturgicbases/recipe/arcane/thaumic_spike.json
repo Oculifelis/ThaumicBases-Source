@@ -8,9 +8,15 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "*": "thaumaturge:nugget_thaumium",
-    "#": "thaumaturge:ingot_thaumium",
-    "_": "thaumaturgicbases:iron_spike"
+    "*": {
+      "item": "thaumaturge:nugget_thaumium"
+    },
+    "#": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "_": {
+      "item": "thaumaturgicbases:iron_spike"
+    }
   },
   "pattern": [
     " * ",

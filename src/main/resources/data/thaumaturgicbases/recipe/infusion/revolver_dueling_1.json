@@ -11,7 +11,7 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
+    "type": "neoforge:components",
     "items": [
       "thaumaturgicbases:revolver",
       "thaumaturgicbases:musket"
@@ -24,11 +24,21 @@
     }
   },
   "components": [
-    "thaumaturge:salis_mundus",
-    "#minecraft:beds",
-    "thaumaturge:salis_mundus",
-    "minecraft:ghast_tear",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "tag": "minecraft:beds"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 2,
   "research": {

@@ -6,7 +6,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "#c:glass_blocks/colorless",
+  "catalyst": {
+    "tag": "c:glass_blocks/colorless"
+  },
   "research": {
     "entry": "thaumaturgicbases:strong_entropy"
   },

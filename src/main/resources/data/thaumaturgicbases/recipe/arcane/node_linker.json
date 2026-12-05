@@ -2,12 +2,24 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "T": "thaumaturge:vis_relay",
-    "P": "thaumaturge:primal_charm",
-    "A": "thaumaturge:stone_arcane",
-    "B": "thaumaturge:stone_arcane_brick",
-    "O": "minecraft:obsidian",
-    "N": "thaumaturge:alumentum"
+    "T": {
+      "item": "thaumaturge:vis_relay"
+    },
+    "P": {
+      "item": "thaumaturge:primal_charm"
+    },
+    "A": {
+      "item": "thaumaturge:stone_arcane"
+    },
+    "B": {
+      "item": "thaumaturge:stone_arcane_brick"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "N": {
+      "item": "thaumaturge:alumentum"
+    }
   },
   "pattern": [
     "TPT",

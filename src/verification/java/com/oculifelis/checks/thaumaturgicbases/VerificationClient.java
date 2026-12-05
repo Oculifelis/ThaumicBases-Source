@@ -15,7 +15,7 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -70,7 +70,7 @@ public final class VerificationClient {
                 mc.options.framerateLimit().set(30);
                 mc.options.renderDistance().set(4);
                 mc.options.simulationDistance().set(5);
-                GLFW.glfwSetWindowPos(mc.getWindow().handle(), -4000, -4000);
+                GLFW.glfwSetWindowPos(mc.getWindow().getWindow(), -4000, -4000);
                 configured = true;
                 LOG.info("CLIENTCHECK {} armed in {}", TARGET, actual);
             }
@@ -92,9 +92,9 @@ public final class VerificationClient {
             }
             if (!creating && mc.screen instanceof TitleScreen title && mc.getOverlay() == null) {
                 creating = true;
-                LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, LevelSettings.DifficultySettings.DEFAULT, true, WorldDataConfiguration.DEFAULT);
+                LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new net.minecraft.world.level.GameRules(), WorldDataConfiguration.DEFAULT);
                 LOG.info("CLIENTCHECK {} creating fresh world {}", TARGET, WORLD);
-                mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(20261113L, false, false), WorldPresets::createFlatWorldDimensions, title);
+                mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(20261113L, false, false), access -> access.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), title);
             }
             return;
         }
@@ -126,12 +126,12 @@ public final class VerificationClient {
         }
         if (serverFailure != null) throw new IllegalStateException("Research preparation failed", serverFailure);
         if (worldTicks >= 100 && GRANTED.get() && !opened) {
-            Identifier category = Identifier.fromNamespaceAndPath(TARGET, TARGET);
+            ResourceLocation category = ResourceLocation.fromNamespaceAndPath(TARGET, TARGET);
             ThaumonomiconBrowserScreen.rememberEntry(null);
             Field remembered = ThaumonomiconBrowserScreen.class.getDeclaredField("rememberedCategory");
             remembered.setAccessible(true);
             remembered.set(null, category);
-            var item = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("thaumaturge", "thaumonomicon"));
+            var item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("thaumaturge", "thaumonomicon"));
             if (item == Items.AIR) throw new IllegalStateException("Thaumonomicon item is missing");
             mc.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
             mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
@@ -146,8 +146,8 @@ public final class VerificationClient {
             if (active == null) throw new IllegalStateException("No active research category");
             Method id = active.getClass().getDeclaredMethod("id");
             id.setAccessible(true);
-            Identifier selected = (Identifier) id.invoke(active);
-            Identifier wanted = Identifier.fromNamespaceAndPath(TARGET, TARGET);
+            ResourceLocation selected = (ResourceLocation) id.invoke(active);
+            ResourceLocation wanted = ResourceLocation.fromNamespaceAndPath(TARGET, TARGET);
             if (!wanted.equals(selected)) throw new IllegalStateException("Wrong research tab " + selected + " expected " + wanted);
             Field modelField = ThaumonomiconBrowserScreen.class.getDeclaredField("model");
             modelField.setAccessible(true);
@@ -155,7 +155,7 @@ public final class VerificationClient {
             Method shown = model.getClass().getDeclaredMethod("shown", active.getClass());
             shown.setAccessible(true);
             if (!Boolean.TRUE.equals(shown.invoke(model, active))) throw new IllegalStateException("The selected tab is hidden");
-            Method entriesOf = model.getClass().getDeclaredMethod("entriesOf", Identifier.class);
+            Method entriesOf = model.getClass().getDeclaredMethod("entriesOf", ResourceLocation.class);
             entriesOf.setAccessible(true);
             entries = ((List<?>) entriesOf.invoke(model, wanted)).size();
             if (entries == 0) throw new IllegalStateException("The selected tab has no entries");
@@ -166,7 +166,7 @@ public final class VerificationClient {
             shotQueued = true;
             shotAt = worldTicks;
             screenshot = "verification-" + TARGET + "-" + System.currentTimeMillis() + ".png";
-            Screenshot.grab(mc.gameDirectory, screenshot, mc.getMainRenderTarget(), 1, message -> {
+            Screenshot.grab(mc.gameDirectory, screenshot, mc.getMainRenderTarget(), message -> {
                 LOG.info("CLIENTCHECK SCREENSHOT {}", new File(new File(mc.gameDirectory, "screenshots"), screenshot).getAbsolutePath());
                 CAPTURED.set(true);
             });

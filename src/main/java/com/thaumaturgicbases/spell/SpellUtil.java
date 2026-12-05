@@ -77,7 +77,7 @@ final class SpellUtil {
         if (vis <= 0.0F || !(ctx.caster() instanceof Player player) || player.getAbilities().instabuild) {
             return true;
         }
-        return CasterManager.drawVisFromPack(player, vis);
+        return CasterManager.consumeVisFromInventory(player, vis);
     }
 
     /** Drops one crystallised essentia of an aspect at a block. */

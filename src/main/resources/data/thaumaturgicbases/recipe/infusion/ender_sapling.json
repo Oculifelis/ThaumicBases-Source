@@ -24,10 +24,12 @@
       "amount": 2
     }
   ],
-  "catalyst": "thaumaturge:sapling_silverwood",
+  "catalyst": {
+    "item": "thaumaturge:sapling_silverwood"
+  },
   "components": [
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:ordo"
@@ -35,9 +37,11 @@
       },
       "items": "thaumaturge:essentia_crystal"
     },
-    "minecraft:ender_pearl",
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:perditio"
@@ -45,12 +49,20 @@
       },
       "items": "thaumaturge:essentia_crystal"
     },
-    "thaumaturge:nitor_yellow",
-    "minecraft:ender_pearl",
-    "minecraft:ender_pearl",
-    "thaumaturge:ethereal_bloom",
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "thaumaturge:nitor_yellow"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "thaumaturge:ethereal_bloom"
+    },
+    {
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:ordo"
@@ -58,9 +70,11 @@
       },
       "items": "thaumaturge:essentia_crystal"
     },
-    "minecraft:ender_pearl",
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:perditio"
@@ -68,7 +82,9 @@
       },
       "items": "thaumaturge:essentia_crystal"
     },
-    "thaumaturge:nitor_yellow"
+    {
+      "item": "thaumaturge:nitor_yellow"
+    }
   ],
   "instability": 7,
   "research": {

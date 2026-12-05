@@ -1,0 +1,41 @@
+{
+  "parent": "thaumaturgicbases:item/musket/standard",
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 1
+      },
+      "model": "thaumaturgicbases:item/musket/flintlock"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 2
+      },
+      "model": "thaumaturgicbases:item/musket/blunderbuss"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 3
+      },
+      "model": "thaumaturgicbases:item/musket/vis"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 4
+      },
+      "model": "thaumaturgicbases:item/musket/executioner"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 5
+      },
+      "model": "thaumaturgicbases:item/musket/watcher"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 6
+      },
+      "model": "thaumaturgicbases:item/musket/bloodletter"
+    }
+  ]
+}

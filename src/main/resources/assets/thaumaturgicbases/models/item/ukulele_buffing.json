@@ -1,6 +1,27 @@
 {
   "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
   "textures": {
-    "layer0": "thaumaturgicbases:item/ukulele_buffing"
+    "particle": "thaumaturgicbases:item/ukulele_buffing"
+  },
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {
+      "layer0": "thaumaturgicbases:item/ukulele_buffing"
+    }
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "thaumaturgicbases:item/ukulele_hand"
+    },
+    "thirdperson_righthand": {
+      "parent": "thaumaturgicbases:item/ukulele_hand"
+    },
+    "firstperson_lefthand": {
+      "parent": "thaumaturgicbases:item/ukulele_hand"
+    },
+    "thirdperson_lefthand": {
+      "parent": "thaumaturgicbases:item/ukulele_hand"
+    }
   }
 }

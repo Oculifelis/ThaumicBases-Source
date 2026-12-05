@@ -14,11 +14,19 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturgicbases:focus_setting_thauminite_inert",
+  "catalyst": {
+    "item": "thaumaturgicbases:focus_setting_thauminite_inert"
+  },
   "components": [
-    "thaumaturge:salis_mundus",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 5,
   "research": {

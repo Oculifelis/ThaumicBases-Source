@@ -10,7 +10,9 @@
       "amount": 8
     }
   ],
-  "catalyst": "minecraft:lava_bucket",
+  "catalyst": {
+    "item": "minecraft:lava_bucket"
+  },
   "research": {
     "entry": "thaumaturgicbases:pyrofluid"
   },

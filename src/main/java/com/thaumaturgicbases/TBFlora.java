@@ -6,6 +6,7 @@ import com.thaumaturgicbases.block.AureliaPetalBlock;
 import com.thaumaturgicbases.block.BriarBlock;
 import com.thaumaturgicbases.block.FluxiumBlock;
 import com.thaumaturgicbases.block.RainbowCactusBlock;
+import com.thaumaturgicbases.block.RedlonAttachedStemBlock;
 import com.thaumaturgicbases.block.RedlonStemBlock;
 import com.thaumaturgicbases.block.TBLeavesBlock;
 import com.thaumaturgicbases.block.TBLogBlock;
@@ -15,18 +16,13 @@ import com.thaumaturgicbases.item.KnoseFragmentItem;
 import com.thaumaturgicbases.item.RosehipSyrupItem;
 import java.util.Optional;
 import java.util.function.UnaryOperator;
-import net.minecraft.core.particles.ColorParticleOption;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.component.Consumables;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.level.block.AttachedStemBlock;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -58,21 +54,21 @@ public final class TBFlora {
     }
 
     private static BlockBehaviour.Properties plant(BlockBehaviour.Properties p) {
-        return p.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY);
+        return p.mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY);
     }
 
     private static BlockBehaviour.Properties flower(BlockBehaviour.Properties p) {
-        return p.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY);
+        return p.mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY);
     }
 
     // Seeds are block items named after themselves, like vanilla wheat seeds.
     private static DeferredItem<BlockItem> seeds(String name, DeferredBlock<? extends Block> crop) {
-        return TBRegistry.item(name, p -> new BlockItem(crop.get(), p), Item.Properties::useItemDescriptionPrefix);
+        return TBRegistry.item(name, p -> new ItemNameBlockItem(crop.get(), p));
     }
 
     private static DeferredBlock<TBPlantBlock> crop(String name, boolean cropShape, String seedName) {
         Holder seed = new Holder();
-        DeferredBlock<TBPlantBlock> block = TBRegistry.BLOCKS.registerBlock(name, p -> new TBPlantBlock(cropShape, () -> seed.item.get(), p), TBFlora::plant);
+        DeferredBlock<TBPlantBlock> block = TBRegistry.rawBlock(name, p -> new TBPlantBlock(cropShape, () -> seed.item.get(), p), TBFlora::plant);
         seed.item = seeds(seedName, block);
         return block;
     }
@@ -101,16 +97,15 @@ public final class TBFlora {
         return ASHROOM.get().asItem();
     }
 
-    public static final DeferredBlock<BriarBlock> BRIAR = TBRegistry.BLOCKS.registerBlock("briar", BriarBlock::new,
-            p -> p.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.SWEET_BERRY_BUSH)
+    public static final DeferredBlock<BriarBlock> BRIAR = TBRegistry.rawBlock("briar", BriarBlock::new,
+            p -> p.mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.SWEET_BERRY_BUSH)
                     .pushReaction(PushReaction.DESTROY));
-    public static final DeferredItem<DoubleHighBlockItem> BRIAR_ITEM = TBRegistry.item("briar", p -> new DoubleHighBlockItem(BRIAR.get(), p),
-            Item.Properties::useBlockDescriptionPrefix);
+    public static final DeferredItem<DoubleHighBlockItem> BRIAR_ITEM = TBRegistry.item("briar", p -> new DoubleHighBlockItem(BRIAR.get(), p));
     public static final DeferredItem<Item> BRIAR_SEEDBAG = TBRegistry.item("briar_seedbag", Item::new);
     public static final DeferredItem<RosehipSyrupItem> ROSEHIP_SYRUP = TBRegistry.item("rosehip_syrup", RosehipSyrupItem::new,
-            p -> p.stacksTo(16).component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK));
+            p -> p.stacksTo(16));
 
-    public static final DeferredBlock<AureliaPetalBlock> AURELIA_PETAL_BLOCK = TBRegistry.BLOCKS.registerBlock("fallen_aurelia_petal",
+    public static final DeferredBlock<AureliaPetalBlock> AURELIA_PETAL_BLOCK = TBRegistry.rawBlock("fallen_aurelia_petal",
             AureliaPetalBlock::new, p -> flower(p).lightLevel(s -> 4).replaceable());
     public static final DeferredBlock<AureliaBlock> AURELIA = TBRegistry.block("aurelia",
             p -> new AureliaBlock(AURELIA_PETAL_BLOCK, p), p -> flower(p).randomTicks().lightLevel(s -> 7));
@@ -125,15 +120,15 @@ public final class TBFlora {
 
     // Redlon grows a vanilla Block of Redstone on any block that can carry a melon.
     private static final ResourceKey<Block> REDSTONE_BLOCK = ResourceKey.create(Registries.BLOCK,
-            net.minecraft.resources.Identifier.withDefaultNamespace("redstone_block"));
+            net.minecraft.resources.ResourceLocation.withDefaultNamespace("redstone_block"));
     private static final ResourceKey<Item> REDLON_SEEDS_KEY = ResourceKey.create(Registries.ITEM, ThaumaturgicBases.id("redlon_seeds"));
-    public static final DeferredBlock<AttachedStemBlock> ATTACHED_REDLON_STEM = TBRegistry.BLOCKS.registerBlock("attached_redlon_stem",
-            p -> new AttachedStemBlock(blockKey("redlon_stem"), REDSTONE_BLOCK, REDLON_SEEDS_KEY, soil("redlon"), p),
-            p -> p.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY));
-    public static final DeferredBlock<RedlonStemBlock> REDLON_STEM = TBRegistry.BLOCKS.registerBlock("redlon_stem",
+    public static final DeferredBlock<RedlonAttachedStemBlock> ATTACHED_REDLON_STEM = TBRegistry.rawBlock("attached_redlon_stem",
+            p -> new RedlonAttachedStemBlock(blockKey("redlon_stem"), REDSTONE_BLOCK, REDLON_SEEDS_KEY, soil("redlon"), p),
+            p -> p.mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<RedlonStemBlock> REDLON_STEM = TBRegistry.rawBlock("redlon_stem",
             p -> new RedlonStemBlock(REDSTONE_BLOCK, blockKey("attached_redlon_stem"), REDLON_SEEDS_KEY, soil("redlon"),
                     TagKey.create(Registries.BLOCK, ThaumaturgicBases.id("redlon_fruit_support")), p),
-            p -> p.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.HARD_CROP).pushReaction(PushReaction.DESTROY));
+            p -> p.mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.HARD_CROP).pushReaction(PushReaction.DESTROY));
     public static final DeferredItem<BlockItem> REDLON_SEEDS = seeds("redlon_seeds", REDLON_STEM);
 
     // Trees (TB.GoldenOak and the three special saplings). The golden oak grows on vanilla oak logs.
@@ -142,7 +137,7 @@ public final class TBFlora {
     }
 
     private static UnaryOperator<BlockBehaviour.Properties> sapling() {
-        return p -> p.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY);
+        return p -> p.mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY);
     }
 
     private static UnaryOperator<BlockBehaviour.Properties> leaves(MapColor color, int light) {
@@ -153,10 +148,6 @@ public final class TBFlora {
 
     private static UnaryOperator<BlockBehaviour.Properties> log(MapColor color) {
         return p -> p.mapColor(color).strength(2.0F).sound(SoundType.WOOD);
-    }
-
-    private static ParticleOptions leafParticle(int rgb) {
-        return ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, rgb);
     }
 
     public static final DeferredBlock<TBSaplingBlock> GOLDEN_OAK_SAPLING = TBRegistry.block("golden_oak_sapling",
@@ -184,13 +175,13 @@ public final class TBFlora {
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 1200.0F).sound(SoundType.WOOD));
 
     public static final DeferredBlock<TBLeavesBlock> GOLDEN_OAK_LEAVES = TBRegistry.block("golden_oak_leaves",
-            p -> new TBLeavesBlock(TBLeavesBlock.Effect.GOLDEN, leafParticle(0xE8C14A), p), leaves(MapColor.GOLD, 0));
+            p -> new TBLeavesBlock(TBLeavesBlock.Effect.GOLDEN, 0xE8C14A, p), leaves(MapColor.GOLD, 0));
     public static final DeferredBlock<TBLeavesBlock> PEACEFUL_LEAVES = TBRegistry.block("peaceful_leaves",
-            p -> new TBLeavesBlock(TBLeavesBlock.Effect.PEACEFUL, leafParticle(0xF2A7C8), p), leaves(MapColor.COLOR_PINK, 0));
+            p -> new TBLeavesBlock(TBLeavesBlock.Effect.PEACEFUL, 0xF2A7C8, p), leaves(MapColor.COLOR_PINK, 0));
     public static final DeferredBlock<TBLeavesBlock> NETHER_LEAVES = TBRegistry.block("nether_leaves",
-            p -> new TBLeavesBlock(TBLeavesBlock.Effect.NETHER, leafParticle(0xB0402A), p), leaves(MapColor.NETHER, 0));
+            p -> new TBLeavesBlock(TBLeavesBlock.Effect.NETHER, 0xB0402A, p), leaves(MapColor.NETHER, 0));
     public static final DeferredBlock<TBLeavesBlock> ENDER_LEAVES = TBRegistry.block("ender_leaves",
-            p -> new TBLeavesBlock(TBLeavesBlock.Effect.ENDER, leafParticle(0x5A2E7A), p), leaves(MapColor.COLOR_PURPLE, 11));
+            p -> new TBLeavesBlock(TBLeavesBlock.Effect.ENDER, 0x5A2E7A, p), leaves(MapColor.COLOR_PURPLE, 11));
 
     /** Loads this class so its entries join the registers before they are attached to the bus. */
     static void init() {

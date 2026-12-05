@@ -38,16 +38,30 @@
       "amount": 6
     }
   ],
-  "catalyst": "thaumaturge:log_greatwood",
+  "catalyst": {
+    "item": "thaumaturge:log_greatwood"
+  },
   "components": [
-    "minecraft:note_block",
-    "thaumaturge:arcane_ear",
-    "minecraft:string",
-    "minecraft:note_block",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturge:lamp_growth",
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:arcane_ear"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:lamp_growth"
+    },
+    {
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:terra"
@@ -55,7 +69,9 @@
       },
       "items": "thaumaturge:essentia_crystal"
     },
-    "thaumaturge:lamp_growth"
+    {
+      "item": "thaumaturge:lamp_growth"
+    }
   ],
   "instability": 5,
   "research": {

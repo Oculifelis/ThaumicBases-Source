@@ -12,10 +12,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -57,7 +57,7 @@ public final class UkuleleModel {
     }
 
     public static UkuleleModel bake(EntityModelSet models, String name) {
-        return new UkuleleModel(models.bakeLayer(layer(name)), RenderTypes.entityCutout(id("textures/entity/ukulele/" + name + ".png")));
+        return new UkuleleModel(models.bakeLayer(layer(name)), RenderType.entityCutout(id("textures/entity/ukulele/" + name + ".png")));
     }
 
     public static Map<String, UkuleleModel> bakeAll(EntityModelSet models) {
@@ -70,8 +70,8 @@ public final class UkuleleModel {
         return new ModelLayerLocation(id("ukulele_" + name), "main");
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(ThaumaturgicBases.MODID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(ThaumaturgicBases.MODID, path);
     }
 
     public static LayerDefinition create(String name) {
@@ -107,30 +107,30 @@ public final class UkuleleModel {
     }
 
     /** The ukulele being played. */
-    public void submit(PoseStack stack, SubmitNodeCollector collector, UkulelePose pose, int light, int overlay, int outline) {
+    public void render(PoseStack stack, MultiBufferSource buffers, UkulelePose pose, int light, int overlay) {
         stack.pushPose();
         move(stack, pose.uke, pose.ukePos);
-        part(stack, collector, body, UkulelePose.SCALE, light, overlay, false, outline);
+        part(stack, buffers, body, UkulelePose.SCALE, light, overlay, false);
         stack.popPose();
         stack.pushPose();
         move(stack, pose.charm, pose.charmPos);
-        part(stack, collector, charm, UkulelePose.SCALE, light, overlay, false, outline);
+        part(stack, buffers, charm, UkulelePose.SCALE, light, overlay, false);
         stack.popPose();
     }
 
     /** The ukulele only held. The charm hangs to the ground when the body is held low in that hand. */
-    public void submitHeld(PoseStack stack, SubmitNodeCollector collector, boolean left, int light, int overlay, boolean foil, int outline) {
-        part(stack, collector, body, 1, light, overlay, foil, outline);
+    public void renderHeld(PoseStack stack, MultiBufferSource buffers, boolean left, int light, int overlay, boolean foil) {
+        part(stack, buffers, body, 1, light, overlay, foil);
         stack.pushPose();
         stack.translate(1 / 16.0F, (left ? 3.6F : -3.6F) / 16, -0.6F / 16);
         stack.mulPose(new Quaternionf().rotationZ((float) Math.atan2(0.8, left ? 0.6 : -0.6)).rotateY((float) Math.toRadians(-18)));
-        part(stack, collector, charm, 1, light, overlay, foil, outline);
+        part(stack, buffers, charm, 1, light, overlay, foil);
         stack.popPose();
     }
 
-    private void part(PoseStack stack, SubmitNodeCollector collector, ModelPart part, float scale, int light, int overlay, boolean foil, int outline) {
+    private void part(PoseStack stack, MultiBufferSource buffers, ModelPart part, float scale, int light, int overlay, boolean foil) {
         stack.scale(scale, scale, scale);
-        collector.submitModelPart(part, stack, type, light, overlay, null, false, foil, -1, null, outline);
+        part.render(stack, ItemRenderer.getFoilBufferDirect(buffers, type, false, foil), light, overlay);
     }
 
     static void move(PoseStack stack, Matrix3f rot, Vector3f pos) {

@@ -1,5 +1,7 @@
 package com.thaumaturgicbases.block;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.essentia.EssentiaTransportHelper;
@@ -15,8 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 /** TB TileCampfire / TileBrazier: burn timers, the lit state, and scaring mobs every 10 ticks while lit. */
@@ -45,7 +45,7 @@ public class FireBowlBlockEntity extends BlockEntity {
 
     boolean addFuel(ItemStack stack) {
         if (logTime <= 0 || burnTime > 0 || level == null) return false;
-        int time = level.fuelValues().burnDuration(stack);
+        int time = stack.getBurnTime(null);
         if (time <= 0) return false;
         burnTime = time;
         update();
@@ -88,16 +88,16 @@ public class FireBowlBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput out) {
-        super.saveAdditional(out);
+    protected void saveAdditional(CompoundTag out, HolderLookup.Provider registries) {
+        super.saveAdditional(out, registries);
         out.putInt("BurnTime", burnTime);
         out.putInt("LogTime", logTime);
     }
 
     @Override
-    protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in);
-        burnTime = in.getIntOr("BurnTime", 0);
-        logTime = in.getIntOr("LogTime", 0);
+    protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
+        super.loadAdditional(in, registries);
+        burnTime = in.getInt("BurnTime");
+        logTime = in.getInt("LogTime");
     }
 }

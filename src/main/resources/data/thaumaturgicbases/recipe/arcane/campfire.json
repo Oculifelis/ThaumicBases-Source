@@ -11,10 +11,18 @@
     }
   ],
   "key": {
-    "S": "#c:rods/wooden",
-    "C": "#c:cobblestones",
-    "O": "#minecraft:coals",
-    "G": "minecraft:gravel"
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "O": {
+      "tag": "minecraft:coals"
+    },
+    "G": {
+      "item": "minecraft:gravel"
+    }
   },
   "pattern": [
     "SSS",

@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "com.thaumaturgicbases.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": ["SmithingMenuMixin"],
-  "injectors": {"defaultRequire": 1}
-}

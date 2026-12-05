@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.block;
 
+import net.minecraft.world.ItemInteractionResult;
 import com.mojang.serialization.MapCodec;
 import com.thaumaturgicbases.TBDevices;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB's Campfire and Brazier: while burning they scare nearby mobs away ({@link com.thaumaturgicbases.entity.AvoidFireBowlGoal}).
@@ -77,17 +78,17 @@ public class FireBowlBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (brazier || stack.isEmpty() || !(level.getBlockEntity(pos) instanceof FireBowlBlockEntity fire)) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return ItemInteractionResult.sidedSuccess(level.isClientSide());
         if (fire.addLog(stack) || fire.addFuel(stack)) {
             stack.consume(1, player);
-            return InteractionResult.SUCCESS_SERVER;
+            return ItemInteractionResult.CONSUME;
         }
-        return InteractionResult.TRY_WITH_EMPTY_HAND;
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

@@ -16,10 +16,16 @@
       "amount": 1
     }
   ],
-  "catalyst": "thaumaturgicbases:tobacco_pile",
+  "catalyst": {
+    "item": "thaumaturgicbases:tobacco_pile"
+  },
   "components": [
-    "minecraft:ender_eye",
-    "minecraft:arrow"
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:arrow"
+    }
   ],
   "instability": 1,
   "research": {

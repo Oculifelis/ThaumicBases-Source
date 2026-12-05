@@ -13,7 +13,7 @@ import java.util.Locale;
 import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +22,6 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 
 /**
@@ -55,12 +54,12 @@ public record TobaccoEffect(List<Outcome> outcomes) {
     }
 
     /** {@code rolls} times: one random category gets {@code amount} observation; landing on {@code warp_category} also gives temporary warp. */
-    public record Knowledge(int rolls, int amount, List<Identifier> categories, Optional<Identifier> warpCategory, int warp) {
+    public record Knowledge(int rolls, int amount, List<ResourceLocation> categories, Optional<ResourceLocation> warpCategory, int warp) {
         public static final Codec<Knowledge> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.fieldOf("rolls").forGetter(Knowledge::rolls),
                 Codec.INT.optionalFieldOf("amount", 1).forGetter(Knowledge::amount),
-                Identifier.CODEC.listOf().fieldOf("categories").forGetter(Knowledge::categories),
-                Identifier.CODEC.optionalFieldOf("warp_category").forGetter(Knowledge::warpCategory),
+                ResourceLocation.CODEC.listOf().fieldOf("categories").forGetter(Knowledge::categories),
+                ResourceLocation.CODEC.optionalFieldOf("warp_category").forGetter(Knowledge::warpCategory),
                 Codec.INT.optionalFieldOf("warp", 0).forGetter(Knowledge::warp)
         ).apply(i, Knowledge::new));
     }
@@ -85,7 +84,7 @@ public record TobaccoEffect(List<Outcome> outcomes) {
 
         /** Returns true when the pipe breaks. */
         boolean apply(ServerPlayer smoker) {
-            ServerLevel level = smoker.level();
+            ServerLevel level = smoker.serverLevel();
             RandomSource rand = smoker.getRandom();
             effect.ifPresent(e -> smoker.addEffect(new MobEffectInstance(e.id(), e.duration(), e.amplifier(), true, true)));
             if (warp != 0) {
@@ -96,7 +95,7 @@ public record TobaccoEffect(List<Outcome> outcomes) {
             knowledge.ifPresent(k -> {
                 if (k.categories().isEmpty()) return;
                 for (int r = 0; r < k.rolls(); ++r) {
-                    Identifier category = k.categories().get(rand.nextInt(k.categories().size()));
+                    ResourceLocation category = k.categories().get(rand.nextInt(k.categories().size()));
                     ScanningManager.addKnowledge(smoker, KnowledgeType.OBSERVATION, category, k.amount());
                     if (k.warp() > 0 && k.warpCategory().filter(category::equals).isPresent()) {
                         WarpHelper.addWarp(smoker, k.warp(), WarpType.TEMPORARY);
@@ -104,13 +103,13 @@ public record TobaccoEffect(List<Outcome> outcomes) {
                 }
             });
             spawn.ifPresent(type -> {
-                Entity e = type.value().create(level, EntitySpawnReason.MOB_SUMMONED);
+                Entity e = type.value().create(level);
                 if (e == null) return;
-                e.snapTo(smoker.getX(), smoker.getY(), smoker.getZ());
+                e.moveTo(smoker.getX(), smoker.getY(), smoker.getZ());
                 if (e instanceof WispEntity wisp) {
                     List<Holder.Reference<IAspect>> aspects = level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).listElements()
                             .filter(a -> spawnAvoids.map(key -> !a.is(key)).orElse(true)).toList();
-                    if (!aspects.isEmpty()) wisp.setAspect(aspects.get(rand.nextInt(aspects.size())).key().identifier());
+                    if (!aspects.isEmpty()) wisp.setAspect(aspects.get(rand.nextInt(aspects.size())).key().location());
                 }
                 level.addFreshEntity(e);
             });

@@ -6,7 +6,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "#c:sandstone/uncolored_blocks",
+  "catalyst": {
+    "tag": "c:sandstone/uncolored_blocks"
+  },
   "research": {
     "entry": "thaumaturgicbases:advanced_entropy"
   },

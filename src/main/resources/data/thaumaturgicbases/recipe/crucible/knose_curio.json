@@ -16,7 +16,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "thaumaturgicbases:knose_fragment",
+  "catalyst": {
+    "item": "thaumaturgicbases:knose_fragment"
+  },
   "research": {
     "entry": "thaumaturgicbases:knose"
   },

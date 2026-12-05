@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.node;
 
+import net.minecraft.world.ItemInteractionResult;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB BlockNodeManipulator: sits on top of an aura node. Right-click with a node focus to put it in (TB stored the focus
@@ -32,6 +33,12 @@ public class NodeManipulatorBlock extends BaseEntityBlock {
     public NodeManipulatorBlock(Properties props) {
         super(props);
         registerDefaultState(defaultBlockState().setValue(HAS_FOCUS, false));
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof NodeManipulatorBlockEntity be) be.dropFocus(pos);
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override
@@ -60,14 +67,14 @@ public class NodeManipulatorBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (!(stack.getItem() instanceof NodeFocusItem) || !(level.getBlockEntity(pos) instanceof NodeManipulatorBlockEntity be)
                 || !be.focus().isEmpty()) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide()) be.setFocus(stack.split(1));
-        return InteractionResult.SUCCESS;
+        return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override

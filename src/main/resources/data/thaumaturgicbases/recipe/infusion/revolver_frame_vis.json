@@ -14,14 +14,28 @@
       "amount": 16
     }
   ],
-  "catalyst": "thaumaturge:metal_thaumium",
+  "catalyst": {
+    "item": "thaumaturge:metal_thaumium"
+  },
   "components": [
-    "minecraft:amethyst_shard",
-    "thaumaturge:crystal_ordo",
-    "thaumaturge:salis_mundus",
-    "minecraft:amethyst_shard",
-    "thaumaturge:crystal_aer",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "thaumaturge:crystal_ordo"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "thaumaturge:crystal_aer"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 4,
   "research": {

@@ -11,7 +11,7 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
+    "type": "neoforge:components",
     "items": [
       "thaumaturgicbases:revolver",
       "thaumaturgicbases:musket"
@@ -24,10 +24,18 @@
     }
   },
   "components": [
-    "thaumaturge:bottle_taint",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:crystal_vitium",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "thaumaturge:bottle_taint"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:crystal_vitium"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 4,
   "research": {

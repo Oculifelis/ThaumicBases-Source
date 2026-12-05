@@ -1,5 +1,9 @@
 package com.thaumaturgicbases.block;
 
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.essentia.EssentiaTransportHelper;
@@ -28,14 +32,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB TileOverchanter. Once started it burns 8 Praecantatio a second from nearby jars (a missed second does not count).
@@ -48,7 +47,7 @@ import org.jspecify.annotations.Nullable;
 public class OverchanterBlockEntity extends BlockEntity implements WorldlyContainer {
     private static final int XP_30_LEVELS = 825;
     private static final int MB_PER_POINT = 20;
-    private static final TagKey<Fluid> EXPERIENCE = TagKey.create(Registries.FLUID, net.minecraft.resources.Identifier.fromNamespaceAndPath("c", "experience"));
+    private static final TagKey<Fluid> EXPERIENCE = TagKey.create(Registries.FLUID, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "experience"));
     private ItemStack item = ItemStack.EMPTY;
     private boolean working;
     private int ticks;
@@ -163,7 +162,7 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
             if (playerOnly ? p.experienceLevel >= 30 : hasPoints(p, xpToAbsorb)) {
                 if (playerOnly) p.giveExperienceLevels(-30);
                 else p.giveExperiencePoints(-xpToAbsorb);
-                p.hurtServer(level, level.damageSources().magic(), 8.0F);
+                p.hurt(level.damageSources().magic(), 8.0F);
                 level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.BLOCKS, 0.3F, 1.6F);
                 xpToAbsorb = 0;
                 return;
@@ -184,22 +183,16 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
         for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-8, -8, -8), worldPosition.offset(8, 8, 8))) {
             if (owed <= 0) break;
             if (p.equals(worldPosition) || level.getBlockEntity(p) == null) continue;
-            ResourceHandler<FluidResource> tank = level.getCapability(Capabilities.Fluid.BLOCK, p, null);
+            IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, p, null);
             if (tank == null) continue;
-            for (int slot = 0; slot < tank.size() && owed > 0; ++slot) {
-                FluidResource fluid = tank.getResource(slot);
-                if (fluid.isEmpty() || !fluid.typeHolder().is(EXPERIENCE)) continue;
-                int available;
-                try (Transaction probe = Transaction.openRoot()) {
-                    available = tank.extract(slot, fluid, owed * MB_PER_POINT, probe);
-                }
-                int payable = available - available % MB_PER_POINT;
-                if (payable == 0) continue;
-                try (Transaction tx = Transaction.openRoot()) {
-                    if (tank.extract(slot, fluid, payable, tx) == payable) {
-                        tx.commit();
-                        owed -= payable / MB_PER_POINT;
-                    }
+            for (int slot = 0; slot < tank.getTanks() && owed > 0; ++slot) {
+                FluidStack fluid = tank.getFluidInTank(slot);
+                if (fluid.isEmpty() || !fluid.is(EXPERIENCE)) continue;
+                int drained = tank.drain(fluid.copyWithAmount(owed * MB_PER_POINT), IFluidHandler.FluidAction.SIMULATE).getAmount();
+                int points = drained / MB_PER_POINT;
+                if (points > 0) {
+                    int paid = tank.drain(fluid.copyWithAmount(points * MB_PER_POINT), IFluidHandler.FluidAction.EXECUTE).getAmount();
+                    owed -= paid / MB_PER_POINT;
                 }
             }
         }
@@ -280,25 +273,20 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
     }
 
     @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        if (level != null && !item.isEmpty()) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), item);
-    }
-
-    @Override
-    protected void saveAdditional(ValueOutput out) {
-        super.saveAdditional(out);
-        if (!item.isEmpty()) out.store("Item", ItemStack.CODEC, item);
+    protected void saveAdditional(CompoundTag out, HolderLookup.Provider registries) {
+        super.saveAdditional(out, registries);
+        if (!item.isEmpty()) out.put("Item", item.save(registries));
         out.putBoolean("Working", working);
         out.putInt("Ticks", ticks);
         out.putInt("XpToAbsorb", xpToAbsorb);
     }
 
     @Override
-    protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in);
-        item = in.read("Item", ItemStack.CODEC).orElse(ItemStack.EMPTY);
-        working = in.getBooleanOr("Working", false);
-        ticks = in.getIntOr("Ticks", 0);
-        xpToAbsorb = in.getIntOr("XpToAbsorb", XP_30_LEVELS);
+    protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
+        super.loadAdditional(in, registries);
+        item = ItemStack.parseOptional(registries, in.getCompound("Item"));
+        working = in.getBoolean("Working");
+        ticks = in.getInt("Ticks");
+        xpToAbsorb = in.contains("XpToAbsorb") ? in.getInt("XpToAbsorb") : XP_30_LEVELS;
     }
 }

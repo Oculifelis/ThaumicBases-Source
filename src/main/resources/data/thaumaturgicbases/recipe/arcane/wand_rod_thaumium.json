@@ -27,8 +27,12 @@
     }
   ],
   "key": {
-    "#": "#c:ingots/thaumium",
-    "@": "thaumaturge:salis_mundus"
+    "#": {
+      "tag": "c:ingots/thaumium"
+    },
+    "@": {
+      "item": "thaumaturge:salis_mundus"
+    }
   },
   "pattern": [
     " @#",

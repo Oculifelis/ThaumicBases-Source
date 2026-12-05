@@ -6,7 +6,9 @@
       "amount": 2
     }
   ],
-  "catalyst": "minecraft:spruce_sapling",
+  "catalyst": {
+    "item": "minecraft:spruce_sapling"
+  },
   "research": {
     "entry": "thaumaturgicbases:amber"
   },

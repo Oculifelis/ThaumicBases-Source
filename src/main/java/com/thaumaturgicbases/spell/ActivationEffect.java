@@ -55,7 +55,7 @@ public final class ActivationEffect extends AbstractEffectBehavior {
         if (player.isShiftKeyDown()) {
             SpellUtil.block(ctx, target, reach, ClipContext.Fluid.NONE).ifPresent(hit -> {
                 caster.set(TBComponents.ACTIVATION_LINK.get(), GlobalPos.of(level.dimension(), hit.getBlockPos()));
-                player.sendOverlayMessage(Component.translatable("tb.txt.linkEstablished"));
+                player.displayClientMessage(Component.translatable("tb.txt.linkEstablished"), true);
             });
             return;
         }
@@ -64,11 +64,11 @@ public final class ActivationEffect extends AbstractEffectBehavior {
         BlockPos pos = link.pos();
         int max = range * (SpellUtil.potency(power) + 1);
         if (!link.dimension().equals(level.dimension())) {
-            player.sendOverlayMessage(Component.translatable("tb.txt.wrongDimension"));
+            player.displayClientMessage(Component.translatable("tb.txt.wrongDimension"), true);
             return;
         }
         if (player.distanceToSqr(Vec3.atCenterOf(pos)) > (double) max * max) {
-            player.sendOverlayMessage(Component.translatable("tb.txt.tooFar"));
+            player.displayClientMessage(Component.translatable("tb.txt.tooFar"), true);
             return;
         }
         if (!level.isLoaded(pos)) return;

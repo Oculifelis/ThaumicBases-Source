@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.item;
 
+import net.minecraft.world.InteractionResultHolder;
 import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
@@ -8,7 +9,6 @@ import com.leclowndu93150.thaumaturge.content.wands.WandParts;
 import com.thaumaturgicbases.TBBracelets;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -30,34 +30,33 @@ public class CastingBraceletItem extends ItemWand {
 
     @Override
     public Component getName(ItemStack stack) {
-        WandParts parts = assembly(stack);
+        WandParts parts = getParts(stack);
         String kind = parts == null ? null : TBBracelets.kindOf(parts.rod());
         return Component.translatable(kind == null ? "item.thaumaturgicbases.casting_bracelet" : "item.thaumaturgicbases.casting_bracelet." + kind);
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        float before = CasterManager.cooldownSeconds(player);
-        InteractionResult result = super.use(level, player, hand);
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        float before = CasterManager.getCooldown(player);
+        InteractionResultHolder<ItemStack> result = super.use(level, player, hand);
         halveCooldown(player, player.getItemInHand(hand), before);
         return result;
     }
 
     @Override
-    public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-        float before = CasterManager.cooldownSeconds(entity);
-        boolean result = super.releaseUsing(stack, level, entity, timeLeft);
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
+        float before = CasterManager.getCooldown(entity);
+        super.releaseUsing(stack, level, entity, timeLeft);
         halveCooldown(entity, stack, before);
-        return result;
     }
 
     /** A cast that just started a cooldown gets half of it (TB's bracelets "recharge twice as fast"). */
     private static void halveCooldown(LivingEntity entity, ItemStack stack, float before) {
         if (entity.level().isClientSide()) return;
-        float after = CasterManager.cooldownSeconds(entity);
+        float after = CasterManager.getCooldown(entity);
         if (after <= before || after <= 0) return;
         int ticks = Math.max(1, Math.round(after * 20.0F / 2.0F));
-        CasterManager.startCooldown(entity, ticks);
-        if (entity instanceof Player player) player.getCooldowns().addCooldown(stack, ticks);
+        CasterManager.setCooldown(entity, ticks);
+        if (entity instanceof Player player) player.getCooldowns().addCooldown(stack.getItem(), ticks);
     }
 }

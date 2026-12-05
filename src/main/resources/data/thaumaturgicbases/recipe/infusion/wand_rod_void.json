@@ -22,16 +22,34 @@
       "amount": 6
     }
   ],
-  "catalyst": "thaumaturgicbases:wand_rod_thaumium",
+  "catalyst": {
+    "item": "thaumaturgicbases:wand_rod_thaumium"
+  },
   "components": [
-    "thaumaturge:ingot_void",
-    "thaumaturge:ingot_void",
-    "thaumaturge:ingot_void",
-    "thaumaturge:ingot_void",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturgicbases:crystal_block_tainted",
-    "thaumaturgicbases:crystal_block_tainted"
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_tainted"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_tainted"
+    }
   ],
   "instability": 6,
   "research": {

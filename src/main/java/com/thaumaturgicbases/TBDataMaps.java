@@ -6,7 +6,7 @@ import com.thaumaturgicbases.block.AshroomBlock;
 import com.thaumaturgicbases.block.TBPlantBlock;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -31,9 +31,9 @@ public final class TBDataMaps {
             .build();
 
     /** Entity Deconstructor: the research category each primal aspect teaches (block data map on the deconstructor). */
-    public static final DataMapType<Block, Map<ResourceKey<IAspect>, Identifier>> ASPECT_KNOWLEDGE = DataMapType.builder(
+    public static final DataMapType<Block, Map<ResourceKey<IAspect>, ResourceLocation>> ASPECT_KNOWLEDGE = DataMapType.builder(
                     ThaumaturgicBases.id("aspect_knowledge"), Registries.BLOCK,
-                    Codec.unboundedMap(ResourceKey.codec(IAspect.REGISTRY_KEY), Identifier.CODEC))
+                    Codec.unboundedMap(ResourceKey.codec(IAspect.REGISTRY_KEY), ResourceLocation.CODEC))
             .build();
 
     /** What smoking a tobacco does (TB TBTobacco); synced so the client knows which items a pipe can smoke. */

@@ -24,7 +24,9 @@
       "amount": 4
     }
   ],
-  "catalyst": "minecraft:wheat_seeds",
+  "catalyst": {
+    "item": "minecraft:wheat_seeds"
+  },
   "research": {
     "entry": "thaumaturgicbases:tobacco"
   },

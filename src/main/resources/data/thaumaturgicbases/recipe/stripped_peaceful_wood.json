@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "thaumaturgicbases:stripped_peaceful_log"
+    "#": {
+      "item": "thaumaturgicbases:stripped_peaceful_log"
+    }
   },
   "pattern": [
     "##",

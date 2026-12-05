@@ -27,7 +27,9 @@
     }
   ],
   "key": {
-    "#": "#c:ingots/thauminite"
+    "#": {
+      "tag": "c:ingots/thauminite"
+    }
   },
   "pattern": [
     "###",

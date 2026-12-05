@@ -20,14 +20,28 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturge:void_seed",
+  "catalyst": {
+    "item": "thaumaturge:void_seed"
+  },
   "components": [
-    "minecraft:wheat_seeds",
-    "minecraft:pumpkin_seeds",
-    "minecraft:melon_seeds",
-    "minecraft:poisonous_potato",
-    "minecraft:carrot",
-    "minecraft:nether_wart"
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "minecraft:pumpkin_seeds"
+    },
+    {
+      "item": "minecraft:melon_seeds"
+    },
+    {
+      "item": "minecraft:poisonous_potato"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    }
   ],
   "instability": 3,
   "research": {

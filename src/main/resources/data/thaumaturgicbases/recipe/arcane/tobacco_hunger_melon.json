@@ -21,8 +21,12 @@
     }
   ],
   "ingredients": [
-    "thaumaturgicbases:tobacco_pile",
-    "minecraft:melon_seeds"
+    {
+      "item": "thaumaturgicbases:tobacco_pile"
+    },
+    {
+      "item": "minecraft:melon_seeds"
+    }
   ],
   "research": {
     "entry": "thaumaturgicbases:tobacco_hunger"

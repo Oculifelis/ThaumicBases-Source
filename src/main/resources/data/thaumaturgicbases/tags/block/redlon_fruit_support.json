@@ -1,5 +1,6 @@
 {
   "values": [
-    "#minecraft:supports_melon_stem_fruit"
+    "minecraft:farmland",
+    "#minecraft:dirt"
   ]
 }

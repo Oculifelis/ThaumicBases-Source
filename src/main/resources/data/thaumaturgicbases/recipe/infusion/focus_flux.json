@@ -14,12 +14,22 @@
       "amount": 4
     }
   ],
-  "catalyst": "#c:gems/diamond",
+  "catalyst": {
+    "tag": "c:gems/diamond"
+  },
   "components": [
-    "thaumaturge:essentia_crystal",
-    "thaumaturge:essentia_crystal",
-    "thaumaturge:flux_scrubber",
-    "thaumaturge:jar_void"
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturge:flux_scrubber"
+    },
+    {
+      "item": "thaumaturge:jar_void"
+    }
   ],
   "instability": 3,
   "research": {
@@ -39,9 +49,7 @@
           ]
         }
       },
-      "minecraft:item_name": {
-        "translate": "item.thaumaturgicbases.focus_flux"
-      }
+      "minecraft:item_name": "{\"translate\":\"item.thaumaturgicbases.focus_flux\"}"
     }
   }
 }

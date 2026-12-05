@@ -1,53 +1,48 @@
 package com.oculifelis.checks.thaumaturgicbases;
 
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.minecraft.gametest.framework.GameTest;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.function.Consumer;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.TestData;
-import net.minecraft.gametest.framework.TestEnvironmentDefinition;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
 /** Development checks loaded from the verification source set, separate from the ordinary mod jar. */
 @Mod(VerificationChecks.ID)
+@GameTestHolder(VerificationChecks.ID)
+@PrefixGameTestTemplate(false)
 public final class VerificationChecks {
     public static final String ID = "thaumaturgicbases_checks";
     private static final String TARGET = "thaumaturgicbases";
     private static final Logger LOG = LogUtils.getLogger();
-    private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, ID);
-    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load", "pack_crops");
-    static {
-        FUNCTIONS.register(TESTS.get(0), () -> VerificationChecks::items);
-        FUNCTIONS.register(TESTS.get(1), () -> VerificationChecks::recipes);
-        FUNCTIONS.register("pack_crops", () -> VerificationChecks::cropRules);
-    }
 
     public VerificationChecks(IEventBus bus) {
-        FUNCTIONS.register(bus);
-        bus.addListener(VerificationChecks::registerTests);
+        bus.addListener((RegisterGameTestsEvent event) -> event.register(VerificationChecks.class));
     }
 
-    private static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"), new TestEnvironmentDefinition.AllOf(List.of()));
-        for (String name : TESTS) {
-            ResourceKey<Consumer<GameTestHelper>> function = ResourceKey.create(Registries.TEST_FUNCTION, id(name));
-            event.registerTest(id(name), new FunctionGameTestInstance(function, new TestData<>(environment, id("arena"), 40, 0, true)));
-        }
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void registered_items_have_names_and_models(GameTestHelper h) {
+        items(h);
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void recipe_resources_load(GameTestHelper h) {
+        recipes(h);
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void pack_crops(GameTestHelper h) {
+        cropRules(h);
     }
 
     private static void cropRules(GameTestHelper h) {
@@ -75,12 +70,12 @@ public final class VerificationChecks {
         var orbs = level.getEntitiesOfClass(com.leclowndu93150.thaumaturge.content.wands.EntityAspectOrb.class, area);
         var types = override ? java.util.Set.of("metallum") : java.util.Set.of("aer", "terra", "ignis", "aqua", "ordo", "perditio");
         h.assertTrue(override ? orbs.size() == 2 : orbs.size() >= 8 && orbs.size() <= 20, "ripe orb count");
-        h.assertTrue(orbs.stream().noneMatch(orb -> !types.contains(orb.getAspect().identifier().getPath())), "ripe orb aspects");
+        h.assertTrue(orbs.stream().noneMatch(orb -> !types.contains(orb.getAspect().location().getPath())), "ripe orb aspects");
         h.succeed();
     }
 
-    private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(ID, path);
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(ID, path);
     }
 
     private static JsonObject asset(String path) {
@@ -96,12 +91,12 @@ public final class VerificationChecks {
         JsonObject lang = asset("lang/en_us.json");
         int count = 0;
         for (var item : BuiltInRegistries.ITEM) {
-            Identifier key = BuiltInRegistries.ITEM.getKey(item);
+            ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
             if (!TARGET.equals(key.getNamespace())) continue;
             String description = item.getDescriptionId();
             h.assertTrue(lang.has(description) && !lang.get(description).getAsString().isBlank(), "English name for " + key + " (" + description + ")");
-            JsonObject model = asset("items/" + key.getPath() + ".json");
-            h.assertTrue(model.has("model"), "Item model definition for " + key);
+            JsonObject model = asset("models/item/" + key.getPath() + ".json");
+            h.assertTrue(model.has("parent") || model.has("textures"), "Item model for " + key);
             count++;
         }
         h.assertTrue(count > 0, "The mod registers items");
@@ -114,7 +109,7 @@ public final class VerificationChecks {
         int required = 0, conditionalLoaded = 0, conditionalAbsent = 0;
         var resources = h.getLevel().getServer().getResourceManager().listResources("recipe", key -> TARGET.equals(key.getNamespace()) && key.getPath().endsWith(".json"));
         for (var entry : resources.entrySet()) {
-            Identifier file = entry.getKey();
+            ResourceLocation file = entry.getKey();
             JsonObject json;
             try (var reader = entry.getValue().openAsReader()) {
                 json = JsonParser.parseReader(reader).getAsJsonObject();
@@ -122,7 +117,7 @@ public final class VerificationChecks {
                 throw new IllegalStateException(file.toString(), ex);
             }
             String path = file.getPath().substring("recipe/".length(), file.getPath().length() - ".json".length());
-            var key = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(TARGET, path));
+            var key = ResourceLocation.fromNamespaceAndPath(TARGET, path);
             boolean loaded = manager.byKey(key).isPresent();
             if (json.has("neoforge:conditions")) {
                 if (loaded) conditionalLoaded++; else conditionalAbsent++;

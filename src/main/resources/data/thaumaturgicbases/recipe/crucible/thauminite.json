@@ -14,7 +14,9 @@
       "amount": 2
     }
   ],
-  "catalyst": "#c:ingots/thaumium",
+  "catalyst": {
+    "tag": "c:ingots/thaumium"
+  },
   "research": {
     "entry": "thaumaturgicbases:thauminite"
   },

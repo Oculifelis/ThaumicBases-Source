@@ -1,11 +1,15 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": "thaumaturgicbases:revolver_frame_executioner",
+  "template": {
+    "item": "thaumaturgicbases:revolver_frame_executioner"
+  },
   "base": {
-    "neoforge:ingredient_type": "neoforge:difference",
-    "base": "thaumaturgicbases:musket",
+    "type": "neoforge:difference",
+    "base": {
+      "item": "thaumaturgicbases:musket"
+    },
     "subtracted": {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "items": [
         "thaumaturgicbases:musket"
       ],
@@ -17,7 +21,9 @@
       }
     }
   },
-  "addition": "thaumaturge:salis_mundus",
+  "addition": {
+    "item": "thaumaturge:salis_mundus"
+  },
   "result": {
     "id": "thaumaturgicbases:musket",
     "components": {

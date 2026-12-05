@@ -14,7 +14,9 @@
       "amount": 3
     }
   ],
-  "catalyst": "thaumaturge:crystal_aer",
+  "catalyst": {
+    "item": "thaumaturge:crystal_aer"
+  },
   "research": {
     "entry": "thaumaturgicbases:ore_destruction"
   },

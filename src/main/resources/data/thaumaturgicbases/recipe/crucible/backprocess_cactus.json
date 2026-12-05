@@ -14,7 +14,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "minecraft:green_dye",
+  "catalyst": {
+    "item": "minecraft:green_dye"
+  },
   "research": {
     "entry": "thaumaturgicbases:backprocessing"
   },

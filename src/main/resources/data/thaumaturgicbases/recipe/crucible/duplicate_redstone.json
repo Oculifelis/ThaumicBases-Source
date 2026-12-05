@@ -10,7 +10,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "minecraft:redstone",
+  "catalyst": {
+    "item": "minecraft:redstone"
+  },
   "research": {
     "entry": "thaumaturgicbases:simple_duplication"
   },

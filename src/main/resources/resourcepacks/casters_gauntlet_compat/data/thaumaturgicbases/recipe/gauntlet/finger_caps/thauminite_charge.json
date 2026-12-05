@@ -14,11 +14,19 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturgicbases:finger_caps_thauminite_inert",
+  "catalyst": {
+    "item": "thaumaturgicbases:finger_caps_thauminite_inert"
+  },
   "components": [
-    "thaumaturge:salis_mundus",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 5,
   "research": {

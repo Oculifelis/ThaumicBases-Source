@@ -1,6 +1,18 @@
 {
   "parent": "minecraft:item/generated",
+  "loader": "neoforge:separate_transforms",
   "textures": {
-    "layer0": "thaumaturgicbases:item/crimson_lancet"
+    "particle": "thaumaturgicbases:item/crimson_lancet"
+  },
+  "base": {
+    "parent": "thaumaturgicbases:item/crimson_lancet_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/crimson_lancet"
+      }
+    }
   }
 }

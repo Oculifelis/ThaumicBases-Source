@@ -8,7 +8,9 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "#": "thaumaturgicbases:bloody_cloth"
+    "#": {
+      "item": "thaumaturgicbases:bloody_cloth"
+    }
   },
   "pattern": [
     "###",

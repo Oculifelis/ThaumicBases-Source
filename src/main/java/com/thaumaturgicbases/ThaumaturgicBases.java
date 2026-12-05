@@ -1,7 +1,7 @@
 package com.thaumaturgicbases;
 
 import com.mojang.logging.LogUtils;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -29,7 +29,6 @@ public final class ThaumaturgicBases {
         TBExtras.init();
         TBRegistry.register(modBus);
         TBComponents.register(modBus);
-        TBParticles.register(modBus);
         TBWandParts.register(modBus);
         TBDataMaps.register(modBus);
         TBDevices.register(modBus);
@@ -43,12 +42,12 @@ public final class ThaumaturgicBases {
         }
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MODID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 
     /** The same path under the old mod id. */
-    public static Identifier legacyId(String path) {
-        return Identifier.fromNamespaceAndPath(LEGACY_MODID, path);
+    public static ResourceLocation legacyId(String path) {
+        return ResourceLocation.fromNamespaceAndPath(LEGACY_MODID, path);
     }
 }

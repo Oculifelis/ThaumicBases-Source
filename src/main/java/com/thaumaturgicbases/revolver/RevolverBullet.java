@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.revolver;
 
+import net.minecraft.nbt.CompoundTag;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
 import com.leclowndu93150.thaumaturge.content.entity.EntityCultist;
@@ -21,8 +22,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -110,7 +109,7 @@ public class RevolverBullet extends ThrowableProjectile {
     protected void onHitEntity(EntityHitResult hit) {
         if (!(level() instanceof ServerLevel server) || !(hit.getEntity() instanceof LivingEntity target)) return;
         if (mobDamage > 0.0F) {
-            target.hurtServer(server, damageSources().thrown(this, getOwner()), mobDamage);
+            boolean hurt = target.hurt(damageSources().thrown(this, getOwner()), mobDamage);
             discard();
             return;
         }
@@ -124,7 +123,7 @@ public class RevolverBullet extends ThrowableProjectile {
         if (hits > 0) damage = Math.max(damage, Math.min(frame.streakMax(), damage + frame.streakDamage() * hits));
         for (Applied a : ups) damage = a.upgrade().damage(target, damage, a.level());
         for (Applied a : ups) damage *= a.upgrade().finalMultiplier();
-        boolean hurt = target.hurtServer(server, damageSources().thrown(this, owner), damage);
+        boolean hurt = target.hurt(damageSources().thrown(this, owner), damage);
         if (hurt && frame.streakDamage() > 0.0F && owner != null) STREAKS.put(owner, new Streak(target.getId(), hits + 1));
         landed |= hurt;
         if (hurt && frame.burn() > 0.0F) {
@@ -133,7 +132,7 @@ public class RevolverBullet extends ThrowableProjectile {
         }
         for (Applied a : ups) {
             a.upgrade().onHit().filter(h -> random.nextFloat() < h.chance()).ifPresent(h ->
-                    BuiltInRegistries.MOB_EFFECT.get(h.effect()).ifPresent(e -> target.addEffect(new MobEffectInstance(e, h.duration(), h.amplifier()))));
+                    BuiltInRegistries.MOB_EFFECT.getHolder(h.effect()).ifPresent(e -> target.addEffect(new MobEffectInstance(e, h.duration(), h.amplifier()))));
             if (!target.isAlive() && owner instanceof Player player) {
                 a.upgrade().knowledge().filter(k -> random.nextInt(Math.max(1, k.odds() - a.level())) == 0)
                         .ifPresent(k -> ScanningManager.addKnowledge(player, KnowledgeType.OBSERVATION, k.category(), k.amount()));
@@ -171,9 +170,9 @@ public class RevolverBullet extends ThrowableProjectile {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput out) {
+    protected void addAdditionalSaveData(CompoundTag out) {
         super.addAdditionalSaveData(out);
-        if (!revolver.isEmpty()) out.store("revolver", ItemStack.CODEC, revolver);
+        if (!revolver.isEmpty()) out.put("revolver", revolver.save(registryAccess()));
         out.putBoolean("pierce", pierce);
         out.putBoolean("noclip", noPhysics);
         out.putInt("life", life);
@@ -181,12 +180,12 @@ public class RevolverBullet extends ThrowableProjectile {
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput in) {
+    protected void readAdditionalSaveData(CompoundTag in) {
         super.readAdditionalSaveData(in);
-        revolver = in.read("revolver", ItemStack.CODEC).orElse(ItemStack.EMPTY);
-        pierce = in.getBooleanOr("pierce", false);
-        noPhysics = in.getBooleanOr("noclip", false);
-        life = in.getIntOr("life", RevolverUpgrade.Frame.STANDARD.life());
-        mobDamage = in.getFloatOr("mob_damage", 0.0F);
+        revolver = ItemStack.parseOptional(registryAccess(), in.getCompound("revolver"));
+        pierce = in.getBoolean("pierce");
+        noPhysics = in.getBoolean("noclip");
+        life = in.contains("life") ? in.getInt("life") : RevolverUpgrade.Frame.STANDARD.life();
+        mobDamage = in.getFloat("mob_damage");
     }
 }

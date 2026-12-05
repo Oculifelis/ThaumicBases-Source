@@ -14,16 +14,34 @@
       "amount": 8
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "thaumaturge:essentia_crystal",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturge:essentia_crystal",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturge:essentia_crystal",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturge:essentia_crystal",
-    "thaumaturgicbases:salis_mundus_block"
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    }
   ],
   "instability": 1,
   "research": {

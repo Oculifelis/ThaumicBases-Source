@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB BlockNodeLinker. Right-click one linker with a caster, then another: the first becomes the receiver and draws
@@ -64,11 +64,11 @@ public class NodeLinkerBlock extends BaseEntityBlock implements IInteractWithCas
                 && level.getBlockEntity(origin.pos()) instanceof NodeLinkerBlockEntity first) {
             first.setLink(pos);
             caster.remove(TBComponents.LINKER_ORIGIN.get());
-            player.sendOverlayMessage(Component.translatable("tb.txt.linkEstablished"));
+            player.displayClientMessage(Component.translatable("tb.txt.linkEstablished"), true);
             return true;
         }
         caster.set(TBComponents.LINKER_ORIGIN.get(), GlobalPos.of(level.dimension(), pos));
-        player.sendOverlayMessage(Component.translatable("tb.txt.linkStarted"));
+        player.displayClientMessage(Component.translatable("tb.txt.linkStarted"), true);
         return true;
     }
 }

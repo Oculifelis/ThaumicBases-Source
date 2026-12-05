@@ -24,7 +24,10 @@
     "minecraft:endermite",
     "minecraft:blaze",
     "minecraft:breeze",
-    "minecraft:creaking",
+    {
+      "id": "minecraft:creaking",
+      "required": false
+    },
     {
       "id": "thaumaturge:brainy_zombie",
       "required": false

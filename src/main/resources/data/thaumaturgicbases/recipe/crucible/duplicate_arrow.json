@@ -6,7 +6,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "minecraft:arrow",
+  "catalyst": {
+    "item": "minecraft:arrow"
+  },
   "research": {
     "entry": "thaumaturgicbases:simple_duplication"
   },

@@ -16,16 +16,34 @@
       "amount": 4
     }
   ],
-  "catalyst": "minecraft:birch_sapling",
+  "catalyst": {
+    "item": "minecraft:birch_sapling"
+  },
   "components": [
-    "minecraft:slime_ball",
-    "thaumaturge:salis_mundus",
-    "minecraft:slime_ball",
-    "thaumaturge:shimmerleaf",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:lamp_growth",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:shimmerleaf"
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:lamp_growth"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    }
   ],
   "instability": 2,
   "research": {

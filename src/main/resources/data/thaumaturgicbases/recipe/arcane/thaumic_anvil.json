@@ -27,8 +27,12 @@
     }
   ],
   "key": {
-    "#": "thaumaturge:metal_thaumium",
-    "$": "thaumaturge:ingot_thaumium"
+    "#": {
+      "item": "thaumaturge:metal_thaumium"
+    },
+    "$": {
+      "item": "thaumaturge:ingot_thaumium"
+    }
   },
   "pattern": [
     "###",

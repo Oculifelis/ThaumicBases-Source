@@ -14,16 +14,34 @@
       "amount": 4
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "thaumaturgicbases:crystal_block_mixed",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturgicbases:crystal_block_mixed",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturgicbases:crystal_block_mixed",
-    "thaumaturgicbases:salis_mundus_block",
-    "thaumaturgicbases:crystal_block_mixed",
-    "thaumaturgicbases:salis_mundus_block"
+    {
+      "item": "thaumaturgicbases:crystal_block_mixed"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_mixed"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_mixed"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_mixed"
+    },
+    {
+      "item": "thaumaturgicbases:salis_mundus_block"
+    }
   ],
   "instability": 1,
   "research": {

@@ -14,22 +14,36 @@
       "amount": 8
     }
   ],
-  "catalyst": "thaumaturge:primal_charm",
+  "catalyst": {
+    "item": "thaumaturge:primal_charm"
+  },
   "components": [
-    "thaumaturge:amber",
-    "thaumaturgicbases:crystal_block_tainted",
-    "thaumaturge:tube_buffer",
     {
-      "neoforge:ingredient_type": "thaumaturge:focus_element",
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_tainted"
+    },
+    {
+      "item": "thaumaturge:tube_buffer"
+    },
+    {
+      "type": "thaumaturge:focus_element",
       "parts": [
         "thaumaturge:break"
       ]
     },
-    "thaumaturge:amber",
-    "thaumaturgicbases:crystal_block_tainted",
-    "thaumaturge:tube_buffer",
     {
-      "neoforge:ingredient_type": "thaumaturge:focus_element",
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturgicbases:crystal_block_tainted"
+    },
+    {
+      "item": "thaumaturge:tube_buffer"
+    },
+    {
+      "type": "thaumaturge:focus_element",
       "parts": [
         "thaumaturge:break"
       ]

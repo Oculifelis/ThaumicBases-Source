@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.block;
 
+import net.minecraft.world.phys.Vec3;
 import com.leclowndu93150.thaumaturge.api.casters.IInteractWithCaster;
 import com.mojang.serialization.MapCodec;
 import com.thaumaturgicbases.TBDevices;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB's Thaumic Relocator: pushes entities along its facing (the inverse one pulls them in); sneaking flips it.
@@ -34,8 +35,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class RelocatorBlock extends BaseEntityBlock implements IInteractWithCaster {
     public static final EnumProperty<Direction> FACING = DirectionalBlock.FACING;
-    private static final DustParticleOptions PUSH = new DustParticleOptions(0x8F5CFF, 1.0F);
-    private static final DustParticleOptions PULL = new DustParticleOptions(0xFF7A3D, 1.0F);
+    private static final DustParticleOptions PUSH = new DustParticleOptions(Vec3.fromRGB24(0x8F5CFF).toVector3f(), 1.0F);
+    private static final DustParticleOptions PULL = new DustParticleOptions(Vec3.fromRGB24(0xFF7A3D).toVector3f(), 1.0F);
     public final boolean inverse;
 
     public RelocatorBlock(Properties props, boolean inverse) {

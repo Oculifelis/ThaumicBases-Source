@@ -30,7 +30,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "thaumaturge:crystal_ordo",
+  "catalyst": {
+    "item": "thaumaturge:crystal_ordo"
+  },
   "research": {
     "entry": "thaumaturgicbases:crystal_blocks"
   },

@@ -30,7 +30,9 @@
       "amount": 3
     }
   ],
-  "catalyst": "thaumaturge:salis_mundus",
+  "catalyst": {
+    "item": "thaumaturge:salis_mundus"
+  },
   "research": {
     "entry": "thaumaturgicbases:salis_mundus"
   },

@@ -2,27 +2,27 @@ modLoader="javafml"
 loaderVersion="[4,)"
 license="${mod_license}"
 
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-enumExtensions="META-INF/enumextensions.json"
 logoFile="thaumaturgicbases_logo.png"
 logoBlur=false
+enumExtensions="META-INF/enumextensions.json"
 authors="Modbder (original Thaumic Bases), GTNH team (1.7.10 maintenance), Oculifelis (port to Thaumaturge)"
 credits="Original mod and textures by Modbder (CC0). GTNewHorizons/ThaumicBases maintainers. Thaumaturge by Leclowndu93150 and contributors."
 description='''
-A port of Thaumic Bases (Thaumcraft 4 addon, GTNH 1.9.22) to Thaumaturge on NeoForge 26.1.2, without DummyCore.
+A port of Thaumic Bases (Thaumcraft 4 addon, GTNH 1.9.22) to Thaumaturge on NeoForge 1.21.1, without DummyCore.
 It adds Thauminite gear, magical crops and trees, node foci and the Revolver.
 '''
-
-[[mixins]]
-config="thaumaturgicbases.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[26.1.2.71,)"
+    versionRange="[21.1.200,)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.${mod_id}]]
@@ -40,12 +40,12 @@ config="thaumaturgicbases.mixins.json"
 [[dependencies.${mod_id}]]
     modId="curios"
     type="required"
-    versionRange="[15,)"
+    versionRange="[9.0.0,)"
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
     modId="casters_gauntlet"
     type="optional"
-    versionRange="[1.2.0,)"
+    versionRange="[1.3.0,)"
     ordering="AFTER"
     side="BOTH"

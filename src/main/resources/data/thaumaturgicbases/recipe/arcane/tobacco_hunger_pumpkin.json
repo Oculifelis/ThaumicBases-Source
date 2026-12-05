@@ -21,8 +21,12 @@
     }
   ],
   "ingredients": [
-    "thaumaturgicbases:tobacco_pile",
-    "minecraft:pumpkin_seeds"
+    {
+      "item": "thaumaturgicbases:tobacco_pile"
+    },
+    {
+      "item": "minecraft:pumpkin_seeds"
+    }
   ],
   "research": {
     "entry": "thaumaturgicbases:tobacco_hunger"

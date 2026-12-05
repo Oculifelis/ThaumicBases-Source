@@ -11,7 +11,7 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
+    "type": "neoforge:components",
     "items": [
       "thaumaturgicbases:revolver",
       "thaumaturgicbases:musket"
@@ -24,11 +24,21 @@
     }
   },
   "components": [
-    "thaumaturge:scribing_tools",
-    "thaumaturge:salis_mundus",
-    "minecraft:book",
-    "thaumaturge:salis_mundus",
-    "minecraft:paper"
+    {
+      "item": "thaumaturge:scribing_tools"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:paper"
+    }
   ],
   "instability": 3,
   "research": {

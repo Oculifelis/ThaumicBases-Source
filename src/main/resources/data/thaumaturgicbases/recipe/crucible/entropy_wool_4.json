@@ -10,7 +10,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "#minecraft:wool",
+  "catalyst": {
+    "tag": "minecraft:wool"
+  },
   "research": {
     "entry": "thaumaturgicbases:master_entropy"
   },

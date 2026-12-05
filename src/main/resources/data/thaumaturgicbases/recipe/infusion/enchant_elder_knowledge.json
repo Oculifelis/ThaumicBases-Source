@@ -14,13 +14,25 @@
       "amount": 2
     }
   ],
-  "catalyst": "minecraft:book",
+  "catalyst": {
+    "item": "minecraft:book"
+  },
   "components": [
-    "minecraft:paper",
-    "minecraft:paper",
-    "minecraft:paper",
-    "thaumaturge:brain",
-    "thaumaturge:salis_mundus"
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "thaumaturge:brain"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
   ],
   "instability": 2,
   "research": {

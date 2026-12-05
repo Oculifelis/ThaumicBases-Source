@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "package": "com.thaumaturgicbases.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SmithingMenuMixin"],
+  "client": ["PlayerItemInHandLayerMixin", "PlayerModelMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

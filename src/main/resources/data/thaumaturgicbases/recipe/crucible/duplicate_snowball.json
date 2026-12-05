@@ -6,7 +6,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "minecraft:snowball",
+  "catalyst": {
+    "item": "minecraft:snowball"
+  },
   "research": {
     "entry": "thaumaturgicbases:simple_duplication"
   },

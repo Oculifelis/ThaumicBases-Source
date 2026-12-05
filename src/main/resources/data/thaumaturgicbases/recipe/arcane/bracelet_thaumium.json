@@ -27,9 +27,15 @@
     }
   ],
   "key": {
-    "C": "thaumaturgicbases:wand_cap_thauminite",
-    "I": "thaumaturge:ingot_thaumium",
-    "N": "thaumaturge:salis_mundus"
+    "C": {
+      "item": "thaumaturgicbases:wand_cap_thauminite"
+    },
+    "I": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "N": {
+      "item": "thaumaturge:salis_mundus"
+    }
   },
   "pattern": [
     "CIC",
@@ -47,11 +53,7 @@
         "rod": "thaumaturgicbases:bracelet_thaumium",
         "sceptre": false
       },
-      "minecraft:custom_model_data": {
-        "strings": [
-          "thaumium"
-        ]
-      }
+      "minecraft:custom_model_data": 4
     }
   },
   "vis": 25

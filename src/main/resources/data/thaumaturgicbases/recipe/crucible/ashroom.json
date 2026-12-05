@@ -16,7 +16,9 @@
       "amount": 2
     }
   ],
-  "catalyst": "thaumaturge:vishroom",
+  "catalyst": {
+    "item": "thaumaturge:vishroom"
+  },
   "research": {
     "entry": "thaumaturgicbases:ashroom"
   },

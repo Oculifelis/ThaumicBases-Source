@@ -1,5 +1,7 @@
 package com.thaumaturgicbases.block;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectDataMaps;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectIndexAccess;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
@@ -20,7 +22,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,8 +35,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -111,7 +111,7 @@ public class DeconstructorBlockEntity extends BlockEntity {
             // TB: the chance to learn rises with the item's primal content, 1 in 40 per point.
             teach = level.getRandom().nextInt(40) < aspects.totalAmount();
         } else {
-            e.hurtServer(server, level.damageSources().magic(), 2.0F);
+            e.hurt(level.damageSources().magic(), 2.0F);
             if (e instanceof ServerPlayer sp) WarpHelper.addWarp(sp, 1, WarpType.TEMPORARY);
             teach = true;
         }
@@ -130,7 +130,7 @@ public class DeconstructorBlockEntity extends BlockEntity {
         if (player.distanceToSqr(worldPosition.getCenter()) >= reach * reach) return;
         List<Holder<IAspect>> list = new ArrayList<>(aspects.aspects());
         Holder<IAspect> aspect = toPrimal(list.get(level.getRandom().nextInt(list.size())), level.getRandom());
-        Map<ResourceKey<IAspect>, Identifier> table = getBlockState().typeHolder().getData(TBDataMaps.ASPECT_KNOWLEDGE);
+        Map<ResourceKey<IAspect>, ResourceLocation> table = getBlockState().getBlockHolder().getData(TBDataMaps.ASPECT_KNOWLEDGE);
         Optional<ResourceKey<IAspect>> key = aspect.unwrapKey();
         if (table == null || key.isEmpty() || !table.containsKey(key.get())) return;
         ScanningManager.addKnowledge(player, KnowledgeType.OBSERVATION, table.get(key.get()), 1);
@@ -146,16 +146,16 @@ public class DeconstructorBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput out) {
-        super.saveAdditional(out);
+    protected void saveAdditional(CompoundTag out, HolderLookup.Provider registries) {
+        super.saveAdditional(out, registries);
         out.putInt("Crystals", crystals);
-        if (owner != null) out.store("Owner", net.minecraft.core.UUIDUtil.CODEC, owner);
+        if (owner != null) out.putUUID("Owner", owner);
     }
 
     @Override
-    protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in);
-        crystals = in.getIntOr("Crystals", 0);
-        owner = in.read("Owner", net.minecraft.core.UUIDUtil.CODEC).orElse(null);
+    protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
+        super.loadAdditional(in, registries);
+        crystals = in.getInt("Crystals");
+        owner = in.hasUUID("Owner") ? in.getUUID("Owner") : null;
     }
 }

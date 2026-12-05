@@ -34,15 +34,31 @@
       "amount": 9
     }
   ],
-  "catalyst": "thaumaturge:log_greatwood",
+  "catalyst": {
+    "item": "thaumaturge:log_greatwood"
+  },
   "components": [
-    "minecraft:note_block",
-    "thaumaturge:arcane_ear",
-    "minecraft:string",
-    "minecraft:note_block",
-    "thaumaturge:primal_charm",
-    "thaumaturge:primordial_pearl",
-    "thaumaturge:primal_charm"
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:arcane_ear"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    }
   ],
   "instability": 8,
   "research": {

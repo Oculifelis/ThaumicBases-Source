@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.Optional;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * One Node Manipulator focus (TB TileNodeManipulator's ten effects), loaded from

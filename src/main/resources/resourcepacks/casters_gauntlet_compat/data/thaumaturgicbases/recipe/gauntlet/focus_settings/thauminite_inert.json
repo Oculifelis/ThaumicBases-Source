@@ -11,7 +11,9 @@
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [],
   "key": {
-    "N": "#c:nuggets/thauminite"
+    "N": {
+      "tag": "c:nuggets/thauminite"
+    }
   },
   "pattern": [
     " N ",

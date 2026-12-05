@@ -11,7 +11,7 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
+    "type": "neoforge:components",
     "items": [
       "thaumaturgicbases:revolver",
       "thaumaturgicbases:musket"
@@ -24,12 +24,24 @@
     }
   },
   "components": [
-    "#c:glass_panes",
-    "minecraft:carrot",
-    "#c:glass_panes",
-    "#c:glass_panes",
-    "thaumaturge:salis_mundus",
-    "#c:glass_panes"
+    {
+      "tag": "c:glass_panes"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "tag": "c:glass_panes"
+    },
+    {
+      "tag": "c:glass_panes"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "tag": "c:glass_panes"
+    }
   ],
   "instability": 1,
   "research": {

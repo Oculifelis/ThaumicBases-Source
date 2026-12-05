@@ -34,16 +34,34 @@
       "amount": 3
     }
   ],
-  "catalyst": "thaumaturge:log_greatwood",
+  "catalyst": {
+    "item": "thaumaturge:log_greatwood"
+  },
   "components": [
-    "minecraft:note_block",
-    "thaumaturge:arcane_ear",
-    "minecraft:string",
-    "minecraft:note_block",
-    "thaumaturge:salis_mundus",
-    "thaumaturge:bath_salts",
-    "thaumaturge:purifying_bucket",
-    "thaumaturge:bath_salts"
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:arcane_ear"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:bath_salts"
+    },
+    {
+      "item": "thaumaturge:purifying_bucket"
+    },
+    {
+      "item": "thaumaturge:bath_salts"
+    }
   ],
   "instability": 6,
   "research": {

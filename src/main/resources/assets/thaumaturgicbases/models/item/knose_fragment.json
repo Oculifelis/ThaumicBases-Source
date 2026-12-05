@@ -1,0 +1,53 @@
+{
+  "parent": "thaumaturgicbases:item/knose_fragment_mixed",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thaumaturgicbases:item/knose_fragment_air"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thaumaturgicbases:item/knose_fragment_fire"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thaumaturgicbases:item/knose_fragment_water"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thaumaturgicbases:item/knose_fragment_earth"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "thaumaturgicbases:item/knose_fragment_order"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thaumaturgicbases:item/knose_fragment_entropy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thaumaturgicbases:item/knose_fragment_mixed"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thaumaturgicbases:item/knose_fragment_tainted"
+    }
+  ]
+}

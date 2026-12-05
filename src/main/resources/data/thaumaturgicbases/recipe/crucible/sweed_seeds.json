@@ -16,7 +16,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "minecraft:short_grass",
+  "catalyst": {
+    "item": "minecraft:short_grass"
+  },
   "research": {
     "entry": "thaumaturgicbases:basic_plants"
   },

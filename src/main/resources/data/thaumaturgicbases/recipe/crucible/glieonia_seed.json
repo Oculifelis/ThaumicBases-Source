@@ -20,7 +20,9 @@
       "amount": 4
     }
   ],
-  "catalyst": "minecraft:azure_bluet",
+  "catalyst": {
+    "item": "minecraft:azure_bluet"
+  },
   "research": {
     "entry": "thaumaturgicbases:glieonia"
   },

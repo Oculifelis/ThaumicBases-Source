@@ -9,7 +9,7 @@ import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import java.util.ArrayList;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.EventPriority;
@@ -42,14 +42,14 @@ public final class LegacyIds {
     private static void aliasRegistry(RegisterEvent event) {
         Registry<?> registry = event.getRegistry();
         int count = 0;
-        for (Identifier id : new ArrayList<>(registry.keySet())) {
+        for (ResourceLocation id : new ArrayList<>(registry.keySet())) {
             if (id.getNamespace().equals(ThaumaturgicBases.MODID)) {
                 registry.addAlias(ThaumaturgicBases.legacyId(id.getPath().replace(ThaumaturgicBases.MODID, ThaumaturgicBases.LEGACY_MODID)), id);
                 count++;
             }
         }
         if (count > 0) {
-            ThaumaturgicBases.LOG.debug("Aliased {} old ids in {}", count, event.getRegistryKey().identifier());
+            ThaumaturgicBases.LOG.debug("Aliased {} old ids in {}", count, event.getRegistryKey().location());
         }
     }
 
@@ -57,21 +57,21 @@ public final class LegacyIds {
     private static void checkAliases(ServerStartedEvent event) {
         int ok = 0;
         java.util.List<String> bad = new ArrayList<>();
-        for (Identifier id : BuiltInRegistries.ITEM.keySet()) {
+        for (ResourceLocation id : BuiltInRegistries.ITEM.keySet()) {
             if (!id.getNamespace().equals(ThaumaturgicBases.MODID)) {
                 continue;
             }
-            Identifier old = ThaumaturgicBases.legacyId(id.getPath().replace(ThaumaturgicBases.MODID, ThaumaturgicBases.LEGACY_MODID));
-            if (BuiltInRegistries.ITEM.getValue(old) == BuiltInRegistries.ITEM.getValue(id)) {
+            ResourceLocation old = ThaumaturgicBases.legacyId(id.getPath().replace(ThaumaturgicBases.MODID, ThaumaturgicBases.LEGACY_MODID));
+            if (BuiltInRegistries.ITEM.get(old) == BuiltInRegistries.ITEM.get(id)) {
                 ok++;
             } else {
                 bad.add(old.toString());
             }
         }
-        for (Identifier id : BuiltInRegistries.BLOCK.keySet()) {
+        for (ResourceLocation id : BuiltInRegistries.BLOCK.keySet()) {
             if (id.getNamespace().equals(ThaumaturgicBases.MODID)) {
-                Identifier old = ThaumaturgicBases.legacyId(id.getPath().replace(ThaumaturgicBases.MODID, ThaumaturgicBases.LEGACY_MODID));
-                if (BuiltInRegistries.BLOCK.getValue(old) == BuiltInRegistries.BLOCK.getValue(id)) {
+                ResourceLocation old = ThaumaturgicBases.legacyId(id.getPath().replace(ThaumaturgicBases.MODID, ThaumaturgicBases.LEGACY_MODID));
+                if (BuiltInRegistries.BLOCK.get(old) == BuiltInRegistries.BLOCK.get(id)) {
                     ok++;
                 } else {
                     bad.add(old.toString());
@@ -85,7 +85,7 @@ public final class LegacyIds {
         }
     }
 
-    private static Identifier renamed(Identifier old) {
+    private static ResourceLocation renamed(ResourceLocation old) {
         return old.getNamespace().equals(ThaumaturgicBases.LEGACY_MODID) ? ThaumaturgicBases.id(old.getPath().replace(ThaumaturgicBases.LEGACY_MODID, ThaumaturgicBases.MODID)) : null;
     }
 
@@ -97,19 +97,19 @@ public final class LegacyIds {
         if (knowledge == null) {
             return;
         }
-        int moved = migrate(knowledge);
+        int moved = migrate(knowledge, com.leclowndu93150.thaumaturge.content.research.ResearchManager.of(player));
         if (moved > 0) {
             knowledge.sync(player);
             ThaumaturgicBases.LOG.info("Moved {} research records of {} from the old thaumicbases ids", moved,
-                    player.getGameProfile().name());
+                    player.getGameProfile().getName());
         }
     }
 
     /** Moves research, stages, flags, completion and research points from the old namespace. Returns records moved. */
-    static int migrate(IPlayerKnowledge knowledge) {
+    static int migrate(IPlayerKnowledge knowledge, com.leclowndu93150.thaumaturge.api.capability.PlayerResearch research) {
         int moved = 0;
-        for (Identifier old : new ArrayList<>(knowledge.researchList())) {
-            Identifier now = renamed(old);
+        for (ResourceLocation old : new ArrayList<>(knowledge.researchList())) {
+            ResourceLocation now = renamed(old);
             if (now == null) {
                 continue;
             }
@@ -123,7 +123,7 @@ public final class LegacyIds {
                     knowledge.setResearchFlag(now, flag);
                 }
             }
-            if (knowledge.isResearchComplete(old) && knowledge instanceof PlayerKnowledge impl) {
+            if (knowledge.isResearchComplete(old) && research instanceof PlayerKnowledge impl) {
                 impl.markComplete(now);
             }
             knowledge.removeResearch(old);
@@ -131,7 +131,7 @@ public final class LegacyIds {
         }
         // Research points are kept per category; the category was thaumicbases:thaumicbases.
         ResourceKey<IResearchCategory> oldCategory = ResourceKey.create(IResearchCategory.REGISTRY_KEY,
-                Identifier.fromNamespaceAndPath(ThaumaturgicBases.LEGACY_MODID, "thaumicbases"));
+                ResourceLocation.fromNamespaceAndPath(ThaumaturgicBases.LEGACY_MODID, "thaumicbases"));
         ResourceKey<IResearchCategory> newCategory = ResourceKey.create(IResearchCategory.REGISTRY_KEY,
                 ThaumaturgicBases.id("thaumaturgicbases"));
         for (KnowledgeType type : KnowledgeType.values()) {

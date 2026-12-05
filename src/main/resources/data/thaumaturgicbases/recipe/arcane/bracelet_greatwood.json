@@ -27,8 +27,12 @@
     }
   ],
   "key": {
-    "C": "thaumaturge:wand_cap_gold",
-    "I": "thaumaturge:log_greatwood"
+    "C": {
+      "item": "thaumaturge:wand_cap_gold"
+    },
+    "I": {
+      "item": "thaumaturge:log_greatwood"
+    }
   },
   "pattern": [
     "CIC",
@@ -45,11 +49,7 @@
         "rod": "thaumaturgicbases:bracelet_greatwood",
         "sceptre": false
       },
-      "minecraft:custom_model_data": {
-        "strings": [
-          "greatwood"
-        ]
-      }
+      "minecraft:custom_model_data": 3
     }
   },
   "vis": 25

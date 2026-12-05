@@ -1,5 +1,7 @@
 package com.thaumaturgicbases.node;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -20,17 +22,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB TileNodeLinker. The linker that holds a link is the receiver; every 10 ticks it moves one point of a random aspect
@@ -83,7 +82,7 @@ public class NodeLinkerBlockEntity extends BlockEntity {
         be.beam(server, pos, be.link);
         RandomSource rand = level.getRandom();
         boolean perm = rand.nextDouble() < 0.3 || transmitter.getAspects().isEmpty();
-        AspectList pullFrom = perm ? transmitter.capacity() : transmitter.getAspects();
+        AspectList pullFrom = perm ? transmitter.getAspectsBase() : transmitter.getAspects();
         if (pullFrom.totalAmount() <= 0) {
             level.removeBlock(be.link.below(), false);
             return;
@@ -93,16 +92,16 @@ public class NodeLinkerBlockEntity extends BlockEntity {
         if (perm) {
             if (rand.nextDouble() <= 0.7) {
                 if (be.instabilityCheck(server)) {
-                    setBase(receiver, receiver.capacity().add(a, 1));
+                    setBase(receiver, receiver.getAspectsBase().add(a, 1));
                     receiver.fill(a, 1);
                 } else {
                     be.instability++;
                 }
-                setBase(transmitter, transmitter.capacity().reduce(a, 1));
+                setBase(transmitter, transmitter.getAspectsBase().reduce(a, 1));
             }
         } else {
             int have = receiver.amountOf(a);
-            if (have > 0 && have <= receiver.capacityOf(a)) {
+            if (have > 0 && have <= receiver.getAspectsBase().amountOf(a)) {
                 if (be.instabilityCheck(server)) receiver.fill(a, 1);
             } else if (rand.nextDouble() <= 0.33) {
                 be.instability++;
@@ -115,7 +114,7 @@ public class NodeLinkerBlockEntity extends BlockEntity {
     }
 
     private static void setBase(BlockEntityNode node, AspectList base) {
-        node.applyNodeData(new NodeData(node.kind(), Optional.ofNullable(node.trait()), node.getAspects(), base));
+        node.applyNodeData(new NodeData(node.getNodeType(), Optional.ofNullable(node.getNodeModifier()), node.getAspects(), base));
     }
 
     private boolean stabilized() {
@@ -152,7 +151,7 @@ public class NodeLinkerBlockEntity extends BlockEntity {
         BlockEntityNode transmitter = link == null ? null : node(level, link);
         if (transmitter == null) return 0;
         boolean perm = level.getRandom().nextBoolean();
-        AspectList list = perm ? transmitter.capacity() : transmitter.getAspects();
+        AspectList list = perm ? transmitter.getAspectsBase() : transmitter.getAspects();
         if (list.isEmpty()) return 0;
         AspectInstance a = list.entries().get(level.getRandom().nextInt(list.size()));
         int by = Math.min(4 + level.getRandom().nextInt(16), a.amount());
@@ -176,17 +175,17 @@ public class NodeLinkerBlockEntity extends BlockEntity {
             Vec3 p = from.lerp(to, i / 8.0);
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0);
         }
-        target.hurtServer(level, level.damageSources().magic(), 4 + level.getRandom().nextInt(4));
+        target.hurt(level.damageSources().magic(), 4 + level.getRandom().nextInt(4));
         return 5;
     }
 
     private int wisp(ServerLevel level) {
         BlockPos at = side(level.getRandom());
-        WispEntity wisp = TTEntities.WISP.get().create(level, EntitySpawnReason.EVENT);
+        WispEntity wisp = TTEntities.WISP.get().create(level);
         if (wisp == null) return 0;
         List<Holder.Reference<IAspect>> all = level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).listElements().toList();
-        if (!all.isEmpty()) wisp.setAspect(all.get(level.getRandom().nextInt(all.size())).key().identifier());
-        wisp.snapTo(at.getX() + 0.5, at.getY() - 0.5, at.getZ() + 0.5, 0, 0);
+        if (!all.isEmpty()) wisp.setAspect(all.get(level.getRandom().nextInt(all.size())).key().location());
+        wisp.moveTo(at.getX() + 0.5, at.getY() - 0.5, at.getZ() + 0.5, 0, 0);
         level.addFreshEntity(wisp);
         return 9;
     }
@@ -223,16 +222,16 @@ public class NodeLinkerBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput out) {
-        super.saveAdditional(out);
-        if (link != null) out.store("link", BlockPos.CODEC, link);
+    protected void saveAdditional(CompoundTag out, HolderLookup.Provider registries) {
+        super.saveAdditional(out, registries);
+        if (link != null) out.putLong("link", link.asLong());
         out.putInt("instability", instability);
     }
 
     @Override
-    protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in);
-        link = in.read("link", BlockPos.CODEC).orElse(null);
-        instability = in.getIntOr("instability", 0);
+    protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
+        super.loadAdditional(in, registries);
+        link = in.contains("link") ? BlockPos.of(in.getLong("link")) : null;
+        instability = in.getInt("instability");
     }
 }

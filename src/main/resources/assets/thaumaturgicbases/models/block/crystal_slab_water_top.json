@@ -1,17 +1,9 @@
 {
   "parent": "minecraft:block/slab_top",
   "textures": {
-    "bottom": {
-      "sprite": "thaumaturgicbases:block/crystal_block_water",
-      "force_translucent": true
-    },
-    "side": {
-      "sprite": "thaumaturgicbases:block/crystal_block_water",
-      "force_translucent": true
-    },
-    "top": {
-      "sprite": "thaumaturgicbases:block/crystal_block_water",
-      "force_translucent": true
-    }
-  }
+    "bottom": "thaumaturgicbases:block/crystal_block_water",
+    "side": "thaumaturgicbases:block/crystal_block_water",
+    "top": "thaumaturgicbases:block/crystal_block_water"
+  },
+  "render_type": "minecraft:translucent"
 }

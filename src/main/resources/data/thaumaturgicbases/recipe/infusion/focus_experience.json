@@ -19,20 +19,36 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "thaumaturge:focus_element",
+    "type": "thaumaturge:focus_element",
     "parts": [
       "thaumaturge:break"
     ]
   },
   "components": [
-    "#c:ingots/gold",
-    "#c:ingots/gold",
-    "#c:gems/emerald",
-    "#c:gems/emerald",
-    "minecraft:iron_axe",
-    "minecraft:iron_pickaxe",
-    "minecraft:iron_shovel",
-    "minecraft:shears"
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:gems/emerald"
+    },
+    {
+      "tag": "c:gems/emerald"
+    },
+    {
+      "item": "minecraft:iron_axe"
+    },
+    {
+      "item": "minecraft:iron_pickaxe"
+    },
+    {
+      "item": "minecraft:iron_shovel"
+    },
+    {
+      "item": "minecraft:shears"
+    }
   ],
   "instability": 5,
   "research": {
@@ -52,9 +68,7 @@
           ]
         }
       },
-      "minecraft:item_name": {
-        "translate": "item.thaumaturgicbases.focus_experience"
-      }
+      "minecraft:item_name": "{\"translate\":\"item.thaumaturgicbases.focus_experience\"}"
     }
   }
 }

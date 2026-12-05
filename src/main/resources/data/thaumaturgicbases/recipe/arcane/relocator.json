@@ -15,9 +15,11 @@
     }
   ],
   "key": {
-    "G": "thaumaturge:plank_greatwood",
+    "G": {
+      "item": "thaumaturge:plank_greatwood"
+    },
     "A": {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:aer"
@@ -26,7 +28,7 @@
       "items": "thaumaturge:essentia_crystal"
     },
     "E": {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:terra"
@@ -35,7 +37,7 @@
       "items": "thaumaturge:essentia_crystal"
     },
     "W": {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:aqua"
@@ -43,7 +45,9 @@
       },
       "items": "thaumaturge:essentia_crystal"
     },
-    "N": "thaumaturge:nitor_yellow"
+    "N": {
+      "item": "thaumaturge:nitor_yellow"
+    }
   },
   "pattern": [
     "GAG",

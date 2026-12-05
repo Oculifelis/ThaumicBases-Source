@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "thaumaturge:ingot_void",
-    "C": "minecraft:flint"
+    "#": {
+      "item": "thaumaturge:ingot_void"
+    },
+    "C": {
+      "item": "minecraft:flint"
+    }
   },
   "pattern": [
     "# ",

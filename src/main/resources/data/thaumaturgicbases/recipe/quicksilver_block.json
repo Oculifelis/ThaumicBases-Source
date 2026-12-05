@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "Q": "#c:gems/quicksilver"
+    "Q": {
+      "tag": "c:gems/quicksilver"
+    }
   },
   "pattern": [
     "QQQ",

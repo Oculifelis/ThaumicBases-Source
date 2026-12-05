@@ -30,7 +30,9 @@
       "amount": 1
     }
   ],
-  "catalyst": "thaumaturge:crystal_aqua",
+  "catalyst": {
+    "item": "thaumaturge:crystal_aqua"
+  },
   "research": {
     "entry": "thaumaturgicbases:crystal_blocks"
   },

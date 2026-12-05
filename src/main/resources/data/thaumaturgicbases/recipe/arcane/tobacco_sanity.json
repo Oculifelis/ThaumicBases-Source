@@ -21,7 +21,9 @@
     }
   ],
   "ingredients": [
-    "thaumaturgicbases:tobacco_pile"
+    {
+      "item": "thaumaturgicbases:tobacco_pile"
+    }
   ],
   "research": {
     "entry": "thaumaturgicbases:tobacco_sanity"

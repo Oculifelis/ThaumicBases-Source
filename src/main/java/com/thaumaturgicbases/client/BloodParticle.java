@@ -2,16 +2,17 @@ package com.thaumaturgicbases.client;
 
 import com.thaumaturgicbases.TBParticles;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.SingleQuadParticle;
+import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 /** The Crimson Lancet's particles. Each kind moves and picks its sprite in its own {@link #step}. */
-abstract class BloodParticle extends SingleQuadParticle {
+abstract class BloodParticle extends TextureSheetParticle {
     private final SpriteSet sprites;
     private final int count;
     private final boolean glows;
@@ -19,7 +20,7 @@ abstract class BloodParticle extends SingleQuadParticle {
     protected int delay;
 
     protected BloodParticle(ClientLevel level, double x, double y, double z, SpriteSet sprites, int count, boolean glows, int lifetime, float size) {
-        super(level, x, y, z, sprites.first());
+        super(level, x, y, z);
         this.sprites = sprites;
         this.count = count;
         this.glows = glows;
@@ -29,15 +30,16 @@ abstract class BloodParticle extends SingleQuadParticle {
         this.friction = 1.0F;
         this.hasPhysics = false;
         setSize(0.05F, 0.05F);
+        sprite(0);
     }
 
     static void providers(RegisterParticleProvidersEvent e) {
-        e.registerSpriteSet(TBParticles.BLOOD_DRIP.get(), s -> (t, l, x, y, z, vx, vy, vz, r) -> new Drip(l, x, y, z, s));
-        e.registerSpriteSet(TBParticles.CRIMSON_MIST.get(), s -> (t, l, x, y, z, vx, vy, vz, r) -> new Mist(l, x, y, z, s));
-        e.registerSpriteSet(TBParticles.BLOOD_BURST.get(), s -> (t, l, x, y, z, vx, vy, vz, r) -> new Burst(l, x, y, z, s));
-        e.registerSpriteSet(TBParticles.BLOOD_FLECK.get(), s -> (t, l, x, y, z, vx, vy, vz, r) -> new Fleck(l, x, y, z, vx, vy, vz, s));
-        e.registerSpriteSet(TBParticles.BLOOD_RETURN.get(), s -> (t, l, x, y, z, vx, vy, vz, r) -> new Return(l, x, y, z, vx, vy, vz, s));
-        e.registerSpriteSet(TBParticles.HEART_WISP.get(), s -> (t, l, x, y, z, vx, vy, vz, r) -> new Heart(l, x, y, z, s));
+        e.registerSpriteSet(TBParticles.BLOOD_DRIP.get(), s -> (t, l, x, y, z, vx, vy, vz) -> new Drip(l, x, y, z, s));
+        e.registerSpriteSet(TBParticles.CRIMSON_MIST.get(), s -> (t, l, x, y, z, vx, vy, vz) -> new Mist(l, x, y, z, s));
+        e.registerSpriteSet(TBParticles.BLOOD_BURST.get(), s -> (t, l, x, y, z, vx, vy, vz) -> new Burst(l, x, y, z, s));
+        e.registerSpriteSet(TBParticles.BLOOD_FLECK.get(), s -> (t, l, x, y, z, vx, vy, vz) -> new Fleck(l, x, y, z, vx, vy, vz, s));
+        e.registerSpriteSet(TBParticles.BLOOD_RETURN.get(), s -> (t, l, x, y, z, vx, vy, vz) -> new Return(l, x, y, z, vx, vy, vz, s));
+        e.registerSpriteSet(TBParticles.HEART_WISP.get(), s -> (t, l, x, y, z, vx, vy, vz) -> new Heart(l, x, y, z, s));
     }
 
     @Override
@@ -72,13 +74,13 @@ abstract class BloodParticle extends SingleQuadParticle {
     }
 
     @Override
-    protected int getLightCoords(float partial) {
-        return glows ? LightCoordsUtil.FULL_BRIGHT : super.getLightCoords(partial);
+    protected int getLightColor(float partial) {
+        return glows ? LightTexture.FULL_BRIGHT : super.getLightColor(partial);
     }
 
     @Override
-    protected Layer getLayer() {
-        return Layer.TRANSLUCENT;
+    public ParticleRenderType getRenderType() {
+        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 
     /** Swells on the blade, falls, then lies splashed for a moment. */
