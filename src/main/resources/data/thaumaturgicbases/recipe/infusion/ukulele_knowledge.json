@@ -1,0 +1,46 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    }
+  ],
+  "catalyst": "thaumaturge:log_greatwood",
+  "components": [
+    "minecraft:note_block",
+    "thaumaturge:arcane_ear",
+    "minecraft:string",
+    "minecraft:note_block",
+    "thaumaturge:curio_knowledge",
+    "thaumaturge:scribing_tools",
+    "thaumaturge:thaumonomicon"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturgicbases:ukulele_knowledge"
+  },
+  "result": {
+    "id": "thaumaturgicbases:ukulele_knowledge"
+  }
+}

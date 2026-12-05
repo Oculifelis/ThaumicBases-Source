@@ -1,0 +1,67 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 9
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:log_greatwood",
+  "components": [
+    "minecraft:note_block",
+    "thaumaturge:arcane_ear",
+    "minecraft:string",
+    "minecraft:note_block",
+    "thaumaturgicbases:salis_mundus_block",
+    "thaumaturge:lamp_growth",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:terra"
+        }
+      },
+      "items": "thaumaturge:essentia_crystal"
+    },
+    "thaumaturge:lamp_growth"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturgicbases:ukulele_growth"
+  },
+  "result": {
+    "id": "thaumaturgicbases:ukulele_growth"
+  }
+}

@@ -1,6 +1,7 @@
 package com.thaumaturgicbases;
 
 import com.leclowndu93150.thaumaturge.content.equipment.GearWarp;
+import com.thaumaturgicbases.item.LancetItem;
 import com.thaumaturgicbases.item.ScytheItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -31,6 +32,10 @@ public final class TBTools {
                     .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.4, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                     .add(Attributes.MOVEMENT_SPEED, new AttributeModifier(ThaumaturgicBases.id("herobrines_scythe_speed"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND)
                     .build()), 3));
+
+    /** 9 damage at sword speed, 1200 uses. */
+    public static final DeferredItem<LancetItem> CRIMSON_LANCET = TBRegistry.item("crimson_lancet", LancetItem::new,
+            p -> p.sword(ToolMaterial.DIAMOND, 5.0F, -2.4F).durability(1200).rarity(Rarity.RARE));
 
     private TBTools() {
     }

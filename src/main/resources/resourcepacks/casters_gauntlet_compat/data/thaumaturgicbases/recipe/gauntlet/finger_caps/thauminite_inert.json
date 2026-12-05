@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/thauminite"
+      }
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [],
+  "key": {
+    "N": "#c:nuggets/thauminite"
+  },
+  "pattern": [
+    "N N",
+    "NNN"
+  ],
+  "research": {
+    "entry": "thaumaturgicbases:fittings_thauminite"
+  },
+  "result": {
+    "id": "thaumaturgicbases:finger_caps_thauminite_inert"
+  },
+  "vis": 18
+}

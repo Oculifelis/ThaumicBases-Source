@@ -1,0 +1,21 @@
+{
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_blunderbuss",
+    "damage": 24.0,
+    "speed": 2.4,
+    "delay": 16,
+    "shots": 2,
+    "life": 13,
+    "burn": 4.0
+  },
+  "musket": {
+    "damage": 34.0,
+    "speed": 2.5,
+    "delay": 40,
+    "shots": 1,
+    "life": 8,
+    "burn": 4.0,
+    "burn_radius": 2.0
+  }
+}

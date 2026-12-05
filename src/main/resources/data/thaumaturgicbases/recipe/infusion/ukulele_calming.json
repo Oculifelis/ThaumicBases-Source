@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 9
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    }
+  ],
+  "catalyst": "thaumaturge:log_greatwood",
+  "components": [
+    "minecraft:note_block",
+    "thaumaturge:arcane_ear",
+    "minecraft:string",
+    "minecraft:note_block",
+    "thaumaturge:salis_mundus",
+    "thaumaturge:bath_salts",
+    "thaumaturge:purifying_bucket",
+    "thaumaturge:bath_salts"
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgicbases:ukulele_calming"
+  },
+  "result": {
+    "id": "thaumaturgicbases:ukulele_calming"
+  }
+}

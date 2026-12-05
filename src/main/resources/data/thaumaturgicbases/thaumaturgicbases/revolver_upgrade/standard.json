@@ -1,0 +1,19 @@
+{
+  "slot": "frame",
+  "frame": {
+    "damage": 14.0,
+    "speed": 3.0,
+    "delay": 10,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0
+  },
+  "musket": {
+    "damage": 22.0,
+    "speed": 4.5,
+    "delay": 30,
+    "shots": 1,
+    "life": 200,
+    "burn": 0.0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "#c:ingots/thauminite"
+  },
+  "pattern": [
+    "III"
+  ],
+  "result": {
+    "id": "thaumaturgicbases:thauminite_plate",
+    "count": 3
+  }
+}

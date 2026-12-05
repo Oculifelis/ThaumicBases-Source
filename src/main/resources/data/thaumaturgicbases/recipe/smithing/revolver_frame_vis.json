@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "thaumaturgicbases:revolver_frame_vis",
+  "base": {
+    "neoforge:ingredient_type": "neoforge:difference",
+    "base": "thaumaturgicbases:revolver",
+    "subtracted": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": [
+        "thaumaturgicbases:revolver"
+      ],
+      "components": {
+        "thaumaturgicbases:revolver_frame": {
+          "upgrade": "thaumaturgicbases:vis",
+          "level": 1
+        }
+      }
+    }
+  },
+  "addition": "thaumaturge:salis_mundus",
+  "result": {
+    "id": "thaumaturgicbases:revolver",
+    "components": {
+      "thaumaturgicbases:revolver_frame": {
+        "upgrade": "thaumaturgicbases:vis",
+        "level": 1
+      }
+    }
+  }
+}

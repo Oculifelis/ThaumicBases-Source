@@ -12,7 +12,10 @@
   ],
   "catalyst": {
     "neoforge:ingredient_type": "neoforge:components",
-    "items": "thaumaturgicbases:revolver",
+    "items": [
+      "thaumaturgicbases:revolver",
+      "thaumaturgicbases:musket"
+    ],
     "components": {
       "thaumaturgicbases:revolver_damage": {
         "upgrade": "thaumaturgicbases:eldritch",

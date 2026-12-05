@@ -1,0 +1,62 @@
+{
+  "values": {
+    "thaumaturgicbases:plax": {
+      "stages": 8,
+      "delay": 4,
+      "soil": "thaumaturgicbases:soil/plax"
+    },
+    "thaumaturgicbases:metalleat": {
+      "stages": 8,
+      "delay": 8,
+      "soil": "thaumaturgicbases:soil/metalleat"
+    },
+    "thaumaturgicbases:lucrite": {
+      "stages": 8,
+      "delay": 16,
+      "soil": "thaumaturgicbases:soil/lucrite",
+      "bedding": "thaumaturgicbases:lucrite_bedding",
+      "bonemeal": 1
+    },
+    "thaumaturgicbases:lazullia": {
+      "stages": 8,
+      "delay": 16,
+      "soil": "thaumaturgicbases:soil/lazullia"
+    },
+    "thaumaturgicbases:void_plant": {
+      "stages": 4,
+      "delay": 32,
+      "soil": "thaumaturgicbases:soil/void_plant"
+    },
+    "thaumaturgicbases:knose": {
+      "stages": 4,
+      "delay": 16,
+      "soil": "thaumaturgicbases:soil/knose",
+      "keep_seed": true
+    },
+    "thaumaturgicbases:sweed": {
+      "stages": 4,
+      "delay": 4,
+      "soil": "thaumaturgicbases:soil/sweed",
+      "keep_seed": true,
+      "spreads": true
+    },
+    "thaumaturgicbases:tobacco": {
+      "stages": 8,
+      "delay": 16,
+      "soil": "thaumaturgicbases:soil/tobacco"
+    },
+    "thaumaturgicbases:glieonia": {
+      "stages": 4,
+      "delay": 12,
+      "soil": "thaumaturgicbases:soil/glieonia"
+    },
+    "thaumaturgicbases:ashroom": {
+      "stages": 4,
+      "delay": 8,
+      "soil": "thaumaturgicbases:soil/ashroom",
+      "sturdy_soil": true,
+      "harvest": false,
+      "bonemeal": 1
+    }
+  }
+}

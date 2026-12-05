@@ -1,0 +1,20 @@
+{
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_flintlock",
+    "damage": 18.0,
+    "speed": 4.8,
+    "delay": 10,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0
+  },
+  "musket": {
+    "damage": 26.0,
+    "speed": 6.4,
+    "delay": 30,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0
+  }
+}

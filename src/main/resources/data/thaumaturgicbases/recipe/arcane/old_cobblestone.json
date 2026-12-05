@@ -1,0 +1,21 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [],
+  "key": {
+    "#": "minecraft:cobblestone",
+    "@": "thaumaturgicbases:crystal_block_entropy"
+  },
+  "pattern": [
+    "###",
+    "#@#",
+    "###"
+  ],
+  "research": {
+    "entry": "thaumaturgicbases:deco_blocks"
+  },
+  "result": {
+    "id": "thaumaturgicbases:old_cobblestone",
+    "count": 8
+  },
+  "vis": 5
+}

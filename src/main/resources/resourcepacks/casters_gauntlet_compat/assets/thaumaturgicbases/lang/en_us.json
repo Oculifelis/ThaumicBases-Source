@@ -1,0 +1,9 @@
+{
+  "gauntlet.casters_gauntlet.cap.gauntlet_thauminite": "Thauminite Fitted",
+  "item.thaumaturgicbases.finger_caps_thauminite": "Charged Thauminite Finger Caps",
+  "item.thaumaturgicbases.finger_caps_thauminite_inert": "Inert Thauminite Finger Caps",
+  "item.thaumaturgicbases.focus_setting_thauminite": "Charged Thauminite Focus Setting",
+  "item.thaumaturgicbases.focus_setting_thauminite_inert": "Inert Thauminite Focus Setting",
+  "research.thaumaturgicbases.fittings_thauminite.stage_0": "Thauminite takes a charge as readily on the fingers as on a wand.<BR>Thauminite finger caps and focus settings cost a little less vis to cast through than thaumium ones.",
+  "research.thaumaturgicbases.fittings_thauminite.title": "Thauminite Fittings"
+}

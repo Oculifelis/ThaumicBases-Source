@@ -1,0 +1,11 @@
+{
+  "values": {
+    "thaumaturgicbases:lucrite": {
+      "stages": 8,
+      "delay": 0,
+      "soil": "thaumaturgicbases:soil/lucrite",
+      "bonemeal": 1,
+      "harvest": false
+    }
+  }
+}

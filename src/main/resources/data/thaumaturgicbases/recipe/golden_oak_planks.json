@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:feature",
+      "feature": "flora"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "minecraft:oak_planks",
+    "L": "thaumaturgicbases:golden_oak_leaves"
+  },
+  "pattern": [
+    "PPP",
+    "PLP",
+    "PPP"
+  ],
+  "result": {
+    "id": "thaumaturgicbases:golden_oak_planks",
+    "count": 8
+  }
+}

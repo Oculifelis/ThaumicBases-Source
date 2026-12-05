@@ -16,7 +16,10 @@
   ],
   "catalyst": {
     "neoforge:ingredient_type": "neoforge:components",
-    "items": "thaumaturgicbases:revolver",
+    "items": [
+      "thaumaturgicbases:revolver",
+      "thaumaturgicbases:musket"
+    ],
     "components": {
       "thaumaturgicbases:revolver_damage": {
         "upgrade": "thaumaturgicbases:silver",
@@ -26,9 +29,9 @@
   },
   "components": [
     "thaumaturge:salis_mundus",
-    "thaumaturge:quicksilver",
+    "#c:gems/quicksilver",
     "#thaumaturgicbases:revolver_silver",
-    "thaumaturge:quicksilver",
+    "#c:gems/quicksilver",
     "thaumaturge:salis_mundus"
   ],
   "instability": 6,

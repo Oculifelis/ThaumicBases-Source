@@ -1,39 +1,53 @@
 package com.thaumaturgicbases.revolver;
 
+import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectContainer;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.thaumaturgicbases.revolver.TBRevolver.Level;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 
 /**
- * TB ItemRevolver. Right-click fires a bullet while the cylinder holds shots. TB loaded the cylinder from a jar kept
- * in the revolver's own GUI; here sneak-right-clicking any essentia container (a jar) with Aversio in it reloads: one
- * point gives two shots (more with Efficiency; Primal takes two points for one shot). Melee hits do 5 (+2 a Heavy
- * level) and wear it twice as fast; Void slowly repairs it and warps its holder.
+ * TB ItemRevolver. Right-click fires a bullet while the cylinder holds shots. An empty one reloads from the jars kept in
+ * the revolver's own screen (sneak-right-click; TB held one jar), and sneak-right-clicking any essentia container with
+ * Aversio in it reloads too: one point gives the frame's shots (more with Efficiency; Primal takes two points for one
+ * shot). Frames swap the look and the base numbers and are fitted at a smithing table (smithing_transform
+ * recipes; SmithingMenuMixin hands back the one replaced). The musket is this class too, with its own numbers in each
+ * frame's {@code musket} block. Melee hits do 5 (+2 a Heavy level) and wear it twice as fast; Void slowly repairs it and warps its holder.
  */
 public class RevolverItem extends Item {
     public RevolverItem(Item.Properties props) {
@@ -54,25 +68,120 @@ public class RevolverItem extends Item {
         return out;
     }
 
-    public record Applied(net.minecraft.resources.Identifier id, RevolverUpgrade upgrade, int level) {
+    /** Spending or loading shots must not redo the draw animation. */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !newStack.is(oldStack.getItem());
+    }
+
+    /** The numbers of the frame fitted to a stack, or the standard ones when it has none, or none for this gun. */
+    public static RevolverUpgrade.Frame frame(ItemStack stack, HolderLookup.Provider registries) {
+        boolean musket = stack.is(TBRevolver.MUSKET.get());
+        Function<RevolverUpgrade.Gun, Optional<RevolverUpgrade.Frame>> numbers = musket ? RevolverUpgrade.Gun::musket : RevolverUpgrade.Gun::frame;
+        for (Applied a : upgrades(stack, registries)) {
+            Optional<RevolverUpgrade.Frame> found = numbers.apply(a.upgrade().gun());
+            if (found.isPresent()) return found.get();
+        }
+        return registries.lookup(RevolverUpgrade.REGISTRY_KEY)
+                .flatMap(r -> r.get(ResourceKey.create(RevolverUpgrade.REGISTRY_KEY, TBRevolver.STANDARD_FRAME)))
+                .flatMap(h -> numbers.apply(h.value().gun())).orElse(musket ? RevolverUpgrade.Frame.MUSKET : RevolverUpgrade.Frame.STANDARD);
+    }
+
+    /** What one reload takes and loads: the frame's shots, more with Efficiency, or Primal's own numbers. */
+    public static RevolverUpgrade.Reload reload(ItemStack stack, HolderLookup.Provider registries) {
+        int shots = frame(stack, registries).shots();
+        RevolverUpgrade.Reload override = null;
+        for (Applied a : upgrades(stack, registries)) {
+            if (a.upgrade().reload().isPresent()) override = a.upgrade().reload().get();
+            shots += a.upgrade().extraShotsPerLevel() * a.level();
+        }
+        return override != null ? override : new RevolverUpgrade.Reload(1, shots);
+    }
+
+    /** The item of the frame fitted to a stack, empty when it has none. */
+    public static ItemStack frameItem(ItemStack stack, HolderLookup.Provider registries) {
+        return upgrades(stack, registries).stream().flatMap(a -> a.upgrade().gun().frame().stream()).findFirst()
+                .flatMap(RevolverUpgrade.Frame::item).flatMap(BuiltInRegistries.ITEM::getOptional).map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
+
+    /** The jars in a revolver, as stacks of their own. */
+    public static NonNullList<ItemStack> jars(ItemStack stack) {
+        NonNullList<ItemStack> out = NonNullList.withSize(TBRevolver.JAR_SLOTS, ItemStack.EMPTY);
+        stack.getOrDefault(TBRevolver.JAR_CONTENTS.get(), ItemContainerContents.EMPTY).copyInto(out);
+        return out;
+    }
+
+    /** How much Aversio a jar item holds. */
+    public static int aversio(ItemStack jar, HolderLookup.Provider registries) {
+        EssentiaList held = jar.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+        return held == null ? 0 : held.contents().amountOf(TTAspects.AVERSIO, registries);
+    }
+
+    /** The first jar with enough Aversio for a reload, or -1. */
+    public static int activeJar(List<ItemStack> jars, int need, HolderLookup.Provider registries) {
+        for (int i = 0; i < jars.size(); i++) if (aversio(jars.get(i), registries) >= need) return i;
+        return -1;
+    }
+
+    /** Reloads an empty revolver from its own jars (TB's jar slot). A creative jar is never used up. */
+    private static boolean reloadFromJars(ItemStack stack, net.minecraft.world.level.Level level) {
+        RevolverUpgrade.Reload reload = reload(stack, level.registryAccess());
+        NonNullList<ItemStack> jars = jars(stack);
+        int slot = activeJar(jars, reload.aversio(), level.registryAccess());
+        if (slot < 0) return false;
+        ItemStack jar = jars.get(slot);
+        if (!jar.is(TTItems.JAR_CREATIVE.get())) {
+            AspectList left = jar.get(TTDataComponents.ESSENTIA_CONTENTS.get()).contents()
+                    .reduce(Aspects.resolve(level, TTAspects.AVERSIO), reload.aversio());
+            if (left.isEmpty()) jar.remove(TTDataComponents.ESSENTIA_CONTENTS.get());
+            else jar.set(TTDataComponents.ESSENTIA_CONTENTS.get(), new EssentiaList(left));
+            stack.set(TBRevolver.JAR_CONTENTS.get(), ItemContainerContents.fromItems(jars));
+        }
+        stack.set(TBRevolver.SHOTS.get(), reload.shots());
+        return true;
+    }
+
+    public record Applied(Identifier id, RevolverUpgrade upgrade, int level) {
     }
 
     @Override
     public InteractionResult use(net.minecraft.world.level.Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (player.isShiftKeyDown()) {
+            if (player instanceof ServerPlayer sp) {
+                int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().getSelectedSlot() : Inventory.SLOT_OFFHAND;
+                sp.openMenu(new SimpleMenuProvider((id, inv, p) -> new AmmoJarMenu(id, inv, slot), stack.getHoverName()), buf -> buf.writeVarInt(slot));
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         int shots = stack.getOrDefault(TBRevolver.SHOTS.get(), 0);
-        if (shots <= 0) {
+        player.getCooldowns().addCooldown(stack, frame(stack, level.registryAccess()).delay());
+        float cost = frame(stack, level.registryAccess()).emptyCost();
+        if (shots <= 0 && cost <= 0.0F && reloadFromJars(stack, level)) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), TBRevolver.RELOAD.get(), SoundSource.PLAYERS, 1.0F, 2.0F);
+            return InteractionResult.SUCCESS;
+        }
+        if (shots <= 0 && !(cost > 0.0F && bleed(server, player, cost))) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), TBRevolver.NO_AMMO.get(), SoundSource.PLAYERS, 1.0F, 2.0F);
             return InteractionResult.FAIL;
         }
         RevolverBullet bullet = new RevolverBullet(server, player, stack);
         server.addFreshEntity(bullet);
-        stack.set(TBRevolver.SHOTS.get(), shots - 1);
+        stack.set(TBRevolver.SHOTS.get(), Math.max(0, shots - 1));
         stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), TBRevolver.SHOT.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         return InteractionResult.SUCCESS;
+    }
+
+    /** Takes a shot out of its shooter. It neither waits for the hurt cooldown nor starts one. */
+    private static boolean bleed(ServerLevel level, Player player, float cost) {
+        if (player.hasInfiniteMaterials()) return true;
+        int invulnerable = player.invulnerableTime;
+        player.invulnerableTime = 0;
+        boolean hurt = player.hurtServer(level, player.damageSources().magic(), cost);
+        player.invulnerableTime = invulnerable;
+        return hurt;
     }
 
     @Override
@@ -84,20 +193,9 @@ public class RevolverItem extends Item {
         }
         if (ctx.getLevel().isClientSide()) return InteractionResult.SUCCESS;
         ItemStack stack = ctx.getItemInHand();
-        int aversio = 1;
-        int shots = 2;
-        Optional<RevolverUpgrade.Reload> override = Optional.empty();
-        int extra = 0;
-        for (Applied a : upgrades(stack, ctx.getLevel().registryAccess())) {
-            if (a.upgrade().reload().isPresent()) override = a.upgrade().reload();
-            extra += a.upgrade().extraShotsPerLevel() * a.level();
-        }
-        if (override.isPresent()) {
-            aversio = override.get().aversio();
-            shots = override.get().shots();
-        } else {
-            shots += extra;
-        }
+        RevolverUpgrade.Reload reload = reload(stack, ctx.getLevel().registryAccess());
+        int aversio = reload.aversio();
+        int shots = reload.shots();
         Holder<IAspect> weapon = Aspects.resolve(ctx.getLevel(), TTAspects.AVERSIO);
         if (stack.getOrDefault(TBRevolver.SHOTS.get(), 0) >= shots || !jar.holds(weapon, aversio) || !jar.drain(weapon, aversio)) {
             ctx.getLevel().playSound(null, ctx.getClickedPos(), TBRevolver.NO_AMMO.get(), SoundSource.PLAYERS, 1.0F, 2.0F);
@@ -138,8 +236,10 @@ public class RevolverItem extends Item {
         for (var c : TBRevolver.SLOT_COMPONENTS.values()) {
             Level l = stack.get(c.get());
             if (l == null || l.empty()) continue;
-            out.accept(Component.translatable("revolver_upgrade." + l.upgrade().getNamespace() + "." + l.upgrade().getPath())
-                    .append(" ").append(Component.translatable("enchantment.level." + l.level())).withStyle(ChatFormatting.DARK_PURPLE));
+            var name = Component.translatable("revolver_upgrade." + l.upgrade().getNamespace() + "." + l.upgrade().getPath());
+            boolean frame = c == TBRevolver.SLOT_COMPONENTS.get(TBRevolver.FRAME_SLOT);
+            if (!frame) name.append(" ").append(Component.translatable("enchantment.level." + l.level()));
+            out.accept(name.withStyle(frame ? ChatFormatting.GOLD : ChatFormatting.DARK_PURPLE));
         }
     }
 }

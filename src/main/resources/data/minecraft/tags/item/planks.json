@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:ender_planks"
+    "thaumaturgicbases:ender_planks",
+    "thaumaturgicbases:golden_oak_planks",
+    "thaumaturgicbases:peaceful_planks",
+    "thaumaturgicbases:nether_planks"
   ]
 }

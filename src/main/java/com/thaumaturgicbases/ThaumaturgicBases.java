@@ -26,8 +26,10 @@ public final class ThaumaturgicBases {
         TBBracelets.init();
         com.thaumaturgicbases.node.TBNodes.init();
         com.thaumaturgicbases.revolver.TBRevolver.init();
+        TBExtras.init();
         TBRegistry.register(modBus);
         TBComponents.register(modBus);
+        TBParticles.register(modBus);
         TBWandParts.register(modBus);
         TBDataMaps.register(modBus);
         TBDevices.register(modBus);
@@ -35,6 +37,7 @@ public final class ThaumaturgicBases {
         com.thaumaturgicbases.spell.TBSpells.register(modBus);
         com.thaumaturgicbases.node.TBNodes.register(modBus);
         com.thaumaturgicbases.revolver.TBRevolver.register(modBus);
+        com.thaumaturgicbases.compat.castersgauntlet.GauntletCompat.init(modBus);
         if (dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             com.thaumaturgicbases.client.TBClient.init(modBus);
         }

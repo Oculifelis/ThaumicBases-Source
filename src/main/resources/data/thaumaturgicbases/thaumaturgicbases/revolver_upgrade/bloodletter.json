@@ -1,0 +1,22 @@
+{
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_bloodletter",
+    "damage": 16.0,
+    "speed": 3.0,
+    "delay": 10,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0,
+    "empty_cost": 2.0
+  },
+  "musket": {
+    "damage": 28.0,
+    "speed": 6.0,
+    "delay": 30,
+    "shots": 1,
+    "life": 200,
+    "burn": 0.0,
+    "empty_cost": 3.0
+  }
+}

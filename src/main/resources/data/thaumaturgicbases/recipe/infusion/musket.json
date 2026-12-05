@@ -1,0 +1,47 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 32
+    }
+  ],
+  "catalyst": "thaumaturge:metal_thaumium",
+  "components": [
+    "minecraft:crossbow",
+    "minecraft:gunpowder",
+    "thaumaturge:log_greatwood",
+    "minecraft:iron_block",
+    "minecraft:gunpowder",
+    "minecraft:fire_charge",
+    "thaumaturge:log_greatwood",
+    "minecraft:flint_and_steel"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturgicbases:musket"
+  },
+  "result": {
+    "id": "thaumaturgicbases:musket"
+  }
+}

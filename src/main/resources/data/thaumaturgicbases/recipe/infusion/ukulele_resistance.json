@@ -1,0 +1,54 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 9
+    }
+  ],
+  "catalyst": "thaumaturge:log_greatwood",
+  "components": [
+    "minecraft:note_block",
+    "thaumaturge:arcane_ear",
+    "minecraft:string",
+    "minecraft:note_block",
+    "thaumaturge:primal_charm",
+    "thaumaturge:primordial_pearl",
+    "thaumaturge:primal_charm"
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "thaumaturgicbases:ukulele_resistance"
+  },
+  "result": {
+    "id": "thaumaturgicbases:ukulele_resistance"
+  }
+}

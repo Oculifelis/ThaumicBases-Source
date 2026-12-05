@@ -34,7 +34,7 @@
       "amount": 8
     }
   ],
-  "catalyst": "minecraft:iron_block",
+  "catalyst": "thaumaturge:metal_thaumium",
   "components": [
     "minecraft:fire_charge",
     "minecraft:gunpowder",

@@ -23,7 +23,8 @@
     {
       "text": "research.thaumaturgicbases.golden_oak.stage_1",
       "recipes": [
-        "thaumaturgicbases:infusion/golden_oak_sapling"
+        "thaumaturgicbases:infusion/golden_oak_sapling",
+        "thaumaturgicbases:golden_oak_planks"
       ]
     }
   ],

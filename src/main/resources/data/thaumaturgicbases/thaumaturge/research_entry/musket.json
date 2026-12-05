@@ -1,0 +1,48 @@
+{
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.musket.title",
+  "parents": [
+    "thaumaturgicbases:revolver"
+  ],
+  "column": -14,
+  "row": -4,
+  "icons": [
+    "thaumaturgicbases:musket"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.musket.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.musket.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/musket"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

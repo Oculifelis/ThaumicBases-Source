@@ -1,0 +1,56 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 21
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:log_greatwood",
+  "components": [
+    "minecraft:note_block",
+    "thaumaturge:arcane_ear",
+    "minecraft:string",
+    "minecraft:note_block",
+    "minecraft:golden_apple",
+    "thaumaturge:lamp_fertility",
+    "minecraft:carrot",
+    "minecraft:wheat_seeds",
+    "minecraft:wheat"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturgicbases:ukulele_love"
+  },
+  "result": {
+    "id": "thaumaturgicbases:ukulele_love"
+  }
+}

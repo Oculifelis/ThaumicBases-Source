@@ -10,7 +10,6 @@ import com.thaumaturgicbases.block.RedlonStemBlock;
 import com.thaumaturgicbases.block.TBLeavesBlock;
 import com.thaumaturgicbases.block.TBLogBlock;
 import com.thaumaturgicbases.block.TBPlantBlock;
-import com.thaumaturgicbases.block.TBPlantBlock.Spec;
 import com.thaumaturgicbases.block.TBSaplingBlock;
 import com.thaumaturgicbases.item.KnoseFragmentItem;
 import com.thaumaturgicbases.item.RosehipSyrupItem;
@@ -71,9 +70,9 @@ public final class TBFlora {
         return TBRegistry.item(name, p -> new BlockItem(crop.get(), p), Item.Properties::useItemDescriptionPrefix);
     }
 
-    private static DeferredBlock<TBPlantBlock> crop(String name, Spec spec, String seedName) {
+    private static DeferredBlock<TBPlantBlock> crop(String name, boolean cropShape, String seedName) {
         Holder seed = new Holder();
-        DeferredBlock<TBPlantBlock> block = TBRegistry.BLOCKS.registerBlock(name, p -> new TBPlantBlock(spec, () -> seed.item.get(), p), TBFlora::plant);
+        DeferredBlock<TBPlantBlock> block = TBRegistry.BLOCKS.registerBlock(name, p -> new TBPlantBlock(cropShape, () -> seed.item.get(), p), TBFlora::plant);
         seed.item = seeds(seedName, block);
         return block;
     }
@@ -83,20 +82,19 @@ public final class TBFlora {
     }
 
     // Crops and bushes (TB.BasicPlants and its children). Delays and stages are the original's.
-    public static final DeferredBlock<TBPlantBlock> PLAX = crop("plax", Spec.crop(8, 4, soil("plax")), "plax_seeds");
-    public static final DeferredBlock<TBPlantBlock> METALLEAT = crop("metalleat", Spec.crop(8, 8, soil("metalleat")), "metalleat_seeds");
-    public static final DeferredBlock<TBPlantBlock> LUCRITE = crop("lucrite",
-            Spec.crop(8, 16, soil("lucrite")).withBedding(TagKey.create(Registries.BLOCK, ThaumaturgicBases.id("lucrite_bedding"))), "lucrite_seeds");
-    public static final DeferredBlock<TBPlantBlock> LAZULLIA = crop("lazullia", Spec.crop(8, 16, soil("lazullia")), "lazullia_seeds");
-    public static final DeferredBlock<TBPlantBlock> VOID_PLANT = crop("void_plant", Spec.crop(4, 32, soil("void_plant")), "void_plant_seed");
-    public static final DeferredBlock<TBPlantBlock> KNOSE = crop("knose", Spec.bush(4, 16, soil("knose")).withKeepSeed(), "knose_seed");
-    public static final DeferredBlock<TBPlantBlock> SWEED = crop("sweed", Spec.bush(4, 4, soil("sweed")).withKeepSeed().withSpreads(), "sweed_seeds");
-    public static final DeferredBlock<TBPlantBlock> TOBACCO = crop("tobacco", Spec.crop(8, 16, soil("tobacco")), "tobacco_seeds");
-    public static final DeferredBlock<TBPlantBlock> GLIEONIA = crop("glieonia", Spec.bush(4, 12, soil("glieonia")), "glieonia_seed");
+    public static final DeferredBlock<TBPlantBlock> PLAX = crop("plax", true, "plax_seeds");
+    public static final DeferredBlock<TBPlantBlock> METALLEAT = crop("metalleat", true, "metalleat_seeds");
+    public static final DeferredBlock<TBPlantBlock> LUCRITE = crop("lucrite", true, "lucrite_seeds");
+    public static final DeferredBlock<TBPlantBlock> LAZULLIA = crop("lazullia", true, "lazullia_seeds");
+    public static final DeferredBlock<TBPlantBlock> VOID_PLANT = crop("void_plant", true, "void_plant_seed");
+    public static final DeferredBlock<TBPlantBlock> KNOSE = crop("knose", false, "knose_seed");
+    public static final DeferredBlock<TBPlantBlock> SWEED = crop("sweed", false, "sweed_seeds");
+    public static final DeferredBlock<TBPlantBlock> TOBACCO = crop("tobacco", true, "tobacco_seeds");
+    public static final DeferredBlock<TBPlantBlock> GLIEONIA = crop("glieonia", false, "glieonia_seed");
 
     // The Primal Shroom is planted as itself (TB dropped the block as its own seed).
     public static final DeferredBlock<AshroomBlock> ASHROOM = TBRegistry.block("ashroom",
-            p -> new AshroomBlock(Spec.bush(4, 8, soil("ashroom")).withSturdySoil(), TBFlora::ashroomItem, p),
+            p -> new AshroomBlock(false, TBFlora::ashroomItem, p),
             p -> plant(p).lightLevel(s -> 4));
 
     private static Item ashroomItem() {

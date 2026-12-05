@@ -1,0 +1,33 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturge:metal_thaumium",
+  "components": [
+    "minecraft:amethyst_shard",
+    "thaumaturge:crystal_ordo",
+    "thaumaturge:salis_mundus",
+    "minecraft:amethyst_shard",
+    "thaumaturge:crystal_aer",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgicbases:revolver_frames"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver_frame_vis"
+  }
+}

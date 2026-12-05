@@ -1,0 +1,48 @@
+{
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.thauminite_compass.title",
+  "parents": [
+    "thaumaturgicbases:thauminite"
+  ],
+  "column": 7,
+  "row": -3,
+  "icons": [
+    "thaumaturgicbases:thauminite_compass"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.thauminite_compass.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.thauminite_compass.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/thauminite_compass"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

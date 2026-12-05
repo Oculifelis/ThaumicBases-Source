@@ -1,0 +1,25 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "THAUMATURGICBASES_PISTOL",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {"class": "com/thaumaturgicbases/client/RevolverPose", "field": "PISTOL"}
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "THAUMATURGICBASES_MUSKET",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {"class": "com/thaumaturgicbases/client/RevolverPose", "field": "MUSKET"}
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "THAUMATURGICBASES_UKULELE",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/thaumaturgicbases/client/ukulele/UkuleleArmPose",
+        "field": "PLAYING"
+      }
+    }
+  ]
+}

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.common.Tags;
 /**
  * One revolver upgrade (TB RevolverUpgrade), loaded from {@code data/<ns>/thaumaturgicbases/revolver_upgrade/<id>.json}.
  * Upgrades that conflicted in TB share a {@code slot}: the revolver holds one upgrade per slot. A bullet's damage
- * starts at TB's 14; each upgrade multiplies it by {@code match_multiplier * match_per_level^level} when its
+ * starts at the fitted frame's (TB's 14 on the standard one); each upgrade multiplies it by {@code match_multiplier * match_per_level^level} when its
  * {@code match} fits the target, else by {@code else_multiplier * else_per_level^level}; {@code final_multiplier}
  * applies last (TB's modifyDamage_end).
  */
@@ -65,16 +65,52 @@ public record RevolverUpgrade(String slot, int maxLevel, Optional<Match> match, 
                 Codec.INT.optionalFieldOf("amount", 1).forGetter(Knowledge::amount)).apply(i, Knowledge::new));
     }
 
-    /** What the gun itself gains: melee damage per level (Heavy) and self-repair every interval/level ticks (Void). */
-    public record Gun(float meleePerLevel, int repairInterval) {
+    /**
+     * A frame: the gun's base numbers, which the other upgrades then change. {@code item} is the item handed back when
+     * another frame replaces it (none for the standard frame). {@code delay} is the ticks between shots, {@code shots} what one reload loads,
+     * {@code life} the ticks a bullet flies, {@code burn} the seconds it sets its target alight, {@code burnRadius} how far
+     * around the target it does so, {@code executeDamage} the damage to a target under {@code executeBelow} of its health.
+     * Each hit in a row on one target adds {@code streakDamage}, up to {@code streakMax} in all; a miss or another target
+     * starts over. With {@code emptyCost} an empty gun still fires, for that much of the shooter's health, and loads only by hand.
+     */
+    public record Frame(Optional<Identifier> item, float damage, float speed, int delay, int shots, int life, float burn,
+            float burnRadius, float executeDamage, float executeBelow,
+            float streakDamage, float streakMax, float emptyCost) {
+        public static final Frame STANDARD = new Frame(Optional.empty(), 14.0F, 3.0F, 10, 2, 200, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F,
+                0.0F);
+        public static final Frame MUSKET = new Frame(Optional.empty(), 22.0F, 4.5F, 30, 1, 200, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F,
+                0.0F);
+        public static final Codec<Frame> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Identifier.CODEC.optionalFieldOf("item").forGetter(Frame::item),
+                Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("damage", STANDARD.damage).forGetter(Frame::damage),
+                Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("speed", STANDARD.speed).forGetter(Frame::speed),
+                Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("delay", STANDARD.delay).forGetter(Frame::delay),
+                Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("shots", STANDARD.shots).forGetter(Frame::shots),
+                Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("life", STANDARD.life).forGetter(Frame::life),
+                Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("burn", STANDARD.burn).forGetter(Frame::burn),
+                Codec.floatRange(0.0F, 16.0F).optionalFieldOf("burn_radius", STANDARD.burnRadius).forGetter(Frame::burnRadius),
+                Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("execute_damage", STANDARD.executeDamage).forGetter(Frame::executeDamage),
+                Codec.floatRange(0.0F, 1.0F).optionalFieldOf("execute_below", STANDARD.executeBelow).forGetter(Frame::executeBelow),
+                Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("streak_damage", STANDARD.streakDamage).forGetter(Frame::streakDamage),
+                Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("streak_max", STANDARD.streakMax).forGetter(Frame::streakMax),
+                Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("empty_cost", STANDARD.emptyCost).forGetter(Frame::emptyCost)).apply(i, Frame::new));
+    }
+
+    /**
+     * What the gun itself gains: melee damage per level (Heavy), self-repair every interval/level ticks (Void), and, for
+     * upgrades in the frame slot, its {@link Frame} on a revolver and on a musket.
+     */
+    public record Gun(float meleePerLevel, int repairInterval, Optional<Frame> frame, Optional<Frame> musket) {
         public static final com.mojang.serialization.MapCodec<Gun> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.FLOAT.optionalFieldOf("melee_per_level", 0.0F).forGetter(Gun::meleePerLevel),
-                Codec.INT.optionalFieldOf("repair_interval", 0).forGetter(Gun::repairInterval)).apply(i, Gun::new));
+                Codec.INT.optionalFieldOf("repair_interval", 0).forGetter(Gun::repairInterval),
+                Frame.CODEC.optionalFieldOf("frame").forGetter(Gun::frame),
+                Frame.CODEC.optionalFieldOf("musket").forGetter(Gun::musket)).apply(i, Gun::new));
     }
 
     public static final Codec<RevolverUpgrade> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("slot").forGetter(RevolverUpgrade::slot),
-            Codec.INT.fieldOf("max_level").forGetter(RevolverUpgrade::maxLevel),
+            Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("max_level", 1).forGetter(RevolverUpgrade::maxLevel),
             Match.CODEC.optionalFieldOf("match").forGetter(RevolverUpgrade::match),
             Codec.FLOAT.optionalFieldOf("match_multiplier", 1.0F).forGetter(RevolverUpgrade::matchMultiplier),
             Codec.FLOAT.optionalFieldOf("match_per_level", 1.0F).forGetter(RevolverUpgrade::matchPerLevel),

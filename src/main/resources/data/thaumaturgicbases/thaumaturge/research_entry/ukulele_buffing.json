@@ -1,0 +1,44 @@
+{
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.ukulele_buffing.title",
+  "parents": [
+    "thaumaturgicbases:ukulele_knowledge"
+  ],
+  "column": 7,
+  "row": 11,
+  "icons": [
+    "thaumaturgicbases:ukulele_buffing"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.ukulele_buffing.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.ukulele_buffing.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/ukulele_buffing"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

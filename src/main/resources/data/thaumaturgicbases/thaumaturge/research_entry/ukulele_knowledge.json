@@ -1,0 +1,48 @@
+{
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.ukulele_knowledge.title",
+  "parents": [
+    "thaumaturge:infusion"
+  ],
+  "column": 5,
+  "row": 10,
+  "icons": [
+    "thaumaturgicbases:ukulele_knowledge"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.ukulele_knowledge.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.ukulele_knowledge.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/ukulele_knowledge"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

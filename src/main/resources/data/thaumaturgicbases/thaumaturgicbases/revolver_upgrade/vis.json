@@ -1,0 +1,20 @@
+{
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_vis",
+    "damage": 15.0,
+    "speed": 3.3,
+    "delay": 8,
+    "shots": 4,
+    "life": 200,
+    "burn": 0.0
+  },
+  "musket": {
+    "damage": 20.0,
+    "speed": 4.5,
+    "delay": 10,
+    "shots": 3,
+    "life": 200,
+    "burn": 0.0
+  }
+}

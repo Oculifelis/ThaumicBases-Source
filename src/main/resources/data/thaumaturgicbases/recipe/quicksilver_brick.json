@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "Q": "thaumaturgicbases:quicksilver_block"
+    "Q": "#c:storage_blocks/quicksilver"
   },
   "pattern": [
     "QQ",

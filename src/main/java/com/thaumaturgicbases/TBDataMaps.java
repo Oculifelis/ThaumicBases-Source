@@ -2,6 +2,8 @@ package com.thaumaturgicbases;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.mojang.serialization.Codec;
+import com.thaumaturgicbases.block.AshroomBlock;
+import com.thaumaturgicbases.block.TBPlantBlock;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -49,6 +51,17 @@ public final class TBDataMaps {
     public static final DataMapType<Item, Integer> SELF_REPAIR = DataMapType.builder(ThaumaturgicBases.id("self_repair"), Registries.ITEM, Codec.INT)
             .build();
 
+    public static final DataMapType<Block, TBPlantBlock.Spec> CROP_GROWTH = DataMapType.builder(ThaumaturgicBases.id("crop_growth"),
+            Registries.BLOCK, TBPlantBlock.Spec.CODEC).synced(TBPlantBlock.Spec.CODEC, false).build();
+    public static final DataMapType<Block, AshroomBlock.Harvest> ASHROOM_HARVEST = DataMapType.builder(ThaumaturgicBases.id("ashroom_harvest"),
+            Registries.BLOCK, AshroomBlock.Harvest.CODEC).build();
+
+    /** What playing each ukulele does (TB 1.8 ItemUkulele); synced so the client knows which items are ukuleles. */
+    public static final DataMapType<Item, com.thaumaturgicbases.item.UkuleleSong> UKULELE = DataMapType.builder(ThaumaturgicBases.id("ukulele"),
+                    Registries.ITEM, com.thaumaturgicbases.item.UkuleleSong.CODEC)
+            .synced(com.thaumaturgicbases.item.UkuleleSong.CODEC, false)
+            .build();
+
     private TBDataMaps() {
     }
 
@@ -65,7 +78,10 @@ public final class TBDataMaps {
             event.register(ASPECT_KNOWLEDGE);
             event.register(TOBACCO);
             event.register(SPIKE);
+            event.register(CROP_GROWTH);
+            event.register(ASHROOM_HARVEST);
             event.register(SELF_REPAIR);
+            event.register(UKULELE);
         });
     }
 }

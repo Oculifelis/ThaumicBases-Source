@@ -1,0 +1,33 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturge:metal_thaumium",
+  "components": [
+    "minecraft:fire_charge",
+    "minecraft:blaze_rod",
+    "thaumaturge:salis_mundus",
+    "minecraft:dragon_breath",
+    "minecraft:blaze_rod",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgicbases:revolver_frames"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver_frame_blunderbuss"
+  }
+}

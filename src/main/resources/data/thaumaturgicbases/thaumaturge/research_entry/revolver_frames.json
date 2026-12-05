@@ -1,0 +1,50 @@
+{
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.revolver_frames.title",
+  "parents": [
+    "thaumaturgicbases:revolver"
+  ],
+  "column": -16,
+  "row": -4,
+  "icons": [
+    "thaumaturgicbases:revolver_frame_flintlock"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.revolver_frames.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.revolver_frames.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/revolver_frame_flintlock",
+        "thaumaturgicbases:infusion/revolver_frame_blunderbuss",
+        "thaumaturgicbases:infusion/revolver_frame_vis"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

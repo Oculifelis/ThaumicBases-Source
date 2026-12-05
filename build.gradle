@@ -21,6 +21,8 @@ dependencies {
     implementation files('libs/thaumaturge-26.1.2-NeoForge-1.1.0.jar')
     // JEI is optional: compat/TBJeiPlugin only loads when JEI finds it.
     compileOnly files('libs/jei-26.1.2-common-api-29.47.0.111.jar')
+    // Caster's Gauntlet (All Rights Reserved): compile-only for the optional compat, never shipped or committed.
+    compileOnly files('libs/casters_gauntlet-26.1.2-1.2.1.jar')
     runtimeOnly files('libs/curios-neoforge-15.0.0+26.1.2.jar')
     runtimeOnly files('libs/lithostitched-1.8.1-neoforge-26.1.jar')
 }
@@ -104,6 +106,21 @@ neoForge.runs {
         jvmArgument '-Xmx4G'
         jvmArgument '-XX:ActiveProcessorCount=4'
     }
+    ['defaults', 'override'].each { mode ->
+        register("rule${mode.capitalize()}") {
+            type = 'gameTestServer'
+            loadedMods = [checkedMod, checksMod]
+            gameDirectory = project.file("run/pack-rules-${mode}")
+            systemProperty 'thaumaturgicbases.packRules', mode
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'thaumaturgicbases_checks'
+            programArgument '--tests'
+            programArgument 'thaumaturgicbases_checks:pack_crops'
+            if (mode == 'override') {
+                programArgument '--packs'
+                programArgument project.file('tests').absolutePath
+            }
+        }
+    }
     verificationClient {
         client()
         gameDirectory = project.file('run/verification-client')
@@ -113,4 +130,11 @@ neoForge.runs {
         jvmArgument '-Xmx6G'
         jvmArgument '-XX:ActiveProcessorCount=6'
     }
+}
+
+// Release jar name, the same format for every mod and MC version: <modid>-<mc>-<version>.jar
+afterEvaluate {
+    def releaseVersion = project.version.toString().replaceFirst(/\+(?:mc)?\d+(?:\.\d+)*/, '').replaceFirst(/-(?:neoforge|forge|fabric)$/, '')
+    def releaseJar = ['remapJar', 'reobfJar', 'jar'].collect { tasks.findByName(it) }.find { it instanceof AbstractArchiveTask }
+    if (releaseJar != null) releaseJar.archiveFileName.set("${project.mod_id}-${project.minecraft_version}-${releaseVersion}.jar")
 }

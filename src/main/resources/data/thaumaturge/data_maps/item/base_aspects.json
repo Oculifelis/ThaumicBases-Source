@@ -89,6 +89,96 @@
         "amount": 8
       }
     ],
+    "thaumaturgicbases:musket": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 28
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 12
+      }
+    ],
+    "thaumaturgicbases:revolver_frame_executioner": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      }
+    ],
+    "thaumaturgicbases:revolver_frame_watcher": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      }
+    ],
+    "thaumaturgicbases:revolver_frame_bloodletter": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      }
+    ],
+    "thaumaturgicbases:crimson_lancet": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 8
+      }
+    ],
     "thaumaturgicbases:golden_oak_leaves": [
       {
         "aspect": "thaumaturge:herba",

@@ -1,0 +1,44 @@
+{
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.ukulele_resistance.title",
+  "parents": [
+    "thaumaturgicbases:ukulele_knowledge"
+  ],
+  "column": 4,
+  "row": 12,
+  "icons": [
+    "thaumaturgicbases:ukulele_resistance"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.ukulele_resistance.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.ukulele_resistance.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/ukulele_resistance"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

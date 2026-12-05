@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thaumaturgicbases:block/nether_planks_v1"
+      },
+      {
+        "model": "thaumaturgicbases:block/nether_planks_v2"
+      },
+      {
+        "model": "thaumaturgicbases:block/nether_planks_v3"
+      },
+      {
+        "model": "thaumaturgicbases:block/nether_planks_v4"
+      }
+    ]
+  }
+}

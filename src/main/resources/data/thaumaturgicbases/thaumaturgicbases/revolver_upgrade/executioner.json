@@ -1,0 +1,24 @@
+{
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_executioner",
+    "damage": 12.0,
+    "speed": 3.0,
+    "delay": 10,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0,
+    "execute_damage": 30.0,
+    "execute_below": 0.3333
+  },
+  "musket": {
+    "damage": 18.0,
+    "speed": 4.5,
+    "delay": 30,
+    "shots": 1,
+    "life": 200,
+    "burn": 0.0,
+    "execute_damage": 45.0,
+    "execute_below": 0.3333
+  }
+}

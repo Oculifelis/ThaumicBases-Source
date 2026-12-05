@@ -1,0 +1,176 @@
+{
+  "values": {
+    "thaumaturgicbases:ukulele_knowledge": {
+      "interval": 80,
+      "radius": 8.0,
+      "cost": {
+        "thaumaturge:aer": 200,
+        "thaumaturge:ignis": 200,
+        "thaumaturge:perditio": 50,
+        "thaumaturge:ordo": 100,
+        "thaumaturge:terra": 50,
+        "thaumaturge:aqua": 50
+      },
+      "sound": "minecraft:block.note_block.chime",
+      "note_delay": 4,
+      "allies": [
+        {
+          "id": "minecraft:luck",
+          "duration": 120
+        }
+      ]
+    },
+    "thaumaturgicbases:ukulele_calming": {
+      "interval": 20,
+      "radius": 8.0,
+      "cost": {
+        "thaumaturge:aer": 100,
+        "thaumaturge:ignis": 50,
+        "thaumaturge:perditio": 20,
+        "thaumaturge:ordo": 200,
+        "thaumaturge:terra": 100,
+        "thaumaturge:aqua": 100
+      },
+      "sound": "minecraft:block.note_block.flute",
+      "note_delay": 20,
+      "allies": [
+        {
+          "id": "minecraft:regeneration",
+          "duration": 60
+        }
+      ],
+      "monsters": [
+        {
+          "id": "minecraft:weakness",
+          "duration": 60
+        }
+      ]
+    },
+    "thaumaturgicbases:ukulele_lightning": {
+      "interval": 20,
+      "radius": 8.0,
+      "cost": {
+        "thaumaturge:aer": 50,
+        "thaumaturge:ignis": 50,
+        "thaumaturge:perditio": 25,
+        "thaumaturge:ordo": 25,
+        "thaumaturge:terra": 5,
+        "thaumaturge:aqua": 10
+      },
+      "sound": "minecraft:block.note_block.bit",
+      "note_delay": 8,
+      "action": "zap",
+      "count": 2,
+      "damage": 6.0
+    },
+    "thaumaturgicbases:ukulele_resistance": {
+      "interval": 10,
+      "radius": 8.0,
+      "cost": {
+        "thaumaturge:aer": 20,
+        "thaumaturge:ignis": 20,
+        "thaumaturge:perditio": 20,
+        "thaumaturge:ordo": 80,
+        "thaumaturge:terra": 100,
+        "thaumaturge:aqua": 50
+      },
+      "sound": "minecraft:block.note_block.bass",
+      "note_delay": 9,
+      "allies": [
+        {
+          "id": "minecraft:resistance",
+          "duration": 50,
+          "amplifier": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:ukulele_buffing": {
+      "interval": 100,
+      "radius": 8.0,
+      "cost": {
+        "thaumaturge:aer": 2000,
+        "thaumaturge:ignis": 2000,
+        "thaumaturge:perditio": 2000,
+        "thaumaturge:ordo": 2000,
+        "thaumaturge:terra": 2000,
+        "thaumaturge:aqua": 2000
+      },
+      "sound": "minecraft:block.note_block.banjo",
+      "note_delay": 10,
+      "allies": [
+        {
+          "id": "minecraft:speed",
+          "duration": 140,
+          "amplifier": 1
+        },
+        {
+          "id": "minecraft:strength",
+          "duration": 140,
+          "amplifier": 1
+        },
+        {
+          "id": "minecraft:jump_boost",
+          "duration": 140,
+          "amplifier": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:ukulele_confusion": {
+      "interval": 20,
+      "radius": 8.0,
+      "cost": {
+        "thaumaturge:aer": 100,
+        "thaumaturge:ignis": 100,
+        "thaumaturge:perditio": 200,
+        "thaumaturge:ordo": 25,
+        "thaumaturge:terra": 25,
+        "thaumaturge:aqua": 50
+      },
+      "sound": "minecraft:block.note_block.didgeridoo",
+      "note_delay": 16,
+      "monsters": [
+        {
+          "id": "minecraft:slowness",
+          "duration": 60,
+          "amplifier": 1
+        },
+        {
+          "id": "minecraft:nausea",
+          "duration": 60
+        }
+      ]
+    },
+    "thaumaturgicbases:ukulele_growth": {
+      "interval": 10,
+      "radius": 8.0,
+      "cost": {
+        "thaumaturge:aer": 20,
+        "thaumaturge:ignis": 20,
+        "thaumaturge:perditio": 20,
+        "thaumaturge:ordo": 100,
+        "thaumaturge:terra": 100,
+        "thaumaturge:aqua": 100
+      },
+      "sound": "minecraft:block.note_block.harp",
+      "note_delay": 8,
+      "action": "grow",
+      "count": 3
+    },
+    "thaumaturgicbases:ukulele_love": {
+      "interval": 10,
+      "radius": 8.0,
+      "cost": {
+        "thaumaturge:aer": 100,
+        "thaumaturge:ignis": 50,
+        "thaumaturge:perditio": 50,
+        "thaumaturge:ordo": 80,
+        "thaumaturge:terra": 80,
+        "thaumaturge:aqua": 100
+      },
+      "sound": "minecraft:block.note_block.bell",
+      "note_delay": 10,
+      "action": "breed",
+      "count": 1
+    }
+  }
+}

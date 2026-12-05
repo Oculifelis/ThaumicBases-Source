@@ -1,0 +1,44 @@
+{
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.ukulele_lightning.title",
+  "parents": [
+    "thaumaturgicbases:ukulele_knowledge"
+  ],
+  "column": 3,
+  "row": 11,
+  "icons": [
+    "thaumaturgicbases:ukulele_lightning"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.ukulele_lightning.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.ukulele_lightning.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/ukulele_lightning"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

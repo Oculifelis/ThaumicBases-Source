@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Crop and ashroom rule checks",
+    "min_format": [
+      101,
+      1
+    ],
+    "max_format": [
+      101,
+      1
+    ]
+  }
+}

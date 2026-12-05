@@ -1,0 +1,37 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 9
+    }
+  ],
+  "catalyst": "minecraft:compass",
+  "components": [
+    "thaumaturgicbases:thauminite_plate",
+    "thaumaturge:salis_mundus",
+    "thaumaturgicbases:thauminite_plate",
+    "thaumaturgicbases:thauminite_plate",
+    "thaumaturge:salis_mundus",
+    "thaumaturgicbases:thauminite_plate"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "thaumaturgicbases:thauminite_compass"
+  },
+  "result": {
+    "id": "thaumaturgicbases:thauminite_compass"
+  }
+}

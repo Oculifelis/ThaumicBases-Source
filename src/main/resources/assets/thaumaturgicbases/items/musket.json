@@ -1,0 +1,73 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "thaumaturgicbases:revolver_frame",
+    "cases": [
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:flintlock",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/musket/flintlock"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:blunderbuss",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/musket/blunderbuss"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:vis",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/musket/vis"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:executioner",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/musket/executioner"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:watcher",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/musket/watcher"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:bloodletter",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/musket/bloodletter"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "thaumaturgicbases:item/musket/standard"
+    }
+  }
+}

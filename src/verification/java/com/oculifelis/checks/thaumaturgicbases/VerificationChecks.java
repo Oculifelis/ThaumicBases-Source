@@ -30,10 +30,11 @@ public final class VerificationChecks {
     private static final String TARGET = "thaumaturgicbases";
     private static final Logger LOG = LogUtils.getLogger();
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, ID);
-    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load");
+    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load", "pack_crops");
     static {
         FUNCTIONS.register(TESTS.get(0), () -> VerificationChecks::items);
         FUNCTIONS.register(TESTS.get(1), () -> VerificationChecks::recipes);
+        FUNCTIONS.register("pack_crops", () -> VerificationChecks::cropRules);
     }
 
     public VerificationChecks(IEventBus bus) {
@@ -47,6 +48,35 @@ public final class VerificationChecks {
             ResourceKey<Consumer<GameTestHelper>> function = ResourceKey.create(Registries.TEST_FUNCTION, id(name));
             event.registerTest(id(name), new FunctionGameTestInstance(function, new TestData<>(environment, id("arena"), 40, 0, true)));
         }
+    }
+
+    private static void cropRules(GameTestHelper h) {
+        boolean override = "override".equals(System.getProperty(TARGET + ".packRules"));
+        var crop = com.thaumaturgicbases.TBFlora.LUCRITE.get();
+        var loc = new net.minecraft.core.BlockPos(2, 3, 2);
+        h.setBlock(loc.below(2), net.minecraft.world.level.block.Blocks.STONE);
+        h.setBlock(loc.below(), net.minecraft.world.level.block.Blocks.FARMLAND);
+        h.assertTrue(crop.defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(loc)) == override, "Lucrite bedding");
+        h.setBlock(loc.below(2), com.thaumaturgicbases.TBRegistry.SALIS_MUNDUS_BLOCK.get());
+        h.setBlock(loc, crop.getStateForAge(crop.getMaxAge()));
+        var abs = h.absolutePos(loc);
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
+        var hit = new net.minecraft.world.phys.BlockHitResult(abs.getCenter(), net.minecraft.core.Direction.UP, abs, false);
+        crop.getStateForAge(crop.getMaxAge()).useWithoutItem(h.getLevel(), player, hit);
+        h.assertTrue(crop.getAge(h.getBlockState(loc)) == (override ? crop.getMaxAge() : 0), "right-click harvesting");
+
+        var cropPos = h.absolutePos(new net.minecraft.core.BlockPos(3, 3, 3));
+        var shroom = com.thaumaturgicbases.TBFlora.ASHROOM.get();
+        var area = new net.minecraft.world.phys.AABB(cropPos).inflate(0.25);
+        var level = h.getLevel();
+        shroom.getStateForAge(0).spawnAfterBreak(level, cropPos, net.minecraft.world.item.ItemStack.EMPTY, true);
+        h.assertTrue(level.getEntitiesOfClass(com.leclowndu93150.thaumaturge.content.wands.EntityAspectOrb.class, area).isEmpty(), "unripe ashroom");
+        shroom.getStateForAge(shroom.getMaxAge()).spawnAfterBreak(level, cropPos, net.minecraft.world.item.ItemStack.EMPTY, true);
+        var orbs = level.getEntitiesOfClass(com.leclowndu93150.thaumaturge.content.wands.EntityAspectOrb.class, area);
+        var types = override ? java.util.Set.of("metallum") : java.util.Set.of("aer", "terra", "ignis", "aqua", "ordo", "perditio");
+        h.assertTrue(override ? orbs.size() == 2 : orbs.size() >= 8 && orbs.size() <= 20, "ripe orb count");
+        h.assertTrue(orbs.stream().noneMatch(orb -> !types.contains(orb.getAspect().identifier().getPath())), "ripe orb aspects");
+        h.succeed();
     }
 
     private static Identifier id(String path) {

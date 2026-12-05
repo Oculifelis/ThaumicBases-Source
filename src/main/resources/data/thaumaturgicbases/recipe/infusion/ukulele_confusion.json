@@ -1,0 +1,56 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 9
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:log_greatwood",
+  "components": [
+    "minecraft:note_block",
+    "thaumaturge:arcane_ear",
+    "minecraft:string",
+    "minecraft:note_block",
+    "minecraft:ghast_tear",
+    "thaumaturge:liquid_death_bucket",
+    "minecraft:nether_wart",
+    "minecraft:fermented_spider_eye",
+    "minecraft:ender_pearl"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturgicbases:ukulele_confusion"
+  },
+  "result": {
+    "id": "thaumaturgicbases:ukulele_confusion"
+  }
+}

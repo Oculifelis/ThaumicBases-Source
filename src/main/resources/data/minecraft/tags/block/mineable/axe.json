@@ -16,6 +16,9 @@
     "thaumaturgicbases:stripped_ender_wood",
     "thaumaturgicbases:relocator",
     "thaumaturgicbases:inverse_relocator",
-    "thaumaturgicbases:campfire"
+    "thaumaturgicbases:campfire",
+    "thaumaturgicbases:golden_oak_planks",
+    "thaumaturgicbases:nether_planks",
+    "thaumaturgicbases:peaceful_planks"
   ]
 }

@@ -158,16 +158,25 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
     private void absorbXp(ServerLevel level) {
         xpToAbsorb = drainTanks(level, xpToAbsorb);
         if (xpToAbsorb == 0) return;
-        int levels = (int) Math.round(xpToAbsorb > 255 ? (59 + Math.sqrt(24.0 * xpToAbsorb - 5159)) / 6 : xpToAbsorb / 17.0);
+        boolean playerOnly = xpToAbsorb == XP_30_LEVELS;
         for (Player p : level.getEntitiesOfClass(Player.class, new AABB(worldPosition).inflate(6, 3, 6))) {
-            if (p.experienceLevel >= levels) {
+            if (playerOnly ? p.experienceLevel >= 30 : hasPoints(p, xpToAbsorb)) {
+                if (playerOnly) p.giveExperienceLevels(-30);
+                else p.giveExperiencePoints(-xpToAbsorb);
                 p.hurtServer(level, level.damageSources().magic(), 8.0F);
                 level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.BLOCKS, 0.3F, 1.6F);
-                p.giveExperienceLevels(-levels);
                 xpToAbsorb = 0;
                 return;
             }
         }
+    }
+
+    /** Spendable XP is the level plus progress. Lifetime totalExperience can disagree after enchanting. */
+    private static boolean hasPoints(Player player, int owed) {
+        int level = player.experienceLevel;
+        if (level >= 30) return true; // The largest possible balance is 825 points.
+        int atLevel = level <= 16 ? level * (level + 6) : (5 * level * level - 81 * level + 720) / 2;
+        return atLevel + Math.round(player.experienceProgress * player.getXpNeededForNextLevel()) >= owed;
     }
 
     /** Drains experience fluid from tanks within 8 blocks; returns the points still owed. */
@@ -180,12 +189,16 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
             for (int slot = 0; slot < tank.size() && owed > 0; ++slot) {
                 FluidResource fluid = tank.getResource(slot);
                 if (fluid.isEmpty() || !fluid.typeHolder().is(EXPERIENCE)) continue;
+                int available;
+                try (Transaction probe = Transaction.openRoot()) {
+                    available = tank.extract(slot, fluid, owed * MB_PER_POINT, probe);
+                }
+                int payable = available - available % MB_PER_POINT;
+                if (payable == 0) continue;
                 try (Transaction tx = Transaction.openRoot()) {
-                    int drained = tank.extract(slot, fluid, owed * MB_PER_POINT, tx);
-                    int points = drained / MB_PER_POINT;
-                    if (points > 0) {
+                    if (tank.extract(slot, fluid, payable, tx) == payable) {
                         tx.commit();
-                        owed -= points;
+                        owed -= payable / MB_PER_POINT;
                     }
                 }
             }
