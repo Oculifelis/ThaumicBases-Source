@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_ichorium"
+    }
+  ],
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_ichorium",
+    "damage": 26.0,
+    "speed": 4.2,
+    "delay": 10,
+    "shots": 3,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "refund": {
+        "aversio": 1
+      },
+      "warp_hunger": {
+        "burn": 1,
+        "give": 1,
+        "multiplier": 1.5
+      },
+      "awakened": {
+        "titan": {
+          "min_health": 0.15
+        },
+        "tunnel": {
+          "blocks": 4
+        },
+        "storm": {
+          "count": 2,
+          "range": 6.0,
+          "damage": 0.6
+        }
+      }
+    }
+  }
+}

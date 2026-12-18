@@ -3,6 +3,14 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "flora"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:lucrite"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:lucrite_seeds"
     }
   ],
   "type": "thaumaturge:crucible",

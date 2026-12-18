@@ -1,8 +1,20 @@
 {
   "values": [
-    "thaumaturgicbases:ender_log",
-    "thaumaturgicbases:ender_wood",
-    "thaumaturgicbases:stripped_ender_log",
-    "thaumaturgicbases:stripped_ender_wood"
+    {
+      "id": "thaumaturgicbases:ender_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:ender_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_ender_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_ender_wood",
+      "required": false
+    }
   ]
 }

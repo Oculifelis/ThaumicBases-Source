@@ -42,6 +42,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * {@code thaumaturgicbases:soil/<plant>}; drops, tree shapes and the trees' ground conversion are data.
  */
 public final class TBFlora {
+    static {
+        TBConfig.enter(TBConfig.Feature.FLORA);
+    }
+
     private TBFlora() {
     }
 
@@ -194,5 +198,8 @@ public final class TBFlora {
 
     /** Loads this class so its entries join the registers before they are attached to the bus. */
     static void init() {
+    }
+    static {
+        TBConfig.leave();
     }
 }

@@ -1,4 +1,18 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:greatwood_pipe"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:plax_seeds"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:silverwood_pipe"
+    }
+  ],
   "category": "thaumaturgicbases:thaumaturgicbases",
   "name": "research.thaumaturgicbases.silverwood_pipe.title",
   "parents": [

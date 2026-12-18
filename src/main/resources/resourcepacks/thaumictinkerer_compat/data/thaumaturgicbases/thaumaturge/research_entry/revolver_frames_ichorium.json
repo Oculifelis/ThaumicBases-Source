@@ -1,0 +1,62 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_flintlock"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_ichorium"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.revolver_frames_ichorium.title",
+  "parents": [
+    "thaumaturgicbases:revolver_frames"
+  ],
+  "column": -19,
+  "row": -2,
+  "icons": [
+    "thaumaturgicbases:revolver_frame_ichorium"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.revolver_frames_ichorium.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.revolver_frames_ichorium.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/revolver_frame_ichorium"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

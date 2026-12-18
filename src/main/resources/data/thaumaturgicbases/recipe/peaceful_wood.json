@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:peaceful_log"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:peaceful_wood"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {

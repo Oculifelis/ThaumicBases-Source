@@ -1,4 +1,18 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_leaves"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_seeds"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

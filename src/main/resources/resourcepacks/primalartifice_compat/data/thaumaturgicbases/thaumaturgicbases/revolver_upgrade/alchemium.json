@@ -1,0 +1,92 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_alchemium"
+    }
+  ],
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_alchemium",
+    "damage": 14.0,
+    "speed": 3.0,
+    "delay": 10,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "alchemy": {
+        "primal_points_per_aversio": 2,
+        "effects": {
+          "thaumaturge:ignis": {
+            "fire_seconds": 3.0
+          },
+          "thaumaturge:aqua": {
+            "knockback": 1.0
+          },
+          "thaumaturge:terra": {
+            "effect": {
+              "effect": "minecraft:slowness",
+              "duration": 60,
+              "amplifier": 1
+            }
+          },
+          "thaumaturge:aer": {
+            "lift": 0.6
+          },
+          "thaumaturge:ordo": {
+            "armored_damage_multiplier": 1.25
+          },
+          "thaumaturge:perditio": {
+            "crack": {
+              "effect": "thaumaturgicbases:cracked_armor",
+              "duration": 100,
+              "max_stacks": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "musket": {
+    "damage": 22.0,
+    "speed": 4.5,
+    "delay": 30,
+    "shots": 1,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "alchemy": {
+        "primal_points_per_aversio": 2,
+        "effects": {
+          "thaumaturge:ignis": {
+            "fire_seconds": 3.0
+          },
+          "thaumaturge:aqua": {
+            "knockback": 1.0
+          },
+          "thaumaturge:terra": {
+            "effect": {
+              "effect": "minecraft:slowness",
+              "duration": 60,
+              "amplifier": 1
+            }
+          },
+          "thaumaturge:aer": {
+            "lift": 0.6
+          },
+          "thaumaturge:ordo": {
+            "armored_damage_multiplier": 1.25
+          },
+          "thaumaturge:perditio": {
+            "crack": {
+              "effect": "thaumaturgicbases:cracked_armor",
+              "duration": 100,
+              "max_stacks": 3
+            }
+          }
+        }
+      }
+    }
+  }
+}

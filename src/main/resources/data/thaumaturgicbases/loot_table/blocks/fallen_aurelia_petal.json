@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:aurelia_petal"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

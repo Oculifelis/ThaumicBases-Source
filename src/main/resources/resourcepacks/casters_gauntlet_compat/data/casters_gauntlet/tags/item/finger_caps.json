@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicbases:finger_caps_thauminite",
-    "thaumaturgicbases:finger_caps_thauminite_inert"
+    {
+      "id": "thaumaturgicbases:finger_caps_thauminite",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:finger_caps_thauminite_inert",
+      "required": false
+    }
   ]
 }

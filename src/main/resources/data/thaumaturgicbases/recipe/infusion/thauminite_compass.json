@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_compass"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_plate"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {

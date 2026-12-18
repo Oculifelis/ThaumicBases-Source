@@ -105,6 +105,40 @@
         0.8,
         0.8
       ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.6,
+        -1.435
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -90.0,
+        -96.0,
+        -90.0
+      ],
+      "translation": [
+        -0.743,
+        4.663,
+        -6.625
+      ],
+      "scale": [
+        0.8203,
+        0.8203,
+        0.8203
+      ]
     }
   },
   "gui_light": "front",

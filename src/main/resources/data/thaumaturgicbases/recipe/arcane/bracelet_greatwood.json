@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:casting_bracelet"
+    }
+  ],
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [
     {
@@ -35,7 +41,7 @@
     "I I"
   ],
   "research": {
-    "entry": "thaumaturgicbases:bracelet_greatwood"
+    "entry": "thaumaturgicbases:bracelets"
   },
   "result": {
     "id": "thaumaturgicbases:casting_bracelet",

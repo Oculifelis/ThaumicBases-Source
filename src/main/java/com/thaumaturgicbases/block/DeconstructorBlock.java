@@ -3,6 +3,7 @@ package com.thaumaturgicbases.block;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.mojang.serialization.MapCodec;
 import com.thaumaturgicbases.TBDevices;
+import com.thaumaturgicbases.TBRegistry;
 import com.thaumaturgicbases.ThaumaturgicBases;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -19,6 +20,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -30,10 +33,21 @@ import org.jspecify.annotations.Nullable;
  * make it work faster, reach farther, and also break down dropped items (TB.EntityDecAdv).
  */
 public class DeconstructorBlock extends BaseEntityBlock {
-    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 1.6, 16);
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 5, 16);
+    /** One property per primal crystal fitted, in the block entity's bit order (TBRegistry.CRYSTALS 0-5); each shows its crystal. */
+    public static final BooleanProperty[] CRYSTALS = TBRegistry.CRYSTALS.subList(0, 6).stream()
+            .map(BooleanProperty::create).toArray(BooleanProperty[]::new);
 
     public DeconstructorBlock(Properties props) {
         super(props);
+        BlockState state = stateDefinition.any();
+        for (BooleanProperty p : CRYSTALS) state = state.setValue(p, false);
+        registerDefaultState(state);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(CRYSTALS);
     }
 
     @Override

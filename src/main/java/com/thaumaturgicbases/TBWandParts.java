@@ -23,12 +23,12 @@ public final class TBWandParts {
     // TB: WandRod("tbthaumium", 80, ..., 6, new WandRodPrimalOnUpdate()). Slowly regains every primal.
     public static final DeferredHolder<WandRod, WandRod> ROD_THAUMIUM = RODS.register("thaumium",
             () -> new WandRod(80, 6, ThaumaturgicBases.id("textures/models/wand_rod_thaumium.png"), new WandRodPrimalOnUpdate(),
-                    false, false, false, ThaumaturgicBases.id("rod_thaumium")));
+                    false, false, false, ThaumaturgicBases.id("wand_parts")));
 
     // TB: WandRod("tbvoid", 160, ..., 16, new WandRodPrimalOnUpdate()).
     public static final DeferredHolder<WandRod, WandRod> ROD_VOID = RODS.register("void",
             () -> new WandRod(160, 16, ThaumaturgicBases.id("textures/models/wand_rod_void.png"), new WandRodPrimalOnUpdate(),
-                    false, false, false, ThaumaturgicBases.id("rod_void")));
+                    false, false, false, ThaumaturgicBases.id("wand_parts")));
 
     private TBWandParts() {
     }

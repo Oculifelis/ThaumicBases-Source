@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/spear_in_hand",
+  "textures": {
+    "layer0": "thaumaturgicbases:item/void_metal_spear_in_hand"
+  }
+}

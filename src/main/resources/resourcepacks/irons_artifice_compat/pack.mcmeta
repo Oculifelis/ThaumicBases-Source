@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "Thaumic Bases guns for Iron's Arms 'n' Artifice",
+    "min_format": 84,
+    "max_format": [
+      101,
+      1
+    ]
+  }
+}

@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:thauminite_ingot"
+    {
+      "id": "thaumaturgicbases:thauminite_ingot",
+      "required": false
+    }
   ]
 }

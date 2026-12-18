@@ -18,6 +18,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
@@ -28,10 +30,18 @@ import org.jspecify.annotations.Nullable;
  * caster (TB's linkCoord NBT).
  */
 public class NodeLinkerBlock extends BaseEntityBlock implements IInteractWithCaster {
-    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 14, 14);
+    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 16, 13);
+    /** True while this linker holds a link; the core is lit. */
+    public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
     public NodeLinkerBlock(Properties props) {
         super(props);
+        registerDefaultState(defaultBlockState().setValue(ACTIVE, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(ACTIVE);
     }
 
     @Override
@@ -61,7 +71,7 @@ public class NodeLinkerBlock extends BaseEntityBlock implements IInteractWithCas
         if (level.isClientSide()) return true;
         GlobalPos origin = caster.get(TBComponents.LINKER_ORIGIN.get());
         if (origin != null && origin.dimension().equals(level.dimension()) && !origin.pos().equals(pos)
-                && level.getBlockEntity(origin.pos()) instanceof NodeLinkerBlockEntity first) {
+                && level.hasChunkAt(origin.pos()) && level.getBlockEntity(origin.pos()) instanceof NodeLinkerBlockEntity first) {
             first.setLink(pos);
             caster.remove(TBComponents.LINKER_ORIGIN.get());
             player.sendOverlayMessage(Component.translatable("tb.txt.linkEstablished"));

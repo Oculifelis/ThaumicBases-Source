@@ -1,0 +1,1187 @@
+{
+ "name": "Thauminite armour, Bastion plate",
+ "about": "Heavy plate: closed helm with a dark eye slit and swept brass crest, keeled breastplate with a vis socket, big tilted pauldrons, belt with thigh tassets and diamond knees, heavy boots.",
+ "texture_size": [
+  128,
+  96
+ ],
+ "texture": "tex/thauminite_armor.png",
+ "glow": "tex/thauminite_armor_glow.png",
+ "bones": {
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "body": [
+   0,
+   0,
+   0
+  ],
+  "right_arm": [
+   -5,
+   2,
+   0
+  ],
+  "left_arm": [
+   5,
+   2,
+   0
+  ],
+  "right_leg": [
+   -1.9,
+   12,
+   0
+  ],
+  "left_leg": [
+   1.9,
+   12,
+   0
+  ]
+ },
+ "slots": {
+  "head": "helmet",
+  "chest": "chestplate",
+  "legs": "leggings",
+  "feet": "boots"
+ },
+ "units": "Minecraft ModelPart: 16 per block, +y down, front -z; each part is a child of its bone, rotations Z*Y*X in degrees here (radians in Java). inflate is CubeDeformation; values of 0.02 and 0.04 are z-fight nudges.",
+ "zfight_nudges": {
+  "breast": 0.04,
+  "prow": 0.02,
+  "crest_tail": 0.02,
+  "keel": 0.02,
+  "sleeve_right": 0.02,
+  "sleeve_left": 0.02,
+  "lame_right": 0.02,
+  "lame_left": 0.02,
+  "thigh_right": 0.02,
+  "thigh_left": 0.04,
+  "tasset_left": 0.02,
+  "knee_left": 0.02,
+  "boot_left": 0.02,
+  "toe_left": 0.04
+ },
+ "parts": [
+  {
+   "name": "dome",
+   "bone": "head",
+   "slot": "head",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -5.0,
+      -9.0,
+      -5.0
+     ],
+     "size": [
+      10,
+      4,
+      10
+     ],
+     "uv": [
+      33,
+      0
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "brow",
+   "bone": "head",
+   "slot": "head",
+   "material": "brass",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -5.5,
+      -5.0,
+      -5.5
+     ],
+     "size": [
+      11,
+      1,
+      11
+     ],
+     "uv": [
+      74,
+      0
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "slit",
+   "bone": "head",
+   "slot": "head",
+   "material": "rec",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -4.0,
+      -4.0,
+      -5.0
+     ],
+     "size": [
+      8,
+      1,
+      1
+     ],
+     "uv": [
+      67,
+      65
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "cheek_r",
+   "bone": "head",
+   "slot": "head",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -5.0,
+      -4.0,
+      -5.0
+     ],
+     "size": [
+      1,
+      4,
+      8
+     ],
+     "uv": [
+      42,
+      31
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "cheek_r_l",
+   "bone": "head",
+   "slot": "head",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      4.0,
+      -4.0,
+      -5.0
+     ],
+     "size": [
+      1,
+      4,
+      8
+     ],
+     "uv": [
+      61,
+      31
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "nape",
+   "bone": "head",
+   "slot": "head",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -5.0,
+      -4.0,
+      3.0
+     ],
+     "size": [
+      10,
+      4,
+      2
+     ],
+     "uv": [
+      32,
+      56
+     ],
+     "inflate": 0.1
+    }
+   ]
+  },
+  {
+   "name": "visor",
+   "bone": "head",
+   "slot": "head",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -4.0,
+      -3.0,
+      -5.5
+     ],
+     "size": [
+      8,
+      3,
+      1
+     ],
+     "uv": [
+      0,
+      65
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "prow",
+   "bone": "head",
+   "slot": "head",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    -3.0,
+    -5.0
+   ],
+   "rot_deg": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -1.0,
+      0.0,
+      -1.0
+     ],
+     "size": [
+      2,
+      3,
+      2
+     ],
+     "uv": [
+      105,
+      56
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "crest",
+   "bone": "head",
+   "slot": "head",
+   "material": "brass",
+   "pivot": [
+    0.0,
+    -9.0,
+    5.0
+   ],
+   "rot_deg": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -1.0,
+      -2.0,
+      -10.0
+     ],
+     "size": [
+      2,
+      2,
+      10
+     ],
+     "uv": [
+      0,
+      18
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "crest_tail",
+   "bone": "head",
+   "slot": "head",
+   "material": "brass",
+   "pivot": [
+    0.0,
+    -9.0,
+    5.0
+   ],
+   "rot_deg": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -1.0,
+      -3.0,
+      -3.0
+     ],
+     "size": [
+      2,
+      2,
+      3
+     ],
+     "uv": [
+      83,
+      56
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "breast",
+   "bone": "body",
+   "slot": "chest",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -5.0,
+      -0.5,
+      -3.0
+     ],
+     "size": [
+      10,
+      11,
+      6
+     ],
+     "uv": [
+      0,
+      0
+     ],
+     "inflate": 0.04
+    }
+   ]
+  },
+  {
+   "name": "socket",
+   "bone": "body",
+   "slot": "chest",
+   "material": "brass",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -2.0,
+      1.0,
+      -3.5
+     ],
+     "size": [
+      4,
+      4,
+      1
+     ],
+     "uv": [
+      94,
+      56
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "keel",
+   "bone": "body",
+   "slot": "chest",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    5.5,
+    -3.0
+   ],
+   "rot_deg": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -1.0,
+      0.0,
+      -1.0
+     ],
+     "size": [
+      2,
+      5,
+      2
+     ],
+     "uv": [
+      23,
+      56
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "sleeve_right",
+   "bone": "right_arm",
+   "slot": "chest",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -4.5,
+      -2.5,
+      -2.5
+     ],
+     "size": [
+      6,
+      7,
+      5
+     ],
+     "uv": [
+      75,
+      18
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "sleeve_left",
+   "bone": "left_arm",
+   "slot": "chest",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -1.5,
+      -2.5,
+      -2.5
+     ],
+     "size": [
+      6,
+      7,
+      5
+     ],
+     "uv": [
+      98,
+      18
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "vambrace_right",
+   "bone": "right_arm",
+   "slot": "chest",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -4.5,
+      4.5,
+      -2.5
+     ],
+     "size": [
+      6,
+      6,
+      5
+     ],
+     "uv": [
+      27,
+      44
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "vambrace_left",
+   "bone": "left_arm",
+   "slot": "chest",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -1.5,
+      4.5,
+      -2.5
+     ],
+     "size": [
+      6,
+      6,
+      5
+     ],
+     "uv": [
+      50,
+      44
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "pauldron_right",
+   "bone": "right_arm",
+   "slot": "chest",
+   "material": "thm",
+   "pivot": [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -12.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -5.5,
+      -3.5,
+      -3.5
+     ],
+     "size": [
+      6,
+      4,
+      7
+     ],
+     "uv": [
+      80,
+      31
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "pauldron_left",
+   "bone": "left_arm",
+   "slot": "chest",
+   "material": "thm",
+   "pivot": [
+    1.0,
+    -1.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    12.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -0.5,
+      -3.5,
+      -3.5
+     ],
+     "size": [
+      6,
+      4,
+      7
+     ],
+     "uv": [
+      0,
+      44
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "lame_right",
+   "bone": "right_arm",
+   "slot": "chest",
+   "material": "brass",
+   "pivot": [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -38.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -5.0,
+      1.0,
+      -3.0
+     ],
+     "size": [
+      5,
+      2,
+      6
+     ],
+     "uv": [
+      106,
+      44
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "lame_left",
+   "bone": "left_arm",
+   "slot": "chest",
+   "material": "brass",
+   "pivot": [
+    1.0,
+    -1.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    38.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      0.0,
+      1.0,
+      -3.0
+     ],
+     "size": [
+      5,
+      2,
+      6
+     ],
+     "uv": [
+      0,
+      56
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "belt",
+   "bone": "body",
+   "slot": "legs",
+   "material": "brass",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -4.5,
+      10.0,
+      -3.5
+     ],
+     "size": [
+      9,
+      2,
+      7
+     ],
+     "uv": [
+      73,
+      44
+     ],
+     "inflate": 0.35
+    }
+   ]
+  },
+  {
+   "name": "thigh_right",
+   "bone": "right_leg",
+   "slot": "legs",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -2.5,
+      0.0,
+      -2.5
+     ],
+     "size": [
+      5,
+      7,
+      5
+     ],
+     "uv": [
+      0,
+      31
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "thigh_left",
+   "bone": "left_leg",
+   "slot": "legs",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -2.5,
+      0.0,
+      -2.5
+     ],
+     "size": [
+      5,
+      7,
+      5
+     ],
+     "uv": [
+      21,
+      31
+     ],
+     "inflate": 0.04
+    }
+   ]
+  },
+  {
+   "name": "tasset_right",
+   "bone": "right_leg",
+   "slot": "legs",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot_deg": [
+    -14.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -2.5,
+      0.0,
+      -1.0
+     ],
+     "size": [
+      5,
+      5,
+      1
+     ],
+     "uv": [
+      57,
+      56
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "tasset_left",
+   "bone": "left_leg",
+   "slot": "legs",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot_deg": [
+    -14.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -2.5,
+      0.0,
+      -1.0
+     ],
+     "size": [
+      5,
+      5,
+      1
+     ],
+     "uv": [
+      70,
+      56
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "knee_right",
+   "bone": "right_leg",
+   "slot": "legs",
+   "material": "brass",
+   "pivot": [
+    0.0,
+    6.5,
+    -2.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -1.5,
+      -1.5,
+      -1.0
+     ],
+     "size": [
+      3,
+      3,
+      1
+     ],
+     "uv": [
+      19,
+      65
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "knee_left",
+   "bone": "left_leg",
+   "slot": "legs",
+   "material": "brass",
+   "pivot": [
+    0.0,
+    6.5,
+    -2.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -1.5,
+      -1.5,
+      -1.0
+     ],
+     "size": [
+      3,
+      3,
+      1
+     ],
+     "uv": [
+      28,
+      65
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "boot_right",
+   "bone": "right_leg",
+   "slot": "feet",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -3.0,
+      6.5,
+      -3.0
+     ],
+     "size": [
+      6,
+      6,
+      6
+     ],
+     "uv": [
+      25,
+      18
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "boot_left",
+   "bone": "left_leg",
+   "slot": "feet",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -3.0,
+      6.5,
+      -3.0
+     ],
+     "size": [
+      6,
+      6,
+      6
+     ],
+     "uv": [
+      50,
+      18
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "toe_right",
+   "bone": "right_leg",
+   "slot": "feet",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -3.0,
+      10.5,
+      -4.0
+     ],
+     "size": [
+      6,
+      2,
+      1
+     ],
+     "uv": [
+      37,
+      65
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "toe_left",
+   "bone": "left_leg",
+   "slot": "feet",
+   "material": "thm",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -3.0,
+      10.5,
+      -4.0
+     ],
+     "size": [
+      6,
+      2,
+      1
+     ],
+     "uv": [
+      52,
+      65
+     ],
+     "inflate": 0.04
+    }
+   ]
+  }
+ ]
+}

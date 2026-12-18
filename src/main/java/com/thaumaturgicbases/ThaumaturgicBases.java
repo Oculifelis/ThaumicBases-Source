@@ -32,14 +32,24 @@ public final class ThaumaturgicBases {
         TBParticles.register(modBus);
         TBWandParts.register(modBus);
         TBDataMaps.register(modBus);
+        TBLoot.register(modBus);
         TBDevices.register(modBus);
         TBEnchantments.register(modBus);
         com.thaumaturgicbases.spell.TBSpells.register(modBus);
         com.thaumaturgicbases.node.TBNodes.register(modBus);
         com.thaumaturgicbases.revolver.TBRevolver.register(modBus);
+        if (TBConfig.enabled(TBConfig.Feature.REVOLVER)) com.thaumaturgicbases.revolver.GunButtons.init(modBus);
         com.thaumaturgicbases.compat.castersgauntlet.GauntletCompat.init(modBus);
+        com.thaumaturgicbases.compat.primalartifice.PrimalFrames.init(modBus);
+        com.thaumaturgicbases.compat.taintedmagic.TaintedFrames.init(modBus);
+        com.thaumaturgicbases.compat.thaumictinkerer.TinkererGuns.init(modBus);
+        com.thaumaturgicbases.compat.fieldframe.FieldframeFrames.init(modBus);
+        com.thaumaturgicbases.compat.ironsartifice.IronsArtificeCompat.init(modBus);
         if (dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             com.thaumaturgicbases.client.TBClient.init(modBus);
+            if (com.thaumaturgicbases.compat.thaumictinkerer.TinkererGuns.active()) {
+                com.thaumaturgicbases.compat.thaumictinkerer.TinkererGunsClient.init();
+            }
         }
     }
 

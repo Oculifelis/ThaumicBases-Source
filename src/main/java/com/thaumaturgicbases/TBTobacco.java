@@ -14,6 +14,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * does is the {@code thaumaturgicbases:tobacco} data map. The crop and seeds live in {@link TBFlora}.
  */
 public final class TBTobacco {
+    static {
+        TBConfig.enter(TBConfig.Feature.TOBACCO);
+    }
+
     public static final List<String> KINDS = List.of("pile", "eldritch", "fighting", "hunger", "knowledge", "mining", "sanity", "tainted", "wispy");
 
     public static final DeferredItem<Item> TOBACCO_LEAVES = TBRegistry.item("tobacco_leaves", Item::new);
@@ -33,5 +37,8 @@ public final class TBTobacco {
     }
 
     static void init() {
+    }
+    static {
+        TBConfig.leave();
     }
 }

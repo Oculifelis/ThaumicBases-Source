@@ -24,9 +24,7 @@
     },
     {
       "text": "research.thaumaturgicbases.focus_drain.stage_1",
-      "recipes": [
-        "thaumaturgicbases:infusion/focus_drain"
-      ]
+      "recipes": []
     }
   ],
   "note_aspects": [

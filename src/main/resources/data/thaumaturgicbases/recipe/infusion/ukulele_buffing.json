@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ukulele_buffing"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -39,7 +45,7 @@
   ],
   "instability": 5,
   "research": {
-    "entry": "thaumaturgicbases:ukulele_buffing"
+    "entry": "thaumaturgicbases:ukulele_songs"
   },
   "result": {
     "id": "thaumaturgicbases:ukulele_buffing"

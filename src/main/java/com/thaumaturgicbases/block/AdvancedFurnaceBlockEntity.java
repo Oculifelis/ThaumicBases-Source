@@ -18,9 +18,9 @@ public class AdvancedFurnaceBlockEntity extends BlockEntitySmelter {
         super(TBDevices.ADVANCED_FURNACE_BE.get(), pos, state);
     }
 
-    /** Called before each smelter tick: while nothing burns, the fuel waiting in the slot decides the next boost. */
+    /** The parent decrements the remaining burn time before checking whether to ignite the next fuel. */
     void checkFuel() {
-        if (fuelRemaining == 0) {
+        if (fuelRemaining <= 1) {
             var fuel = itemSlots().getResource(FUEL_SLOT);
             Integer value = fuel.isEmpty() ? null : fuel.typeHolder().getData(TBDataMaps.FURNACE_FUEL_BOOST);
             boost = value == null ? 1 : Math.max(1, value);
@@ -29,7 +29,7 @@ public class AdvancedFurnaceBlockEntity extends BlockEntitySmelter {
 
     @Override
     public int ventInterval() {
-        return Math.max(1, super.ventInterval() / boost);
+        return Math.max(1, super.ventInterval() / (fuelRemaining > 0 ? boost : 1));
     }
 
     @Override
@@ -46,6 +46,6 @@ public class AdvancedFurnaceBlockEntity extends BlockEntitySmelter {
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        boost = in.getIntOr("FuelBoost", 1);
+        boost = Math.max(1, in.getIntOr("FuelBoost", 1));
     }
 }

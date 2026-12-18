@@ -1,8 +1,20 @@
 {
   "values": [
-    "thaumaturgicbases:nether_log",
-    "thaumaturgicbases:nether_wood",
-    "thaumaturgicbases:stripped_nether_log",
-    "thaumaturgicbases:stripped_nether_wood"
+    {
+      "id": "thaumaturgicbases:nether_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:nether_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_nether_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_nether_wood",
+      "required": false
+    }
   ]
 }

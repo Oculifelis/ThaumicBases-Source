@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "thaumaturgicbases:item/silverwood_pipe"
+    "model": "thaumaturgicbases:item/silverwood_pipe_model"
   }
 }

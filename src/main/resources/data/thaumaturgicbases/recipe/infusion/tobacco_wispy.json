@@ -3,6 +3,14 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "tobacco"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_pile"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_wispy"
     }
   ],
   "type": "thaumaturge:infusion",
@@ -23,7 +31,7 @@
   ],
   "instability": 1,
   "research": {
-    "entry": "thaumaturgicbases:tobacco_wispy"
+    "entry": "thaumaturgicbases:tobacco_blends"
   },
   "result": {
     "id": "thaumaturgicbases:tobacco_wispy"

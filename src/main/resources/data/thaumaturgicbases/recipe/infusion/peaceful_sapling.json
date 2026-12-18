@@ -3,6 +3,10 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "flora"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:peaceful_sapling"
     }
   ],
   "type": "thaumaturge:infusion",
@@ -29,7 +33,7 @@
   ],
   "instability": 2,
   "research": {
-    "entry": "thaumaturgicbases:peaceful_sapling"
+    "entry": "thaumaturgicbases:strange_saplings"
   },
   "result": {
     "id": "thaumaturgicbases:peaceful_sapling"

@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_artifice"
+    },
+    {
+      "type": "thaumaturgicbases:feature",
+      "feature": "revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_blunderbuss"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturge:metal_thaumium",
+  "components": [
+    [
+      "minecraft:fire_charge",
+      "irons_artifice:blackpowder"
+    ],
+    "minecraft:blaze_rod",
+    "thaumaturge:salis_mundus",
+    "minecraft:dragon_breath",
+    "minecraft:blaze_rod",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgicbases:revolver_frames"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver_frame_blunderbuss"
+  }
+}

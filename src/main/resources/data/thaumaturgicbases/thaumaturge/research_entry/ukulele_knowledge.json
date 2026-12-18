@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ukulele_knowledge"
+    }
+  ],
   "category": "thaumaturgicbases:thaumaturgicbases",
   "name": "research.thaumaturgicbases.ukulele_knowledge.title",
   "parents": [

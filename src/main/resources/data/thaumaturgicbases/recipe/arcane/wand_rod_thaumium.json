@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:wand_rod_thaumium"
+    }
+  ],
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [
     {
@@ -36,7 +42,7 @@
     "#@ "
   ],
   "research": {
-    "entry": "thaumaturgicbases:rod_thaumium"
+    "entry": "thaumaturgicbases:wand_parts"
   },
   "result": {
     "id": "thaumaturgicbases:wand_rod_thaumium"

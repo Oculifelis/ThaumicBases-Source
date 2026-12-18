@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:old_cobblestone"
+    {
+      "id": "thaumaturgicbases:old_cobblestone",
+      "required": false
+    }
   ]
 }

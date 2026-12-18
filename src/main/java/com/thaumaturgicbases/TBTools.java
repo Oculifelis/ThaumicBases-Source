@@ -1,6 +1,7 @@
 package com.thaumaturgicbases;
 
 import com.leclowndu93150.thaumaturge.content.equipment.GearWarp;
+import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
 import com.thaumaturgicbases.item.LancetItem;
 import com.thaumaturgicbases.item.ScytheItem;
 import net.minecraft.core.component.DataComponents;
@@ -21,10 +22,17 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 /** TB's void flint and steel, void shears and Herobrine's Scythe, plus the self-repair they share. */
 public final class TBTools {
+    static {
+        TBConfig.enter(TBConfig.Feature.TOOLS);
+    }
+
     public static final DeferredItem<FlintAndSteelItem> VOID_FLINT_AND_STEEL = TBRegistry.item("void_flint_and_steel", FlintAndSteelItem::new,
             p -> GearWarp.with(p.durability(64).rarity(Rarity.UNCOMMON), 1));
     public static final DeferredItem<ShearsItem> VOID_SHEARS = TBRegistry.item("void_shears", ShearsItem::new,
             p -> GearWarp.with(p.durability(238).rarity(Rarity.UNCOMMON).component(DataComponents.TOOL, ShearsItem.createToolProperties()), 1));
+    // Vanilla diamond spear timings on Thaumaturge's void metal material; mends itself like the other void tools.
+    public static final DeferredItem<Item> VOID_METAL_SPEAR = TBRegistry.item("void_metal_spear", Item::new,
+            p -> GearWarp.with(p.spear(TTMaterials.TOOL_VOID, 1.05F, 1.075F, 0.5F, 3.0F, 10.0F, 6.5F, 5.1F, 10.0F, 4.6F).rarity(Rarity.UNCOMMON), 1));
     // TB: ToolMaterial.EMERALD with the modifiers replaced: +14.5 attack damage, +50% move speed in hand.
     public static final DeferredItem<ScytheItem> HEROBRINES_SCYTHE = TBRegistry.item("herobrines_scythe", ScytheItem::new,
             p -> GearWarp.with(p.sword(ToolMaterial.DIAMOND, 3.0F, -2.4F).rarity(Rarity.UNCOMMON).attributes(ItemAttributeModifiers.builder()
@@ -52,5 +60,8 @@ public final class TBTools {
                 if (interval != null && interval > 0 && player.tickCount % interval == 0) stack.setDamageValue(stack.getDamageValue() - 1);
             }
         });
+    }
+    static {
+        TBConfig.leave();
     }
 }

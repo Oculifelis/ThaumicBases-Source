@@ -1,6 +1,12 @@
 {
   "values": [
-    "thaumaturgicbases:thauminite_leggings",
-    "thaumaturgicbases:bloody_leggings"
+    {
+      "id": "thaumaturgicbases:thauminite_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:bloody_leggings",
+      "required": false
+    }
   ]
 }

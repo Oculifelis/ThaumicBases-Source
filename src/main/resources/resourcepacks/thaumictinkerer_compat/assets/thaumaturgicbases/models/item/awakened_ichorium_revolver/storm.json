@@ -1,0 +1,7 @@
+{
+  "parent": "thaumaturgicbases:item/revolver/ichorium",
+  "textures": {
+    "0": "thaumaturgicbases:item/awakened_ichorium_revolver/storm",
+    "particle": "thaumaturgicbases:item/awakened_ichorium_revolver/storm"
+  }
+}

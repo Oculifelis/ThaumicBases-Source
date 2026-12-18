@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_block_air"
+    }
+  ],
   "type": "thaumaturge:crucible",
   "aspects": [
     {

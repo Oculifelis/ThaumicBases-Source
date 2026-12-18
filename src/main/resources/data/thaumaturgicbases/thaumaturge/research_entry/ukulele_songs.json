@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ukulele_buffing"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ukulele_knowledge"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.ukulele_songs.title",
+  "parents": [
+    "thaumaturgicbases:ukulele_knowledge"
+  ],
+  "column": 5,
+  "row": 12,
+  "icons": [
+    "thaumaturgicbases:ukulele_buffing"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.ukulele_songs.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.ukulele_songs.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/ukulele_buffing",
+        "thaumaturgicbases:infusion/ukulele_calming",
+        "thaumaturgicbases:infusion/ukulele_confusion",
+        "thaumaturgicbases:infusion/ukulele_growth",
+        "thaumaturgicbases:infusion/ukulele_lightning",
+        "thaumaturgicbases:infusion/ukulele_love",
+        "thaumaturgicbases:infusion/ukulele_resistance"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

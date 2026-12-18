@@ -38,6 +38,12 @@ config="thaumaturgicbases.mixins.json"
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
+    modId="fundamentum"
+    type="required"
+    versionRange="${fundamentum_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.${mod_id}]]
     modId="curios"
     type="required"
     versionRange="[15,)"

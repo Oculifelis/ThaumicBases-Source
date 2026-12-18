@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "type": "thaumaturgicbases:connected_lamp",
+      "tiles": "thaumaturgicbases:block/ctm/crystal_lamp_entropy"
+    }
+  }
+}

@@ -24,9 +24,7 @@
     },
     {
       "text": "research.thaumaturgicbases.focus_flux.stage_1",
-      "recipes": [
-        "thaumaturgicbases:infusion/focus_flux"
-      ]
+      "recipes": []
     }
   ],
   "note_aspects": [

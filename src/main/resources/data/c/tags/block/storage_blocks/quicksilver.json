@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:quicksilver_block"
+    {
+      "id": "thaumaturgicbases:quicksilver_block",
+      "required": false
+    }
   ]
 }

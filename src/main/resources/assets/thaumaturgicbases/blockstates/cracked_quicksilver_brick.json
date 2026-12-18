@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thaumaturgicbases:block/cracked_quicksilver_brick_1"
+      },
+      {
+        "model": "thaumaturgicbases:block/cracked_quicksilver_brick_2"
+      },
+      {
+        "model": "thaumaturgicbases:block/cracked_quicksilver_brick_3"
+      },
+      {
+        "model": "thaumaturgicbases:block/cracked_quicksilver_brick_4"
+      }
+    ]
+  }
+}

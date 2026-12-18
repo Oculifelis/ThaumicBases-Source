@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_mirror"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturge:metal_thaumium",
+  "components": [
+    "primalartifice:flawless_mirror",
+    "primalartifice:alkimium_plate",
+    "thaumaturge:salis_mundus",
+    "primalartifice:glass_clear",
+    "primalartifice:alkimium_plate",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgicbases:revolver_frames_primal"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver_frame_mirror"
+  }
+}

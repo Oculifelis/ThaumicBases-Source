@@ -24,6 +24,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 /** TB.BloodyMess: spikes, bloody cloth and the bloody robes. */
 public final class TBBloodyMess {
+    static {
+        TBConfig.enter(TBConfig.Feature.BLOODY_MESS);
+    }
+
     /** Wiping a bloody spike with one of these gives bloody cloth (TB: Thaumcraft enchanted fabric). */
     public static final TagKey<Item> CLEANS_SPIKES = TagKey.create(Registries.ITEM, ThaumaturgicBases.id("cleans_spikes"));
     public static final TagKey<Item> REPAIRS_BLOODY_ROBES = TagKey.create(Registries.ITEM, ThaumaturgicBases.id("repairs_bloody_robes"));
@@ -63,5 +67,8 @@ public final class TBBloodyMess {
     }
 
     static void init() {
+    }
+    static {
+        TBConfig.leave();
     }
 }

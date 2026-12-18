@@ -1,7 +1,16 @@
 {
   "values": [
-    "thaumaturgicbases:peaceful_log",
-    "thaumaturgicbases:nether_log",
-    "thaumaturgicbases:ender_log"
+    {
+      "id": "thaumaturgicbases:peaceful_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:nether_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:ender_log",
+      "required": false
+    }
   ]
 }

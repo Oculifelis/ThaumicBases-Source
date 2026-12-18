@@ -1,6 +1,12 @@
 {
   "values": [
-    "thaumaturgicbases:nether_log",
-    "thaumaturgicbases:stripped_nether_log"
+    {
+      "id": "thaumaturgicbases:nether_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_nether_log",
+      "required": false
+    }
   ]
 }

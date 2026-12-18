@@ -29,6 +29,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -38,7 +43,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 
 /**
- * TB TileOverchanter. Once started it burns 8 Praecantatio a second from nearby jars (a missed second does not count).
+ * TB TileOverchanter. Once started it burns one Praecantatio per work second from nearby jars (a missed second does not count).
  * From second 16 it absorbs 825 experience points (30 levels): first from any tank within 8 blocks holding a
  * {@code c:experience} fluid (Automagy jars, EnderIO obelisks...; 20 mB a point), else 30 levels from a player within
  * 6 blocks, who takes 8 magic damage. From second 32, with the experience paid, the first enchantment it has not
@@ -46,6 +51,9 @@ import org.jspecify.annotations.Nullable;
  * A redstone signal starts it too; hoppers insert items it can work on and extract only finished ones.
  */
 public class OverchanterBlockEntity extends BlockEntity implements WorldlyContainer {
+    private static final int ESSENTIA_RANGE = 8;
+    private static final int WORK_SECONDS = 32;
+    private static final int WORK_TICKS = WORK_SECONDS * 20;
     private static final int XP_30_LEVELS = 825;
     private static final int MB_PER_POINT = 20;
     private static final TagKey<Fluid> EXPERIENCE = TagKey.create(Registries.FLUID, net.minecraft.resources.Identifier.fromNamespaceAndPath("c", "experience"));
@@ -62,10 +70,6 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
     @Override
     public boolean isEmpty() {
         return item.isEmpty();
-    }
-
-    boolean isWorking() {
-        return working;
     }
 
     private void setItem(ItemStack stack) {
@@ -90,7 +94,7 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
         ItemEnchantments ench = stack.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         List<Holder<Enchantment>> done = stack.getOrDefault(TBComponents.OVERCHANTS.get(), List.of());
         for (Holder<Enchantment> e : ench.keySet()) {
-            if (!done.contains(e)) return e;
+            if (ench.getLevel(e) < 255 && !done.contains(e)) return e;
         }
         return null;
     }
@@ -123,23 +127,32 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
             return;
         }
         if (!be.working && !be.tryStartFromRedstone()) return;
-        if (be.ticks % 20 == 0) {
+        ServerLevel server = (ServerLevel) level;
+        if (be.ticks >= WORK_TICKS) {
+            // All 32 units have been paid. Retry only the outstanding experience payment.
+            if (level.getGameTime() % 20 != 0) return;
+        } else if (be.ticks % 20 != 0) {
+            ++be.ticks;
+            be.setChanged();
+            return;
+        } else {
             level.playSound(null, pos, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.6F, 1.4F);
-            if (be.sources == null) be.sources = new EssentiaSources(pos);
+            if (be.sources == null) be.sources = new EssentiaSources(pos, ESSENTIA_RANGE);
             Holder<IAspect> magic = EssentiaTransportHelper.resolve(level, TTAspects.PRAECANTATIO);
-            if (magic != null && be.sources.drain((ServerLevel) level, magic, 8)) {
-                int seconds = be.ticks / 20 + 1;
-                if (seconds >= 16 && be.xpToAbsorb > 0) be.absorbXp((ServerLevel) level);
-                if (seconds >= 32 && be.xpToAbsorb == 0) {
-                    be.overchant();
-                    level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1.0F, 1.0F);
-                    return;
-                }
-            } else {
-                be.ticks -= 20;
+            if (magic == null || !be.sources.drain(server, magic, ESSENTIA_RANGE)) {
+                be.ticks -= 19; // Repeat this work second after 20 ticks.
+                be.setChanged();
+                return;
             }
         }
-        ++be.ticks;
+        int seconds = be.ticks / 20 + 1;
+        if (seconds >= 16 && be.xpToAbsorb > 0) be.absorbXp(server);
+        if (seconds >= WORK_SECONDS && be.xpToAbsorb == 0) {
+            be.overchant();
+            level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1.0F, 1.0F);
+            return;
+        }
+        if (be.ticks < WORK_TICKS) ++be.ticks;
         be.setChanged();
     }
 
@@ -160,6 +173,7 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
         if (xpToAbsorb == 0) return;
         boolean playerOnly = xpToAbsorb == XP_30_LEVELS;
         for (Player p : level.getEntitiesOfClass(Player.class, new AABB(worldPosition).inflate(6, 3, 6))) {
+            if (p.isSpectator()) continue;
             if (playerOnly ? p.experienceLevel >= 30 : hasPoints(p, xpToAbsorb)) {
                 if (playerOnly) p.giveExperienceLevels(-30);
                 else p.giveExperiencePoints(-xpToAbsorb);
@@ -183,7 +197,7 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
     private int drainTanks(ServerLevel level, int owed) {
         for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-8, -8, -8), worldPosition.offset(8, 8, 8))) {
             if (owed <= 0) break;
-            if (p.equals(worldPosition) || level.getBlockEntity(p) == null) continue;
+            if (p.equals(worldPosition) || !level.hasChunkAt(p) || level.isEmptyBlock(p)) continue;
             ResourceHandler<FluidResource> tank = level.getCapability(Capabilities.Fluid.BLOCK, p, null);
             if (tank == null) continue;
             for (int slot = 0; slot < tank.size() && owed > 0; ++slot) {
@@ -212,7 +226,23 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
             BlockState state = getBlockState();
             BlockState next = state.setValue(OverchanterBlock.HAS_ITEM, !item.isEmpty()).setValue(OverchanterBlock.ACTIVE, working);
             if (next != state) level.setBlock(worldPosition, next, 3);
+            level.sendBlockUpdated(worldPosition, state, next, 3);  // the item shown on top
         }
+    }
+
+    /** The item on the pedestal, for the renderer. */
+    public ItemStack shownItem() {
+        return item;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     // Hopper access (TB: ISidedInventory). One slot, stack size 1.
@@ -276,7 +306,7 @@ public class OverchanterBlockEntity extends BlockEntity implements WorldlyContai
 
     @Override
     public void clearContent() {
-        removeItemNoUpdate(0);
+        takeItem();
     }
 
     @Override

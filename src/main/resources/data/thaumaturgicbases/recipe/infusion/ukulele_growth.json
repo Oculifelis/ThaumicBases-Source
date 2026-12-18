@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ukulele_growth"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -59,7 +69,7 @@
   ],
   "instability": 5,
   "research": {
-    "entry": "thaumaturgicbases:ukulele_growth"
+    "entry": "thaumaturgicbases:ukulele_songs"
   },
   "result": {
     "id": "thaumaturgicbases:ukulele_growth"

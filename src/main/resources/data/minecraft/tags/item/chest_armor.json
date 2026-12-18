@@ -1,6 +1,12 @@
 {
   "values": [
-    "thaumaturgicbases:thauminite_chestplate",
-    "thaumaturgicbases:bloody_chestplate"
+    {
+      "id": "thaumaturgicbases:thauminite_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:bloody_chestplate",
+      "required": false
+    }
   ]
 }

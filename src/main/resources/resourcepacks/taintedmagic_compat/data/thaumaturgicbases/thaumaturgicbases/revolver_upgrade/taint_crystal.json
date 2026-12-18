@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_taint_crystal"
+    }
+  ],
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_taint_crystal",
+    "damage": 13.0,
+    "speed": 3.0,
+    "delay": 10,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "cloud": {
+        "effect": "thaumaturge:flux_taint",
+        "radius": 2.5,
+        "duration": 60,
+        "effect_duration": 100,
+        "amplifier": 0
+      }
+    }
+  },
+  "musket": {
+    "damage": 20.0,
+    "speed": 4.5,
+    "delay": 30,
+    "shots": 1,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "cloud": {
+        "effect": "thaumaturge:flux_taint",
+        "radius": 2.5,
+        "duration": 60,
+        "effect_duration": 100,
+        "amplifier": 0
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.mixin;
 
+import com.thaumaturgicbases.revolver.RevolverFrameItem;
 import com.thaumaturgicbases.revolver.RevolverItem;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +25,8 @@ abstract class SmithingMenuMixin extends ItemCombinerMenu {
     @Inject(method = "onTake", at = @At("HEAD"))
     private void thaumaturgicbases$returnFrame(Player player, ItemStack taken, CallbackInfo ci) {
         ItemStack gun = getSlot(SmithingMenu.BASE_SLOT).getItem();
-        if (player.level().isClientSide() || !(gun.getItem() instanceof RevolverItem)) return;
+        if (player.level().isClientSide() || !(gun.getItem() instanceof RevolverItem)
+                || !(getSlot(SmithingMenu.TEMPLATE_SLOT).getItem().getItem() instanceof RevolverFrameItem)) return;
         ItemStack old = RevolverItem.frameItem(gun, player.registryAccess());
         if (!old.isEmpty()) player.getInventory().placeItemBackInInventory(old);
     }

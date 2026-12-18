@@ -1,0 +1,11 @@
+{
+  "item.thaumaturgicbases.revolver_frame_echo": "Echo Frame",
+  "item.thaumaturgicbases.revolver_frame_hollow": "Hollow Frame",
+  "item.thaumaturgicbases.revolver_frame_taint_crystal": "Taint Crystal Frame",
+  "research.thaumaturgicbases.revolver_frames_tainted.stage_0": "Warpwood, shadow metal and taint crystal make a frame that does strange things to a shot.",
+  "research.thaumaturgicbases.revolver_frames_tainted.stage_1": "The Taint Crystal Frame leaves a short cloud of flux taint around what it hits. The Echo Frame leaves a shadow where its holder stood, which fires the same shot again a second later. The Hollow Frame's shots pass through up to two blocks, and a shot that comes out of a wall splits into three. Fit them like any other frame.",
+  "research.thaumaturgicbases.revolver_frames_tainted.title": "Frames of Taint",
+  "revolver_upgrade.thaumaturgicbases.echo": "Echo Frame",
+  "revolver_upgrade.thaumaturgicbases.hollow": "Hollow Frame",
+  "revolver_upgrade.thaumaturgicbases.taint_crystal": "Taint Crystal Frame"
+}

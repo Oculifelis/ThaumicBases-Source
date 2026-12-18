@@ -6,6 +6,10 @@
         "type": "neoforge:tag_empty",
         "tag": "c:nuggets/thauminite"
       }
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:focus_setting_thauminite_inert"
     }
   ],
   "type": "thaumaturge:arcane_workbench_shaped",

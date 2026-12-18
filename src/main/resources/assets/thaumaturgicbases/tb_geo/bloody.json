@@ -1,0 +1,835 @@
+{
+ "name": "Bloody robes, Blood mantle",
+ "about": "Ceremonial mantle. A high three-panel collar flares out behind the head, a two-tier mantle covers the shoulders, fitted sleeves have leather wraps, leather straps run down to a linen front, and a belt with a glowing blood clasp holds tabards front and back. Tall dark boots with a leather cuff.",
+ "texture_size": [
+  128,
+  64
+ ],
+ "texture": "tex/bloody.png",
+ "glow": "tex/bloody_glow.png",
+ "bones": {
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "body": [
+   0,
+   0,
+   0
+  ],
+  "right_arm": [
+   -5,
+   2,
+   0
+  ],
+  "left_arm": [
+   5,
+   2,
+   0
+  ],
+  "right_leg": [
+   -1.9,
+   12,
+   0
+  ],
+  "left_leg": [
+   1.9,
+   12,
+   0
+  ]
+ },
+ "slots": {
+  "chest": "bloody_chestplate",
+  "legs": "bloody_leggings",
+  "feet": "bloody_boots"
+ },
+ "units": "Minecraft ModelPart: 16 per block, +y down, front -z; each part is a child of its parent (a vanilla bone, or collar_back for the collar sides), rotations Z*Y*X in degrees here (radians in Java). inflate is CubeDeformation; 0.35 on the belt is by design, values of 0.02 to 0.06 are z-fight nudges.",
+ "zfight_nudges": {
+  "sleeve_right": 0.02,
+  "sleeve_left": 0.02,
+  "wrap_left": 0.02,
+  "cuff_right": 0.04,
+  "cuff_left": 0.06,
+  "boot_left": 0.02
+ },
+ "parts": [
+  {
+   "name": "coat",
+   "parent": "body",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -5.0,
+      -0.5,
+      -3.0
+     ],
+     "size": [
+      10,
+      12,
+      6
+     ],
+     "uv": [
+      0,
+      0
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "collar_back",
+   "parent": "body",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    1.5,
+    4.6
+   ],
+   "rot_deg": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "follow": "collar",
+   "cubes": [
+    {
+     "origin": [
+      -5.5,
+      -7.5,
+      0.0
+     ],
+     "size": [
+      11,
+      9,
+      2
+     ],
+     "uv": [
+      72,
+      19
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "collar_root",
+   "parent": "body",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    3.6,
+    2.9
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": "collar",
+   "cubes": [
+    {
+     "origin": [
+      -3.5,
+      -3.0,
+      0.0
+     ],
+     "size": [
+      7,
+      3,
+      3
+     ],
+     "uv": [
+      85,
+      43
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "collar_side_right",
+   "parent": "collar_back",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -6.6,
+      -6.9,
+      -2.6
+     ],
+     "size": [
+      2,
+      6,
+      5
+     ],
+     "uv": [
+      99,
+      19
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "collar_side_left",
+   "parent": "collar_back",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      4.6,
+      -6.9,
+      -2.6
+     ],
+     "size": [
+      2,
+      6,
+      5
+     ],
+     "uv": [
+      114,
+      19
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "sleeve_right",
+   "parent": "right_arm",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -4.5,
+      -2.5,
+      -2.5
+     ],
+     "size": [
+      6,
+      12,
+      5
+     ],
+     "uv": [
+      33,
+      0
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "sleeve_left",
+   "parent": "left_arm",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -1.5,
+      -2.5,
+      -2.5
+     ],
+     "size": [
+      6,
+      12,
+      5
+     ],
+     "uv": [
+      56,
+      0
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "mantle_right",
+   "parent": "right_arm",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    -0.5,
+    -3.3,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -22.5
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -7.0,
+      -1.0,
+      -3.5
+     ],
+     "size": [
+      6,
+      2,
+      7
+     ],
+     "uv": [
+      0,
+      43
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "mantle_left",
+   "parent": "left_arm",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "cloth",
+   "pivot": [
+    0.5,
+    -3.3,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    22.5
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      1.0,
+      -1.0,
+      -3.5
+     ],
+     "size": [
+      6,
+      2,
+      7
+     ],
+     "uv": [
+      27,
+      43
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "mantle_low_right",
+   "parent": "right_arm",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "lining",
+   "pivot": [
+    -4.7,
+    0.8,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -4.0,
+      0.0,
+      -4.0
+     ],
+     "size": [
+      4,
+      2,
+      8
+     ],
+     "uv": [
+      0,
+      32
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "mantle_low_left",
+   "parent": "left_arm",
+   "slot": "chest",
+   "item": "bloody_chestplate",
+   "material": "lining",
+   "pivot": [
+    4.7,
+    0.8,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      0.0,
+      0.0,
+      -4.0
+     ],
+     "size": [
+      4,
+      2,
+      8
+     ],
+     "uv": [
+      25,
+      32
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "belt",
+   "parent": "body",
+   "slot": "legs",
+   "item": "bloody_leggings",
+   "material": "leather",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -4.5,
+      10.0,
+      -3.0
+     ],
+     "size": [
+      9,
+      2,
+      6
+     ],
+     "uv": [
+      54,
+      43
+     ],
+     "inflate": 0.35
+    }
+   ]
+  },
+  {
+   "name": "clasp",
+   "parent": "body",
+   "slot": "legs",
+   "item": "bloody_leggings",
+   "material": "trim",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -1.5,
+      9.5,
+      -5.5
+     ],
+     "size": [
+      3,
+      3,
+      1
+     ],
+     "uv": [
+      106,
+      43
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "tabard_front",
+   "parent": "body",
+   "slot": "legs",
+   "item": "bloody_leggings",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": "front",
+   "cubes": [
+    {
+     "origin": [
+      -3.0,
+      -2.0,
+      -4.5
+     ],
+     "size": [
+      6,
+      11,
+      1
+     ],
+     "uv": [
+      42,
+      19
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "tabard_back",
+   "parent": "body",
+   "slot": "legs",
+   "item": "bloody_leggings",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": "back",
+   "cubes": [
+    {
+     "origin": [
+      -3.0,
+      -2.0,
+      3.5
+     ],
+     "size": [
+      6,
+      11,
+      1
+     ],
+     "uv": [
+      57,
+      19
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "wrap_right",
+   "parent": "right_leg",
+   "slot": "legs",
+   "item": "bloody_leggings",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -2.5,
+      -0.5,
+      -2.5
+     ],
+     "size": [
+      5,
+      7,
+      5
+     ],
+     "uv": [
+      0,
+      19
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "wrap_left",
+   "parent": "left_leg",
+   "slot": "legs",
+   "item": "bloody_leggings",
+   "material": "cloth",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -2.5,
+      -0.5,
+      -2.5
+     ],
+     "size": [
+      5,
+      7,
+      5
+     ],
+     "uv": [
+      21,
+      19
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "boot_right",
+   "parent": "right_leg",
+   "slot": "feet",
+   "item": "bloody_boots",
+   "material": "dark",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -3.0,
+      5.5,
+      -3.0
+     ],
+     "size": [
+      6,
+      7,
+      6
+     ],
+     "uv": [
+      79,
+      0
+     ],
+     "inflate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "boot_left",
+   "parent": "left_leg",
+   "slot": "feet",
+   "item": "bloody_boots",
+   "material": "dark",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -3.0,
+      5.5,
+      -3.0
+     ],
+     "size": [
+      6,
+      7,
+      6
+     ],
+     "uv": [
+      104,
+      0
+     ],
+     "inflate": 0.02
+    }
+   ]
+  },
+  {
+   "name": "cuff_right",
+   "parent": "right_leg",
+   "slot": "feet",
+   "item": "bloody_boots",
+   "material": "leather",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -3.5,
+      4.5,
+      -3.5
+     ],
+     "size": [
+      7,
+      2,
+      7
+     ],
+     "uv": [
+      50,
+      32
+     ],
+     "inflate": 0.04
+    }
+   ]
+  },
+  {
+   "name": "cuff_left",
+   "parent": "left_leg",
+   "slot": "feet",
+   "item": "bloody_boots",
+   "material": "leather",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "follow": null,
+   "cubes": [
+    {
+     "origin": [
+      -3.5,
+      4.5,
+      -3.5
+     ],
+     "size": [
+      7,
+      2,
+      7
+     ],
+     "uv": [
+      79,
+      32
+     ],
+     "inflate": 0.06
+    }
+   ]
+  }
+ ]
+}

@@ -1,8 +1,18 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:bloody_chestplate"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:iron_spike"
+    }
+  ],
   "category": "thaumaturgicbases:thaumaturgicbases",
   "name": "research.thaumaturgicbases.bloody_robes.title",
   "parents": [
-    "thaumaturgicbases:iron_spike"
+    "thaumaturgicbases:spikes"
   ],
   "column": 12,
   "row": -4,

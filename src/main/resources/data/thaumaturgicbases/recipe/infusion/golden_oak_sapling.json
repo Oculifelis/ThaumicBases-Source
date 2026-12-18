@@ -3,6 +3,10 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "flora"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:golden_oak_sapling"
     }
   ],
   "type": "thaumaturge:infusion",

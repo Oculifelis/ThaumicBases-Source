@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:casting_bracelet"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:wand_cap_thauminite"
+    }
+  ],
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [
     {
@@ -37,7 +47,7 @@
     "N N"
   ],
   "research": {
-    "entry": "thaumaturgicbases:bracelet_thaumium"
+    "entry": "thaumaturgicbases:bracelets"
   },
   "result": {
     "id": "thaumaturgicbases:casting_bracelet",

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:golden_oak_sapling"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

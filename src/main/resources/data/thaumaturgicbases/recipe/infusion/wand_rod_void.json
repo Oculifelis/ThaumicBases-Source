@@ -1,4 +1,22 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_block_tainted"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:wand_rod_thaumium"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:wand_rod_void"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -35,7 +53,7 @@
   ],
   "instability": 6,
   "research": {
-    "entry": "thaumaturgicbases:rod_void"
+    "entry": "thaumaturgicbases:wand_parts"
   },
   "result": {
     "id": "thaumaturgicbases:wand_rod_void"

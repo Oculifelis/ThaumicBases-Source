@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thaumic_anvil"
+    }
+  ],
   "type": "thaumaturge:arcane_workbench_shaped",
   "crystals": [
     {
@@ -36,7 +42,7 @@
     "$$$"
   ],
   "research": {
-    "entry": "thaumaturgicbases:thaumic_anvil"
+    "entry": "thaumaturgicbases:anvils"
   },
   "result": {
     "id": "thaumaturgicbases:thaumic_anvil"

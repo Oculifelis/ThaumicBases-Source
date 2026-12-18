@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_dynamo"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_flintlock"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.revolver_frames_rf.title",
+  "parents": [
+    "thaumaturgicbases:revolver_frames"
+  ],
+  "column": -13,
+  "row": -2,
+  "icons": [
+    "thaumaturgicbases:revolver_frame_dynamo"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.revolver_frames_rf.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.revolver_frames_rf.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/revolver_frame_dynamo",
+        "thaumaturgicbases:infusion/revolver_frame_capacitor",
+        "thaumaturgicbases:infusion/revolver_frame_arc"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "Thaumic Bases revolver frames for Primal Artifice",
+    "min_format": 84,
+    "max_format": [
+      101,
+      1
+    ]
+  }
+}

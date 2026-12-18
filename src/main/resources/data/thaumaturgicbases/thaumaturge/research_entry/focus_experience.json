@@ -23,9 +23,7 @@
     },
     {
       "text": "research.thaumaturgicbases.focus_experience.stage_1",
-      "recipes": [
-        "thaumaturgicbases:infusion/focus_experience"
-      ]
+      "recipes": []
     }
   ],
   "note_aspects": [

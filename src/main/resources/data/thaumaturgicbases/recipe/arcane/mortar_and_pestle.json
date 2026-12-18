@@ -3,6 +3,14 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "tobacco"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:mortar_and_pestle"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco"
     }
   ],
   "type": "thaumaturge:arcane_workbench_shapeless",

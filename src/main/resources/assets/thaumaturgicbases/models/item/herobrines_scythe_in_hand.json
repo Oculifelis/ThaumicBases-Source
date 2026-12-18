@@ -1,0 +1,7 @@
+{
+  "parent": "thaumaturgicbases:item/scythe_in_hand",
+  "textures": {
+    "0": "thaumaturgicbases:item/herobrines_scythe_in_hand",
+    "particle": "thaumaturgicbases:item/herobrines_scythe_in_hand"
+  }
+}

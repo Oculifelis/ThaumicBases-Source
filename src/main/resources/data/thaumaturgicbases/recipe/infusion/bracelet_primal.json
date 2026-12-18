@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:casting_bracelet"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -103,7 +109,7 @@
   ],
   "instability": 7,
   "research": {
-    "entry": "thaumaturgicbases:bracelet_primal"
+    "entry": "thaumaturgicbases:bracelets"
   },
   "result": {
     "id": "thaumaturgicbases:casting_bracelet",

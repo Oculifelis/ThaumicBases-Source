@@ -3,6 +3,14 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "tobacco"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_hunger"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_pile"
     }
   ],
   "type": "thaumaturge:arcane_workbench_shapeless",
@@ -25,7 +33,7 @@
     "minecraft:melon_seeds"
   ],
   "research": {
-    "entry": "thaumaturgicbases:tobacco_hunger"
+    "entry": "thaumaturgicbases:tobacco_blends"
   },
   "result": {
     "id": "thaumaturgicbases:tobacco_hunger"

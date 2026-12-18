@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.node;
 
+import com.thaumaturgicbases.TBConfig;
 import com.thaumaturgicbases.TBRegistry;
 import com.thaumaturgicbases.ThaumaturgicBases;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +16,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Phase 6 node devices: the Node Manipulator, its foci (a datapack registry) and the Node Linker. */
 public final class TBNodes {
+    static {
+        TBConfig.enter(TBConfig.Feature.NODE_TOOLS);
+    }
+
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ThaumaturgicBases.MODID);
 
@@ -34,9 +39,9 @@ public final class TBNodes {
             BLOCK_ENTITIES.register("node_linker", () -> new BlockEntityType<>(NodeLinkerBlockEntity::new, NODE_LINKER.get()));
 
     static {
-        TBRegistry.TAB_STACKS.add(r -> java.util.List.of(new net.minecraft.world.item.ItemStack(NODE_MANIPULATOR_ITEM.get()),
+        if (TBConfig.enabled(TBConfig.Feature.NODE_TOOLS)) TBRegistry.TAB_STACKS.add(r -> java.util.List.of(new net.minecraft.world.item.ItemStack(NODE_MANIPULATOR_ITEM.get()),
                 new net.minecraft.world.item.ItemStack(NODE_LINKER_ITEM.get())));
-        TBRegistry.TAB_STACKS.add(r -> NodeFocusItem.all(NODE_FOCUS.get(), r));
+        if (TBConfig.enabled(TBConfig.Feature.NODE_TOOLS)) TBRegistry.TAB_STACKS.add(r -> NodeFocusItem.all(NODE_FOCUS.get(), r));
     }
 
     private TBNodes() {
@@ -47,8 +52,12 @@ public final class TBNodes {
     }
 
     public static void register(IEventBus bus) {
+        if (!TBConfig.enabled(TBConfig.Feature.NODE_TOOLS)) return;
         BLOCK_ENTITIES.register(bus);
         bus.addListener(DataPackRegistryEvent.NewRegistry.class,
                 e -> e.dataPackRegistry(NodeFocus.REGISTRY_KEY, NodeFocus.CODEC, NodeFocus.CODEC));
+    }
+    static {
+        TBConfig.leave();
     }
 }

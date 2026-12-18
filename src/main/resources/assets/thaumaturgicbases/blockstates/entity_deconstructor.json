@@ -1,7 +1,57 @@
 {
-  "variants": {
-    "": {
-      "model": "thaumaturgicbases:block/entity_deconstructor"
+  "multipart": [
+    {
+      "apply": {
+        "model": "thaumaturgicbases:block/entity_deconstructor"
+      }
+    },
+    {
+      "when": {
+        "air": "true"
+      },
+      "apply": {
+        "model": "thaumaturgicbases:block/entity_deconstructor_crystal_air"
+      }
+    },
+    {
+      "when": {
+        "fire": "true"
+      },
+      "apply": {
+        "model": "thaumaturgicbases:block/entity_deconstructor_crystal_fire"
+      }
+    },
+    {
+      "when": {
+        "water": "true"
+      },
+      "apply": {
+        "model": "thaumaturgicbases:block/entity_deconstructor_crystal_water"
+      }
+    },
+    {
+      "when": {
+        "earth": "true"
+      },
+      "apply": {
+        "model": "thaumaturgicbases:block/entity_deconstructor_crystal_earth"
+      }
+    },
+    {
+      "when": {
+        "order": "true"
+      },
+      "apply": {
+        "model": "thaumaturgicbases:block/entity_deconstructor_crystal_order"
+      }
+    },
+    {
+      "when": {
+        "entropy": "true"
+      },
+      "apply": {
+        "model": "thaumaturgicbases:block/entity_deconstructor_crystal_entropy"
+      }
     }
-  }
+  ]
 }

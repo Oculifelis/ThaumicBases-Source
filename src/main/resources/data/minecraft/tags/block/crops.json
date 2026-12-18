@@ -1,10 +1,28 @@
 {
   "values": [
-    "thaumaturgicbases:plax",
-    "thaumaturgicbases:metalleat",
-    "thaumaturgicbases:lucrite",
-    "thaumaturgicbases:lazullia",
-    "thaumaturgicbases:void_plant",
-    "thaumaturgicbases:tobacco"
+    {
+      "id": "thaumaturgicbases:plax",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:metalleat",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:lucrite",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:lazullia",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:void_plant",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:tobacco",
+      "required": false
+    }
   ]
 }

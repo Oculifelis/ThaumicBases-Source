@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_watcher"
+    }
+  ],
   "slot": "frame",
   "frame": {
     "item": "thaumaturgicbases:revolver_frame_watcher",

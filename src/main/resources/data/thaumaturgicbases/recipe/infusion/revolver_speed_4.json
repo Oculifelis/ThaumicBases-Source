@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:musket"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -30,7 +40,7 @@
   ],
   "instability": 8,
   "research": {
-    "entry": "thaumaturgicbases:revolver_speed"
+    "entry": "thaumaturgicbases:revolver_upgrades"
   },
   "catalyst_patch": {
     "thaumaturgicbases:revolver_barrel": {

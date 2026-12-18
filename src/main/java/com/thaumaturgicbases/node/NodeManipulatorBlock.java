@@ -63,7 +63,7 @@ public class NodeManipulatorBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (!(stack.getItem() instanceof NodeFocusItem) || !(level.getBlockEntity(pos) instanceof NodeManipulatorBlockEntity be)
-                || !be.focus().isEmpty()) {
+                || state.getValue(HAS_FOCUS)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (!level.isClientSide()) be.setFocus(stack.split(1));
@@ -72,7 +72,7 @@ public class NodeManipulatorBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof NodeManipulatorBlockEntity be) || be.focus().isEmpty()) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof NodeManipulatorBlockEntity be) || !state.getValue(HAS_FOCUS)) return InteractionResult.PASS;
         if (!level.isClientSide()) player.getInventory().placeItemBackInInventory(be.takeFocus());
         return InteractionResult.SUCCESS;
     }

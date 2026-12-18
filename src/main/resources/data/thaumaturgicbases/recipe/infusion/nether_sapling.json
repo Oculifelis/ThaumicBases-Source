@@ -3,6 +3,10 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "flora"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:nether_sapling"
     }
   ],
   "type": "thaumaturge:infusion",
@@ -59,7 +63,7 @@
   ],
   "instability": 5,
   "research": {
-    "entry": "thaumaturgicbases:nether_sapling"
+    "entry": "thaumaturgicbases:strange_saplings"
   },
   "result": {
     "id": "thaumaturgicbases:nether_sapling"

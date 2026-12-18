@@ -1,4 +1,18 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:void_flint_and_steel"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:void_metal_spear"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:void_shears"
+    }
+  ],
   "category": "thaumaturgicbases:thaumaturgicbases",
   "name": "research.thaumaturgicbases.void_tools.title",
   "parents": [
@@ -24,7 +38,8 @@
       "text": "research.thaumaturgicbases.void_tools.stage_1",
       "recipes": [
         "thaumaturgicbases:void_shears",
-        "thaumaturgicbases:void_flint_and_steel"
+        "thaumaturgicbases:void_flint_and_steel",
+        "thaumaturgicbases:void_metal_spear"
       ]
     }
   ],

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_slab_earth"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

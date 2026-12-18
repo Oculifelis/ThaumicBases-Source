@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "thaumaturgicbases:revolver",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:musket",
+      "required": false
+    }
+  ]
+}

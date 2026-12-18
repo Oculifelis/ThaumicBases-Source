@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:iron_greatwood"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {

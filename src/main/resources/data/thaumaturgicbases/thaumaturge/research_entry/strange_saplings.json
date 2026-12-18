@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:briar_seedbag"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ender_sapling"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:golden_oak_planks"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:golden_oak_sapling"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:plax_seeds"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.strange_saplings.title",
+  "parents": [
+    "thaumaturgicbases:golden_oak"
+  ],
+  "column": -17,
+  "row": -1,
+  "icons": [
+    "thaumaturgicbases:ender_sapling"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.strange_saplings.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.strange_saplings.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/ender_sapling",
+        "thaumaturgicbases:infusion/nether_sapling",
+        "thaumaturgicbases:infusion/peaceful_sapling"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

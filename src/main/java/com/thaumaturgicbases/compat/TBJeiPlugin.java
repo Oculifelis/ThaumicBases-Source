@@ -32,12 +32,14 @@ public final class TBJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addCraftingStation(AspectFromStacksCategory.RECIPE_TYPE, TBDevices.ADVANCED_FURNACE.get());
-        registration.addCraftingStation(RecipeTypes.ANVIL, TBDevices.THAUMIC_ANVIL.get(), TBDevices.VOID_ANVIL.get());
+        if (!com.thaumaturgicbases.TBConfig.compat(com.thaumaturgicbases.TBConfig.Compat.JEI)) return;
+        if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.ADVANCED_ALCHEMICAL_FURNACE)) registration.addCraftingStation(AspectFromStacksCategory.RECIPE_TYPE, TBDevices.ADVANCED_FURNACE.get());
+        if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.ANVILS)) registration.addCraftingStation(RecipeTypes.ANVIL, TBDevices.THAUMIC_ANVIL.get(), TBDevices.VOID_ANVIL.get());
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        if (!com.thaumaturgicbases.TBConfig.compat(com.thaumaturgicbases.TBConfig.Compat.JEI)) return;
         for (String name : INFO) {
             BuiltInRegistries.ITEM.getOptional(ThaumaturgicBases.id(name)).ifPresent(item ->
                     registration.addIngredientInfo(item, Component.translatable("jei.thaumaturgicbases.info." + name)));

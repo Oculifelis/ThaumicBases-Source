@@ -31,7 +31,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * TB's Campfire and Brazier: while burning they scare nearby mobs away ({@link com.thaumaturgicbases.entity.AvoidFireBowlGoal}).
  * The campfire takes a log (the {@code thaumaturgicbases:campfire_logs} item data map gives its burn time) and then any
- * furnace fuel; the brazier burns 6 Ignis essentia from nearby jars for 1600 ticks.
+ * furnace fuel; the brazier burns one Ignis from jars within six blocks for 1600 ticks.
  */
 public class FireBowlBlock extends BaseEntityBlock {
     public static final BooleanProperty LOGS = BooleanProperty.create("logs");
@@ -83,8 +83,20 @@ public class FireBowlBlock extends BaseEntityBlock {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (fire.addLog(stack) || fire.addFuel(stack)) {
+        if (fire.addLog(stack)) {
             stack.consume(1, player);
+            return InteractionResult.SUCCESS_SERVER;
+        }
+        if (fire.addFuel(stack)) {
+            if (!player.hasInfiniteMaterials()) {
+                var template = stack.getCraftingRemainder();
+                ItemStack remainder = template == null ? ItemStack.EMPTY : template.create();
+                stack.shrink(1);
+                if (!remainder.isEmpty()) {
+                    if (stack.isEmpty()) player.setItemInHand(hand, remainder);
+                    else player.getInventory().placeItemBackInInventory(remainder);
+                }
+            }
             return InteractionResult.SUCCESS_SERVER;
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;

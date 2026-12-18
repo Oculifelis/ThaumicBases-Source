@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:musket"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -35,7 +45,7 @@
   ],
   "instability": 13,
   "research": {
-    "entry": "thaumaturgicbases:revolver_bane_of_arthropods"
+    "entry": "thaumaturgicbases:revolver_upgrades"
   },
   "catalyst_patch": {
     "thaumaturgicbases:revolver_damage": {

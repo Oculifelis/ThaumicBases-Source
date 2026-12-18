@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:eldritch_ark"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:eldritch_ark_slab"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:musket"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {

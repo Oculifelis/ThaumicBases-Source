@@ -1,0 +1,12 @@
+{
+  "item.thaumaturgicbases.revolver.energy": "RF: %s",
+  "item.thaumaturgicbases.revolver_frame_arc": "Arc Frame",
+  "item.thaumaturgicbases.revolver_frame_capacitor": "Capacitor Frame",
+  "item.thaumaturgicbases.revolver_frame_dynamo": "Dynamo Frame",
+  "research.thaumaturgicbases.revolver_frames_rf.stage_0": "A galvanic cell set into a gun frame holds RF for the gun to use.",
+  "research.thaumaturgicbases.revolver_frames_rf.stage_1": "Each of these frames holds up to 40,000 RF and charges in any RF charger. The Dynamo Frame pays half of each reload's Aversio from the battery, at 400 RF a point. With too little RF, the jar pays it all. The Capacitor Frame charges a shot while fire is held. A full charge takes one second and 2,000 RF and does double damage. With no RF, it fires at once like any other frame. Each shot from the Arc Frame also takes 200 RF, and its hit arcs on to the nearest other enemy within six blocks for most of the damage. With no RF, the shot does not arc. Fit them like any other frame.",
+  "research.thaumaturgicbases.revolver_frames_rf.title": "Frames with a Battery",
+  "revolver_upgrade.thaumaturgicbases.arc": "Arc Frame",
+  "revolver_upgrade.thaumaturgicbases.capacitor": "Capacitor Frame",
+  "revolver_upgrade.thaumaturgicbases.dynamo": "Dynamo Frame"
+}

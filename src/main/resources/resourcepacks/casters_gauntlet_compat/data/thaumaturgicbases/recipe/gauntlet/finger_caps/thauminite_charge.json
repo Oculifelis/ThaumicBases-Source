@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:finger_caps_thauminite"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:finger_caps_thauminite_inert"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {

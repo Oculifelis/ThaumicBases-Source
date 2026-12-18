@@ -1,0 +1,94 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_artifice"
+    },
+    {
+      "type": "thaumaturgicbases:feature",
+      "feature": "revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 8
+    }
+  ],
+  "catalyst": "thaumaturge:metal_thaumium",
+  "components": [
+    "minecraft:fire_charge",
+    [
+      "minecraft:gunpowder",
+      "irons_artifice:blackpowder"
+    ],
+    "thaumaturge:primal_charm",
+    "thaumaturge:log_greatwood",
+    [
+      "minecraft:gunpowder",
+      "irons_artifice:blackpowder"
+    ],
+    {
+      "neoforge:ingredient_type": "thaumaturge:focus_element",
+      "parts": [
+        "thaumaturge:fire"
+      ]
+    },
+    "minecraft:fire_charge",
+    [
+      "minecraft:gunpowder",
+      "irons_artifice:blackpowder"
+    ],
+    "minecraft:bow",
+    "thaumaturge:log_greatwood",
+    [
+      "minecraft:gunpowder",
+      "irons_artifice:blackpowder"
+    ],
+    [
+      "minecraft:redstone_torch",
+      "irons_artifice:mechanical_components",
+      "irons_artifice:clockwork_components"
+    ]
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturgicbases:revolver"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver"
+  }
+}

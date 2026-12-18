@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:void_metal_spear"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "thaumaturge:ingot_void",
+    "|": "#c:rods/wooden"
+  },
+  "pattern": [
+    "  #",
+    " | ",
+    "|  "
+  ],
+  "result": {
+    "id": "thaumaturgicbases:void_metal_spear"
+  }
+}

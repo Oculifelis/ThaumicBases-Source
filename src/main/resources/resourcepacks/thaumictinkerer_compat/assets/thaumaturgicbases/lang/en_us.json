@@ -1,0 +1,15 @@
+{
+  "item.thaumaturgicbases.awakened_ichorium_revolver": "Awakened Ichorium Revolver",
+  "item.thaumaturgicbases.revolver_frame_ichorium": "Ichorium Frame",
+  "research.thaumaturgicbases.ichorium_revolver_awakened.stage_0": "An ichorium revolver can be woken like the other ichorium tools.",
+  "research.thaumaturgicbases.ichorium_revolver_awakened.stage_1": "The Awakened Ichorium Revolver has three modes. Left-click fires it. Right-click changes the mode, and the new mode's name shows above the hotbar. Sneak and right-click to open its jars. Titan remembers the kind of mob it hit last. Each later hit on that kind ignores armor and takes at least 15 percent of its health. Tunnel shots break through up to four blocks. Storm hits arc on to two more enemies nearby.",
+  "research.thaumaturgicbases.ichorium_revolver_awakened.title": "Awakened Ichorium Revolver",
+  "research.thaumaturgicbases.revolver_frames_ichorium.stage_0": "Ichorium holds more force than any metal a frame has been made of.",
+  "research.thaumaturgicbases.revolver_frames_ichorium.stage_1": "The Ichorium Frame hits harder than any other frame and holds three shots. Each kill puts one Aversio back into the jar it draws from. Each shot burns one point of temporary warp for half again the damage. With no temporary warp, the shot gives one point instead. It fits only the revolver, at a smithing table like any other frame.",
+  "research.thaumaturgicbases.revolver_frames_ichorium.title": "Ichor in the Frame",
+  "revolver_upgrade.thaumaturgicbases.ichorium": "Ichorium Frame",
+  "tooltip.thaumaturgicbases.awakened_controls": "Left-click fires. Right-click changes the mode.",
+  "tooltip.thaumaturgicbases.awakened_mode.0": "Titan",
+  "tooltip.thaumaturgicbases.awakened_mode.1": "Tunnel",
+  "tooltip.thaumaturgicbases.awakened_mode.2": "Storm"
+}

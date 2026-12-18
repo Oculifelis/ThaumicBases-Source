@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ukulele_resistance"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -46,7 +52,7 @@
   ],
   "instability": 8,
   "research": {
-    "entry": "thaumaturgicbases:ukulele_resistance"
+    "entry": "thaumaturgicbases:ukulele_songs"
   },
   "result": {
     "id": "thaumaturgicbases:ukulele_resistance"

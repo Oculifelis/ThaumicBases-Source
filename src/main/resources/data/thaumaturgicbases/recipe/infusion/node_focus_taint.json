@@ -1,4 +1,18 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_block_tainted"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:knose_fragment"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:node_focus"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -27,7 +41,7 @@
   ],
   "instability": 5,
   "research": {
-    "entry": "thaumaturgicbases:node_focus_taint"
+    "entry": "thaumaturgicbases:node_foci"
   },
   "result": {
     "id": "thaumaturgicbases:node_focus",

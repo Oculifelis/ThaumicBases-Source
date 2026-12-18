@@ -1,0 +1,74 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:awakened_ichorium_revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_watcher"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 128
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "neoforge:ingredient_type": "neoforge:components",
+    "items": [
+      "thaumaturgicbases:revolver"
+    ],
+    "components": {
+      "thaumaturgicbases:revolver_frame": {
+        "upgrade": "thaumaturgicbases:ichorium",
+        "level": 1
+      }
+    }
+  },
+  "components": [
+    "#c:ingots/ichorium",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturgicbases:revolver_frame_watcher",
+    "minecraft:gunpowder",
+    "#c:nuggets/ichorium",
+    "#c:nuggets/ichorium",
+    "#c:nuggets/ichorium",
+    "minecraft:diamond",
+    "thaumaturge:focus_3",
+    "thaumaturgictinkerer:ichor_cloth"
+  ],
+  "instability": 15,
+  "research": {
+    "entry": "thaumaturgicbases:ichorium_revolver_awakened"
+  },
+  "result": {
+    "id": "thaumaturgicbases:awakened_ichorium_revolver"
+  }
+}

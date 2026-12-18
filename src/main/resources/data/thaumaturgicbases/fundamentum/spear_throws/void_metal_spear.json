@@ -1,0 +1,7 @@
+{
+  "item": "thaumaturgicbases:void_metal_spear",
+  "damage": 10,
+  "velocity": 2.5,
+  "charge_ticks": 10,
+  "sneak": true
+}

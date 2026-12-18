@@ -63,6 +63,76 @@
           "type": "minecraft:model",
           "model": "thaumaturgicbases:item/revolver/bloodletter"
         }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:alchemium",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/revolver/alchemium"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:bismuth",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/revolver/bismuth"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:mirror",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/revolver/mirror"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:taint_crystal",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/revolver/taint_crystal"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:echo",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/revolver/echo"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:hollow",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/revolver/hollow"
+        }
+      },
+      {
+        "when": {
+          "upgrade": "thaumaturgicbases:ichorium",
+          "level": 1
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgicbases:item/revolver/ichorium"
+        }
       }
     ],
     "fallback": {

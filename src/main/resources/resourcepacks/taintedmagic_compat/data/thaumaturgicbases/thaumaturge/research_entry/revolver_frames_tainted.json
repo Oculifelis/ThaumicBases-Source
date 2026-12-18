@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_flintlock"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_taint_crystal"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.revolver_frames_tainted.title",
+  "parents": [
+    "thaumaturgicbases:revolver_frames"
+  ],
+  "column": -15,
+  "row": -2,
+  "icons": [
+    "thaumaturgicbases:revolver_frame_taint_crystal"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.revolver_frames_tainted.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.revolver_frames_tainted.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/revolver_frame_taint_crystal",
+        "thaumaturgicbases:infusion/revolver_frame_echo",
+        "thaumaturgicbases:infusion/revolver_frame_hollow"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

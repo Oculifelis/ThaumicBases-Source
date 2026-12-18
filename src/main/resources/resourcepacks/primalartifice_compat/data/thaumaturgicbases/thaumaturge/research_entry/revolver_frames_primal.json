@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_alchemium"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_flintlock"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.revolver_frames_primal.title",
+  "parents": [
+    "thaumaturgicbases:revolver_frames"
+  ],
+  "column": -17,
+  "row": -2,
+  "icons": [
+    "thaumaturgicbases:revolver_frame_alchemium"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.revolver_frames_primal.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.revolver_frames_primal.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/revolver_frame_alchemium",
+        "thaumaturgicbases:infusion/revolver_frame_bismuth",
+        "thaumaturgicbases:infusion/revolver_frame_mirror"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

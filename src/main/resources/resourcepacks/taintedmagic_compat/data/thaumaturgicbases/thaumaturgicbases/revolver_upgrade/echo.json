@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_echo"
+    }
+  ],
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_echo",
+    "damage": 11.0,
+    "speed": 3.0,
+    "delay": 12,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "echo": {
+        "delay": 20
+      }
+    }
+  },
+  "musket": {
+    "damage": 18.0,
+    "speed": 4.5,
+    "delay": 30,
+    "shots": 1,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "echo": {
+        "delay": 20
+      }
+    }
+  }
+}

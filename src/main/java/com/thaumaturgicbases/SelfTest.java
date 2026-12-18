@@ -23,7 +23,7 @@ final class SelfTest {
     }
 
     static void register() {
-        if (Boolean.getBoolean("thaumaturgicbases.selftest")) {
+        if (Boolean.getBoolean("thaumaturgicbases.selftest") && TBConfig.enabled(TBConfig.Feature.NODE_TOOLS)) {
             NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> run(e.getServer().registryAccess()));
         }
     }

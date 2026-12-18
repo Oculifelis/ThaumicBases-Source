@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_taint_crystal"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturge:metal_thaumium",
+  "components": [
+    "taintedmagic:warpwood_planks",
+    "taintedmagic:shadowmetal_ingot",
+    "thaumaturge:crystal_vitium",
+    "taintedmagic:fluxed_shard",
+    "thaumaturge:salis_mundus",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgicbases:revolver_frames_tainted"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver_frame_taint_crystal"
+  }
+}

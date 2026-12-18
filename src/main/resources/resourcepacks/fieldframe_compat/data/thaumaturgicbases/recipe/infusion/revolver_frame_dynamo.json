@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_dynamo"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturge:metal_thaumium",
+  "components": [
+    "fieldframe:galvanic_cell",
+    "fieldframe:signal_alloy_ingot",
+    "thaumaturge:salis_mundus",
+    "fieldframe:galvanic_cell",
+    "fieldframe:signal_alloy_ingot",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgicbases:revolver_frames_rf"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver_frame_dynamo"
+  }
+}

@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:nether_planks"
+    {
+      "id": "thaumaturgicbases:nether_planks",
+      "required": false
+    }
   ]
 }
