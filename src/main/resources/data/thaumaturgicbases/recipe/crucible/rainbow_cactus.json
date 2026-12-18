@@ -3,6 +3,10 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "flora"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:rainbow_cactus"
     }
   ],
   "type": "thaumaturge:crucible",

@@ -1,4 +1,18 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_block_air"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_block_entropy"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ukulele_lightning"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -65,7 +79,7 @@
   ],
   "instability": 5,
   "research": {
-    "entry": "thaumaturgicbases:ukulele_lightning"
+    "entry": "thaumaturgicbases:ukulele_songs"
   },
   "result": {
     "id": "thaumaturgicbases:ukulele_lightning"

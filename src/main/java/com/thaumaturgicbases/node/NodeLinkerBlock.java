@@ -13,11 +13,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -28,10 +31,18 @@ import org.jetbrains.annotations.Nullable;
  * caster (TB's linkCoord NBT).
  */
 public class NodeLinkerBlock extends BaseEntityBlock implements IInteractWithCaster {
-    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 14, 14);
+    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 16, 13);
+    /** True while this linker holds a link; the core is lit. */
+    public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
     public NodeLinkerBlock(Properties props) {
         super(props);
+        registerDefaultState(defaultBlockState().setValue(ACTIVE, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(ACTIVE);
     }
 
     @Override
@@ -61,7 +72,7 @@ public class NodeLinkerBlock extends BaseEntityBlock implements IInteractWithCas
         if (level.isClientSide()) return true;
         GlobalPos origin = caster.get(TBComponents.LINKER_ORIGIN.get());
         if (origin != null && origin.dimension().equals(level.dimension()) && !origin.pos().equals(pos)
-                && level.getBlockEntity(origin.pos()) instanceof NodeLinkerBlockEntity first) {
+                && level.hasChunkAt(origin.pos()) && level.getBlockEntity(origin.pos()) instanceof NodeLinkerBlockEntity first) {
             first.setLink(pos);
             caster.remove(TBComponents.LINKER_ORIGIN.get());
             player.displayClientMessage(Component.translatable("tb.txt.linkEstablished"), true);
@@ -70,5 +81,11 @@ public class NodeLinkerBlock extends BaseEntityBlock implements IInteractWithCas
         caster.set(TBComponents.LINKER_ORIGIN.get(), GlobalPos.of(level.dimension(), pos));
         player.displayClientMessage(Component.translatable("tb.txt.linkStarted"), true);
         return true;
+    }
+
+    // 1.21.1 BaseEntityBlock defaults to INVISIBLE; the block model must draw.
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 }

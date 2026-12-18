@@ -1,4 +1,22 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_block"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_ingot"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_nugget"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_plate"
+    }
+  ],
   "category": "thaumaturgicbases:thaumaturgicbases",
   "name": "research.thaumaturgicbases.thauminite.title",
   "parents": [
@@ -34,6 +52,7 @@
         "thaumaturgicbases:arcane/thauminite_shovel",
         "thaumaturgicbases:arcane/thauminite_hoe",
         "thaumaturgicbases:arcane/thauminite_shears",
+        "thaumaturgicbases:arcane/thauminite_spear",
         "thaumaturgicbases:arcane/thauminite_helmet",
         "thaumaturgicbases:arcane/thauminite_chestplate",
         "thaumaturgicbases:arcane/thauminite_leggings",

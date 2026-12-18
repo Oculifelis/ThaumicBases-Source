@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:redlon_seeds"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crying_obsidian"
+    }
+  ],
   "category": "thaumaturgicbases:thaumaturgicbases",
   "name": "research.thaumaturgicbases.crying_obsidian.title",
   "parents": [

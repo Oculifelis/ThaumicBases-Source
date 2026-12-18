@@ -19,7 +19,7 @@ public class MortarItem extends Item {
     public ItemStack getCraftingRemainingItem(ItemStack stack) {
         int damage = stack.getOrDefault(DataComponents.DAMAGE, 0) + 1;
         if (damage >= stack.getOrDefault(DataComponents.MAX_DAMAGE, 0)) return ItemStack.EMPTY;
-        ItemStack out = new ItemStack(this);
+        ItemStack out = stack.copyWithCount(1);
         out.set(DataComponents.DAMAGE, damage);
         return out;
     }

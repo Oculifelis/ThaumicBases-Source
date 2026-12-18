@@ -1,0 +1,16 @@
+{
+  "item": "thaumaturgicbases:herobrines_scythe",
+  "damage": 15.5,
+  "reach": 3,
+  "moves": {
+    "sweet_spot": {},
+    "backswing": {},
+    "whirl": {
+      "input": "use"
+    },
+    "reap_pull": {
+      "input": "sneak_use"
+    },
+    "harvest_souls": {}
+  }
+}

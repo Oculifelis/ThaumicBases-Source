@@ -21,7 +21,7 @@ public final class GauntletCompat {
     private GauntletCompat() {}
 
     public static void init(IEventBus modBus) {
-        if (!ModList.get().isLoaded(CG)) {
+        if (!ModList.get().isLoaded(CG) || !com.thaumaturgicbases.TBConfig.compat(com.thaumaturgicbases.TBConfig.Compat.CASTERS_GAUNTLET)) {
             return;
         }
         TBGauntletParts.register(modBus);

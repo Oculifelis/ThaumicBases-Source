@@ -1,12 +1,20 @@
 {
   "values": {
     "thaumaturgicbases:entity_deconstructor": {
-      "thaumaturge:aer": "thaumaturge:auromancy",
-      "thaumaturge:ignis": "thaumaturge:alchemy",
-      "thaumaturge:aqua": "thaumaturge:infusion",
-      "thaumaturge:terra": "thaumaturge:golemancy",
-      "thaumaturge:ordo": "thaumaturge:artifice",
-      "thaumaturge:perditio": "thaumaturge:eldritch"
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:entity_deconstructor"
+        }
+      ],
+      "value": {
+        "thaumaturge:aer": "thaumaturge:auromancy",
+        "thaumaturge:ignis": "thaumaturge:alchemy",
+        "thaumaturge:aqua": "thaumaturge:infusion",
+        "thaumaturge:terra": "thaumaturge:golemancy",
+        "thaumaturge:ordo": "thaumaturge:artifice",
+        "thaumaturge:perditio": "thaumaturge:eldritch"
+      }
     }
   }
 }

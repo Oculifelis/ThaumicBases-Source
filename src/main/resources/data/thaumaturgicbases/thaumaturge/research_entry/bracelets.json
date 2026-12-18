@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:casting_bracelet"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.bracelets.title",
+  "parents": [
+    "thaumaturge:base_auromancy"
+  ],
+  "column": -6,
+  "row": 7,
+  "icons": [
+    "thaumaturgicbases:casting_bracelet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.bracelets.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ],
+      "warp": 4
+    },
+    {
+      "text": "research.thaumaturgicbases.bracelets.stage_1",
+      "recipes": [
+        "thaumaturgicbases:arcane/bracelet_iron",
+        "thaumaturgicbases:arcane/bracelet_gold",
+        "thaumaturgicbases:arcane/bracelet_greatwood",
+        "thaumaturgicbases:infusion/bracelet_silverwood",
+        "thaumaturgicbases:arcane/bracelet_thaumium",
+        "thaumaturgicbases:infusion/bracelet_void",
+        "thaumaturgicbases:infusion/bracelet_blaze",
+        "thaumaturgicbases:infusion/bracelet_bone",
+        "thaumaturgicbases:infusion/bracelet_ice",
+        "thaumaturgicbases:infusion/bracelet_obsidian",
+        "thaumaturgicbases:infusion/bracelet_quartz",
+        "thaumaturgicbases:infusion/bracelet_reed",
+        "thaumaturgicbases:infusion/bracelet_primal"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

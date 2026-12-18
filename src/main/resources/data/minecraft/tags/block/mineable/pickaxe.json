@@ -1,8 +1,20 @@
 {
   "values": [
-    "thaumaturgicbases:crying_obsidian",
-    "thaumaturgicbases:iron_spike",
-    "thaumaturgicbases:thaumic_spike",
-    "thaumaturgicbases:void_spike"
+    {
+      "id": "thaumaturgicbases:crying_obsidian",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:iron_spike",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:thaumic_spike",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:void_spike",
+      "required": false
+    }
   ]
 }

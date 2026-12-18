@@ -33,6 +33,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -61,10 +62,11 @@ public class DeconstructorBlockEntity extends BlockEntity {
     /** Takes a primal crystal block it does not hold yet (TB used crystal metadata 0-5: air, fire, water, earth, order, entropy). */
     boolean addCrystal(ItemStack stack) {
         for (int i = 0; i < 6; ++i) {
-            if (stack.is(TBRegistry.CRYSTAL_BLOCKS.get(TBRegistry.CRYSTALS.get(i)).asItem()) && (crystals & 1 << i) == 0) {
+            if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.CRYSTAL_BLOCKS) && stack.is(TBRegistry.CRYSTAL_BLOCKS.get(TBRegistry.CRYSTALS.get(i)).asItem()) && (crystals & 1 << i) == 0) {
                 crystals |= 1 << i;
                 tickTime = 0;
                 setChanged();
+                if (level != null) level.setBlock(worldPosition, getBlockState().setValue(DeconstructorBlock.CRYSTALS[i], true), Block.UPDATE_ALL);
                 return true;
             }
         }
@@ -75,39 +77,48 @@ public class DeconstructorBlockEntity extends BlockEntity {
         return Integer.bitCount(crystals);
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, DeconstructorBlockEntity be) {
-        if (level.isClientSide() || be.owner == null) return;
-        List<Entity> on = level.getEntitiesOfClass(Entity.class, new AABB(pos), Entity::isAlive);
-        if (on.isEmpty()) {
-            be.tickTime = 0;
-            return;
+    /** Shows a crystal on the plate for each one fitted. */
+    private void syncCrystalState(BlockState state) {
+        BlockState next = state;
+        for (int i = 0; i < DeconstructorBlock.CRYSTALS.length; i++) {
+            next = next.setValue(DeconstructorBlock.CRYSTALS[i], (crystals & 1 << i) != 0);
         }
-        Entity e = on.getFirst();
-        AspectList aspects;
-        if (e instanceof ItemEntity item) {
-            if (be.stability() < 6) {
-                be.tickTime = 0;
+        if (next != state && level != null) level.setBlock(worldPosition, next, Block.UPDATE_ALL);
+    }
+
+    public static void tick(Level level, BlockPos pos, BlockState state, DeconstructorBlockEntity be) {
+        if (level.isClientSide()) return;
+        if (level.getGameTime() % 20 == 0) be.syncCrystalState(state);  // plates fitted before the crystal models existed
+        if (be.owner == null) return;
+        for (Entity candidate : level.getEntitiesOfClass(Entity.class, new AABB(pos), Entity::isAlive)) {
+            AspectList aspects;
+            if (candidate instanceof ItemEntity item) {
+                if (be.stability() < 6) continue;
+                aspects = AspectIndexAccess.of(item.getItem());
+            } else {
+                aspects = entityAspects(candidate);
+            }
+            if (aspects != null && !aspects.isEmpty()) {
+                be.workOn(level, pos, candidate, aspects);
                 return;
             }
-            aspects = AspectIndexAccess.of(item.getItem());
-        } else {
-            aspects = entityAspects(e);
         }
-        if (aspects == null || aspects.isEmpty()) {
-            be.tickTime = 0;
-            return;
-        }
+        be.tickTime = 0;
+    }
+
+    private void workOn(Level level, BlockPos pos, Entity e, AspectList aspects) {
         ServerLevel server = (ServerLevel) level;
         if (level.getGameTime() % 4 == 0) {
             server.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 2, 0.3, 0.2, 0.3, 0.05);
         }
-        be.tickTime += 1 + (e instanceof ItemEntity ? 0 : be.stability() / 2);
-        if (be.tickTime < 40) return;
-        be.tickTime = 0;
+        tickTime += 1 + (e instanceof ItemEntity ? 0 : stability() / 2);
+        if (tickTime < 40) return;
+        tickTime = 0;
         boolean teach;
         if (e instanceof ItemEntity item) {
-            item.getItem().shrink(1);
-            if (item.getItem().isEmpty()) item.discard();
+            ItemStack stack = item.getItem();
+            if (stack.getCount() == 1) item.discard();
+            else item.setItem(stack.copyWithCount(stack.getCount() - 1));
             // TB: the chance to learn rises with the item's primal content, 1 in 40 per point.
             teach = level.getRandom().nextInt(40) < aspects.totalAmount();
         } else {
@@ -115,7 +126,7 @@ public class DeconstructorBlockEntity extends BlockEntity {
             if (e instanceof ServerPlayer sp) WarpHelper.addWarp(sp, 1, WarpType.TEMPORARY);
             teach = true;
         }
-        if (teach) be.teach(server, aspects);
+        if (teach) teach(server, aspects);
     }
 
     private static AspectList entityAspects(Entity e) {

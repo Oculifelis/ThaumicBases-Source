@@ -54,6 +54,7 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
     private State state = State.IDLE;
     private int step = -1;
     private int workTime;
+    private @Nullable BlockEntityNode sampledNode;
     private final Map<Holder<IAspect>, Integer> lastAmounts = new HashMap<>();
 
     public NodeManipulatorBlockEntity(BlockPos pos, BlockState state) {
@@ -69,8 +70,28 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
         stop();
         setChanged();
         if (level != null) {
-            level.setBlock(worldPosition, getBlockState().setValue(NodeManipulatorBlock.HAS_FOCUS, !stack.isEmpty()), 3);
+            BlockState old = getBlockState();
+            level.setBlock(worldPosition, old.setValue(NodeManipulatorBlock.HAS_FOCUS, !stack.isEmpty()), 3);
+            level.sendBlockUpdated(worldPosition, old, getBlockState(), 3);  // the focus colour on the client
         }
+    }
+
+    /** The fitted focus's colour, or white with no focus or an unknown one; the client tints the focus with it. */
+    public int focusColor(net.minecraft.core.HolderLookup.Provider registries) {
+        ResourceLocation id = focus.get(TBComponents.NODE_FOCUS.get());
+        if (id == null) return 0xFFFFFF;
+        return registries.lookup(NodeFocus.REGISTRY_KEY).flatMap(r -> r.get(ResourceKey.create(NodeFocus.REGISTRY_KEY, id)))
+                .map(h -> h.value().color()).orElse(0xFFFFFF);
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
+    }
+
+    @Override
+    public @Nullable net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
     ItemStack takeFocus() {
@@ -81,6 +102,7 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
 
     private void stop() {
         enter(-1);
+        sampledNode = null;
         lastAmounts.clear();
     }
 
@@ -109,11 +131,23 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
         BlockEntityNode node = nodeBelow(level, pos);
         Optional<NodeFocus> entry = be.focusEntry(level);
         if (node == null || entry.isEmpty()) {
-            if (be.state != State.IDLE) be.stop();
+            if (be.state != State.IDLE || be.sampledNode != null) {
+                be.stop();
+                be.setChanged();
+            }
             return;
         }
         NodeFocus f = entry.get();
+        if (be.sampledNode != node) {
+            if (be.sampledNode != null) {
+                be.stop();
+                be.setChanged();
+            }
+            be.lastAmounts.clear();
+            be.sampledNode = node;
+        }
         if (f.refundChance() > 0) be.refund(level, node, f.refundChance());
+        else be.lastAmounts.clear();
         if (f.regenChance() > 0) be.regen(level, node, f.regenChance());
         if (level.getGameTime() % 20 != 0) return;
         int s = f.stepFor(node.getNodeType(), node.getNodeModifier());
@@ -121,7 +155,10 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
         // focus config, not manipulator state
         boolean passive = f.refundChance() > 0 || f.regenChance() > 0;
         if ((s >= 0 || passive) && level instanceof ServerLevel server) beam(server, pos, f.color());
-        if (s != be.step) be.enter(s);
+        if (s != be.step) {
+            be.enter(s);
+            be.setChanged();
+        }
         if (be.state != State.STEPPING) return;
         NodeFocus.Step st = f.steps().get(s);
         if (be.workTime >= st.ticks()) {
@@ -144,6 +181,7 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
         if (st.setModifier().filter(NodeFocus.DESTROY::equals).isPresent()) {
             level.removeBlock(pos.below(), false);
             stop();
+            setChanged();
             return;
         }
         st.setType().ifPresent(node::setNodeType);
@@ -158,10 +196,10 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
 
     /** Efficiency: drained aspects come back {@code chance} of the time. */
     private void refund(Level level, BlockEntityNode node, float chance) {
-        for (AspectInstance a : node.getAspects().entries()) {
-            Integer before = lastAmounts.get(a.aspect());
-            if (before != null && a.amount() < before && level.getRandom().nextFloat() < chance) {
-                node.fill(a.aspect(), before - a.amount());
+        for (var previous : lastAmounts.entrySet()) {
+            int drained = previous.getValue() - node.amountOf(previous.getKey());
+            if (drained > 0 && level.getRandom().nextFloat() < chance) {
+                node.fill(previous.getKey(), drained);
             }
         }
         lastAmounts.clear();
@@ -203,6 +241,7 @@ public class NodeManipulatorBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
         super.loadAdditional(in, registries);
         focus = ItemStack.parseOptional(registries, in.getCompound("focus"));
+        if (level != null && level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 8);  // redraw with the new tint
         boolean stepping = State.of(in.getString("state")) == State.STEPPING;
         enter(stepping ? (in.contains("step") ? in.getInt("step") : -1) : -1);
         if (state == State.STEPPING) workTime = in.getInt("work_time");

@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:void_plant_seed"
+    {
+      "id": "thaumaturgicbases:void_plant_seed",
+      "required": false
+    }
   ]
 }

@@ -1,21 +1,20 @@
 package com.thaumaturgicbases.menu;
 
+import com.thaumaturgicbases.TBDevices;
 import com.thaumaturgicbases.block.TBAnvilBlock;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The vanilla anvil with TB's rules (ContainerThaumicAnvil / ContainerVoidAnvil). Thaumic: "too expensive" only from
  * 60 levels instead of 40, and a third of the wear chance. Void: every operation costs 3 levels and never wears it.
- * The vanilla logic is reused by lowering the inputs' prior-work penalty while it runs, then adding it back.
  */
 public class TBAnvilMenu extends AnvilMenu {
-    private static final int VANILLA_CAP = 40;
     private static final int THAUMIC_CAP = 60;
     private static final int VOID_COST = 3;
     private static final float WEAR_CHANCE = 0.12F / 3;
@@ -32,38 +31,16 @@ public class TBAnvilMenu extends AnvilMenu {
     }
 
     @Override
-    public void createResult() {
-        ItemStack left = inputSlots.getItem(0);
-        ItemStack right = inputSlots.getItem(1);
-        int leftCost = left.getOrDefault(DataComponents.REPAIR_COST, 0);
-        int rightCost = right.getOrDefault(DataComponents.REPAIR_COST, 0);
-        // Void: no prior-work penalty at all. Thaumic: up to 20 levels of it hidden, so 40-59 passes the vanilla cap.
-        int hidden = anvil.isVoid ? leftCost + rightCost : Math.min(THAUMIC_CAP - VANILLA_CAP, leftCost + rightCost);
-        int fromLeft = Math.min(hidden, leftCost);
-        setRepairCost(left, leftCost - fromLeft);
-        setRepairCost(right, rightCost - (hidden - fromLeft));
-        try {
-            super.createResult();
-        } finally {
-            setRepairCost(left, leftCost);
-            setRepairCost(right, rightCost);
-        }
-        ItemStack result = resultSlots.getItem(0);
-        if (result.isEmpty()) return;
-        int prior = Math.max(leftCost, rightCost);
-        result.set(DataComponents.REPAIR_COST, right.isEmpty() ? prior : calculateIncreasedRepairCost(prior));
-        if (anvil.isVoid) {
-            setMaximumCost(VOID_COST);
-        } else {
-            setMaximumCost(getCost() + hidden);
-            if (getCost() >= THAUMIC_CAP && !player.hasInfiniteMaterials()) resultSlots.setItem(0, ItemStack.EMPTY);
-        }
+    public MenuType<?> getType() {
+        return (anvil.isVoid ? TBDevices.VOID_ANVIL_MENU : TBDevices.THAUMIC_ANVIL_MENU).get();
     }
 
-    private static void setRepairCost(ItemStack stack, int cost) {
-        if (stack.isEmpty()) return;
-        if (cost > 0) stack.set(DataComponents.REPAIR_COST, cost);
-        else stack.remove(DataComponents.REPAIR_COST);
+    public int levelLimit() {
+        return THAUMIC_CAP;
+    }
+
+    public long operationCost(long vanilla) {
+        return anvil.isVoid && vanilla > 0 ? VOID_COST : vanilla;
     }
 
     @Override

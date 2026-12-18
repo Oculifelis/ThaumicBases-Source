@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:node_focus"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:salis_mundus_block"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -45,7 +55,7 @@
   ],
   "instability": 1,
   "research": {
-    "entry": "thaumaturgicbases:node_focus_efficiency"
+    "entry": "thaumaturgicbases:node_foci"
   },
   "result": {
     "id": "thaumaturgicbases:node_focus",

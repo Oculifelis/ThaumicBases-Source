@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:sweed"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:sweed_seeds"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

@@ -1,0 +1,112 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.revolver_upgrades.title",
+  "parents": [
+    "thaumaturgicbases:revolver"
+  ],
+  "column": -17,
+  "row": -9,
+  "icons": [
+    "thaumaturgicbases:textures/research/revolver/accuracy.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.revolver_upgrades.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ],
+      "warp": 4
+    },
+    {
+      "text": "research.thaumaturgicbases.revolver_upgrades.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/revolver_accuracy_1",
+        "thaumaturgicbases:infusion/revolver_accuracy_2",
+        "thaumaturgicbases:infusion/revolver_accuracy_3",
+        "thaumaturgicbases:infusion/revolver_bane_of_arthropods_1",
+        "thaumaturgicbases:infusion/revolver_bane_of_arthropods_2",
+        "thaumaturgicbases:infusion/revolver_bane_of_arthropods_3",
+        "thaumaturgicbases:infusion/revolver_bane_of_arthropods_4",
+        "thaumaturgicbases:infusion/revolver_bane_of_arthropods_5",
+        "thaumaturgicbases:infusion/revolver_bane_of_eldritch_1",
+        "thaumaturgicbases:infusion/revolver_bane_of_eldritch_2",
+        "thaumaturgicbases:infusion/revolver_bane_of_eldritch_3",
+        "thaumaturgicbases:infusion/revolver_bane_of_eldritch_4",
+        "thaumaturgicbases:infusion/revolver_bane_of_eldritch_5",
+        "thaumaturgicbases:infusion/revolver_dueling_1",
+        "thaumaturgicbases:infusion/revolver_dueling_2",
+        "thaumaturgicbases:infusion/revolver_dueling_3",
+        "thaumaturgicbases:infusion/revolver_dueling_4",
+        "thaumaturgicbases:infusion/revolver_dueling_5",
+        "thaumaturgicbases:infusion/revolver_efficiency_1",
+        "thaumaturgicbases:infusion/revolver_efficiency_2",
+        "thaumaturgicbases:infusion/revolver_efficiency_3",
+        "thaumaturgicbases:infusion/revolver_efficiency_4",
+        "thaumaturgicbases:infusion/revolver_efficiency_5",
+        "thaumaturgicbases:infusion/revolver_heavy_1",
+        "thaumaturgicbases:infusion/revolver_heavy_2",
+        "thaumaturgicbases:infusion/revolver_heavy_3",
+        "thaumaturgicbases:infusion/revolver_heavy_4",
+        "thaumaturgicbases:infusion/revolver_heavy_5",
+        "thaumaturgicbases:infusion/revolver_knowledge_1",
+        "thaumaturgicbases:infusion/revolver_knowledge_2",
+        "thaumaturgicbases:infusion/revolver_knowledge_3",
+        "thaumaturgicbases:infusion/revolver_knowledge_4",
+        "thaumaturgicbases:infusion/revolver_knowledge_5",
+        "thaumaturgicbases:infusion/revolver_piercing_1",
+        "thaumaturgicbases:infusion/revolver_power_1",
+        "thaumaturgicbases:infusion/revolver_power_2",
+        "thaumaturgicbases:infusion/revolver_power_3",
+        "thaumaturgicbases:infusion/revolver_power_4",
+        "thaumaturgicbases:infusion/revolver_power_5",
+        "thaumaturgicbases:infusion/revolver_silver_1",
+        "thaumaturgicbases:infusion/revolver_silver_2",
+        "thaumaturgicbases:infusion/revolver_silver_3",
+        "thaumaturgicbases:infusion/revolver_silver_4",
+        "thaumaturgicbases:infusion/revolver_silver_5",
+        "thaumaturgicbases:infusion/revolver_speed_1",
+        "thaumaturgicbases:infusion/revolver_speed_2",
+        "thaumaturgicbases:infusion/revolver_speed_3",
+        "thaumaturgicbases:infusion/revolver_speed_4",
+        "thaumaturgicbases:infusion/revolver_speed_5",
+        "thaumaturgicbases:infusion/revolver_eldritch_1",
+        "thaumaturgicbases:infusion/revolver_eldritch_2",
+        "thaumaturgicbases:infusion/revolver_primal_1",
+        "thaumaturgicbases:infusion/revolver_tainted_1",
+        "thaumaturgicbases:infusion/revolver_tainted_2",
+        "thaumaturgicbases:infusion/revolver_tainted_3",
+        "thaumaturgicbases:infusion/revolver_void_1",
+        "thaumaturgicbases:infusion/revolver_void_2",
+        "thaumaturgicbases:infusion/revolver_void_3"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

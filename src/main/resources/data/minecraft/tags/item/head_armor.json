@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:thauminite_helmet"
+    {
+      "id": "thaumaturgicbases:thauminite_helmet",
+      "required": false
+    }
   ]
 }

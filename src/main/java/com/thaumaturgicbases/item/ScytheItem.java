@@ -8,12 +8,15 @@ import java.util.Set;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -55,7 +58,14 @@ public class ScytheItem extends SwordItem {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0);
         }
         level.playSound(null, next.blockPosition(), TTSounds.ZAP.get(), SoundSource.PLAYERS, 1.0F, 0.8F);
-        player.attack(next);
+        // Dealt directly: a nested Player.attack would read as a quick second click to scythe combat handlers.
+        ItemStack weapon = player.getMainHandItem();
+        DamageSource source = player.damageSources().playerAttack(player);
+        float amount = EnchantmentHelper.modifyDamage(level, weapon, next, source, (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE));
+        if (amount > 0 && next.hurt(source, amount)) {
+            EnchantmentHelper.doPostAttackEffectsWithItemSource(level, next, source, weapon);
+            player.setLastHurtMob(next);
+        }
         return next;
     }
 }

@@ -3,6 +3,14 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "flora"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:metalleat"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:metalleat_seeds"
     }
   ],
   "type": "thaumaturge:crucible",

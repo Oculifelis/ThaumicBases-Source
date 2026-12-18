@@ -3,6 +3,18 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "flora"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:briar"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:briar_seedbag"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:rosehip_syrup"
     }
   ],
   "type": "thaumaturge:arcane_workbench_shapeless",

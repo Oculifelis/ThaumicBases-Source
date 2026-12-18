@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ender_sapling"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

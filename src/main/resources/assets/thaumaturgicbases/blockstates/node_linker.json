@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "active=false": {
       "model": "thaumaturgicbases:block/node_linker"
+    },
+    "active=true": {
+      "model": "thaumaturgicbases:block/node_linker_active"
     }
   }
 }

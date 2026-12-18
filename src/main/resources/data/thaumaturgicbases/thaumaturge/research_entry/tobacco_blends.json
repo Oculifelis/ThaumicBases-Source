@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:greatwood_pipe"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:plax_seeds"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_fighting"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.tobacco_blends.title",
+  "parents": [
+    "thaumaturgicbases:tobacco"
+  ],
+  "column": 11,
+  "row": -9,
+  "icons": [
+    "thaumaturgicbases:tobacco_fighting"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.tobacco_blends.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "warp": 3
+    },
+    {
+      "text": "research.thaumaturgicbases.tobacco_blends.stage_1",
+      "recipes": [
+        "thaumaturgicbases:crucible/tobacco_fighting",
+        "thaumaturgicbases:arcane/tobacco_hunger_pumpkin",
+        "thaumaturgicbases:arcane/tobacco_hunger_melon",
+        "thaumaturgicbases:crucible/tobacco_knowledge",
+        "thaumaturgicbases:crucible/tobacco_mining",
+        "thaumaturgicbases:arcane/tobacco_sanity",
+        "thaumaturgicbases:crucible/tobacco_tainted",
+        "thaumaturgicbases:infusion/tobacco_eldritch",
+        "thaumaturgicbases:infusion/tobacco_wispy"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 4
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

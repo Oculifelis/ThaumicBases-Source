@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_arc"
+    }
+  ],
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_arc",
+    "damage": 12.0,
+    "speed": 3.0,
+    "delay": 10,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "rf": {
+        "capacity": 40000,
+        "max_input": 1000,
+        "arc": {
+          "rf": 200,
+          "count": 1,
+          "range": 6.0,
+          "damage": 0.6
+        }
+      }
+    }
+  },
+  "musket": {
+    "damage": 20.0,
+    "speed": 4.5,
+    "delay": 30,
+    "shots": 1,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "rf": {
+        "capacity": 40000,
+        "max_input": 1000,
+        "arc": {
+          "rf": 200,
+          "count": 1,
+          "range": 6.0,
+          "damage": 0.6
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,20 @@
 {
   "values": [
-    "thaumaturgicbases:peaceful_log",
-    "thaumaturgicbases:peaceful_wood",
-    "thaumaturgicbases:stripped_peaceful_log",
-    "thaumaturgicbases:stripped_peaceful_wood"
+    {
+      "id": "thaumaturgicbases:peaceful_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:peaceful_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_peaceful_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_peaceful_wood",
+      "required": false
+    }
   ]
 }

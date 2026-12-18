@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_slab_order"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

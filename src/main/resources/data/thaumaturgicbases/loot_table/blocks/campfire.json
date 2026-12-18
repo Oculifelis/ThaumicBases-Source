@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:campfire"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

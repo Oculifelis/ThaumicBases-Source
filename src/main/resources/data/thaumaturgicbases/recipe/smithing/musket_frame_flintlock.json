@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:musket"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_flintlock"
+    }
+  ],
   "type": "minecraft:smithing_transform",
   "template": {
     "item": "thaumaturgicbases:revolver_frame_flintlock"

@@ -1,6 +1,12 @@
 {
   "values": [
-    "thaumaturgicbases:thauminite_shears",
-    "thaumaturgicbases:void_shears"
+    {
+      "id": "thaumaturgicbases:thauminite_shears",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:void_shears",
+      "required": false
+    }
   ]
 }

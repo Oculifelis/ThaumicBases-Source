@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:advanced_alchemical_furnace"
+    }
+  ],
   "category": "thaumaturgicbases:thaumaturgicbases",
   "name": "research.thaumaturgicbases.advanced_alchemical_furnace.title",
   "parents": [

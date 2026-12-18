@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:nether_planks"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

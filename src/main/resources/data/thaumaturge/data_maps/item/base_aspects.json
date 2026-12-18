@@ -1,240 +1,397 @@
 {
   "replace": false,
   "values": {
-    "thaumaturgicbases:knose_fragment": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:cognitio",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:sensus",
-        "amount": 2
-      }
-    ],
-    "thaumaturgicbases:aurelia_petal": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:auram",
-        "amount": 2
-      }
-    ],
-    "thaumaturgicbases:briar_seedbag": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 2
-      }
-    ],
-    "thaumaturgicbases:tobacco_leaves": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:sensus",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:perditio",
-        "amount": 1
-      }
-    ],
-    "thaumaturgicbases:bloody_cloth": [
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:mortuus",
-        "amount": 2
-      }
-    ],
-    "thaumaturgicbases:herobrines_scythe": [
-      {
-        "aspect": "thaumaturge:mortuus",
-        "amount": 16
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 16
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 8
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 8
-      }
-    ],
-    "thaumaturgicbases:musket": [
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 28
-      },
-      {
-        "aspect": "thaumaturge:machina",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 16
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 12
-      }
-    ],
-    "thaumaturgicbases:revolver_frame_executioner": [
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 16
-      },
-      {
-        "aspect": "thaumaturge:mortuus",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:machina",
-        "amount": 4
-      }
-    ],
-    "thaumaturgicbases:revolver_frame_watcher": [
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 16
-      },
-      {
-        "aspect": "thaumaturge:sensus",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:machina",
-        "amount": 4
-      }
-    ],
-    "thaumaturgicbases:revolver_frame_bloodletter": [
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 16
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:machina",
-        "amount": 4
-      }
-    ],
-    "thaumaturgicbases:crimson_lancet": [
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 16
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:mortuus",
-        "amount": 8
-      }
-    ],
-    "thaumaturgicbases:golden_oak_leaves": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 1
-      }
-    ],
-    "thaumaturgicbases:ender_log": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 1
-      }
-    ],
-    "thaumaturgicbases:stripped_ender_log": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 1
-      }
-    ],
-    "thaumaturgicbases:ender_leaves": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 1
-      }
-    ],
+    "thaumaturgicbases:knose_fragment": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:knose_fragment"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 2
+        }
+      ]
+    },
+    "thaumaturgicbases:aurelia_petal": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:aurelia_petal"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:auram",
+          "amount": 2
+        }
+      ]
+    },
+    "thaumaturgicbases:briar_seedbag": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:briar_seedbag"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 2
+        }
+      ]
+    },
+    "thaumaturgicbases:tobacco_leaves": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:tobacco_leaves"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:bloody_cloth": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:bloody_cloth"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 2
+        }
+      ]
+    },
+    "thaumaturgicbases:cracked_quicksilver_brick": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:cracked_quicksilver_brick"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:herobrines_scythe": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:herobrines_scythe"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 8
+        }
+      ]
+    },
+    "thaumaturgicbases:musket": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:musket"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 28
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 12
+        }
+      ]
+    },
+    "thaumaturgicbases:revolver_frame_executioner": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:revolver_frame_executioner"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 4
+        }
+      ]
+    },
+    "thaumaturgicbases:revolver_frame_watcher": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:revolver_frame_watcher"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 4
+        }
+      ]
+    },
+    "thaumaturgicbases:revolver_frame_bloodletter": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:revolver_frame_bloodletter"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 4
+        }
+      ]
+    },
+    "thaumaturgicbases:crimson_lancet": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:crimson_lancet"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 8
+        }
+      ]
+    },
+    "thaumaturgicbases:golden_oak_leaves": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:golden_oak_leaves"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:ender_log": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:ender_log"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:stripped_ender_log": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:stripped_ender_log"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:ender_leaves": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:ender_leaves"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 1
+        }
+      ]
+    },
     "thaumaturgicbases:nether_log": {
       "neoforge:conditions": [
         {
           "type": "neoforge:not",
           "value": {
             "type": "neoforge:mod_loaded",
+            "modid": "forsakenmagic"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
             "modid": "forbidden"
           }
+        },
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:nether_log"
         }
       ],
       "value": [
@@ -254,8 +411,19 @@
           "type": "neoforge:not",
           "value": {
             "type": "neoforge:mod_loaded",
+            "modid": "forsakenmagic"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
             "modid": "forbidden"
           }
+        },
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:stripped_nether_log"
         }
       ],
       "value": [
@@ -266,6 +434,49 @@
         {
           "aspect": "thaumaturge:ignis",
           "amount": 2
+        }
+      ]
+    },
+    "#thaumaturgicbases:aspects/nether_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "forsakenmagic"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "forsakenmagic:infernus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        }
+      ]
+    },
+    "#thaumaturgicbases:aspects/legacy_nether_logs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "forbidden"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
+            "modid": "forsakenmagic"
+          }
+        }
+      ],
+      "value": [
+        {
+          "aspect": "forbidden:infernus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
         }
       ]
     },
@@ -275,8 +486,19 @@
           "type": "neoforge:not",
           "value": {
             "type": "neoforge:mod_loaded",
+            "modid": "forsakenmagic"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
             "modid": "forbidden"
           }
+        },
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:nether_leaves"
         }
       ],
       "value": [
@@ -290,29 +512,36 @@
         }
       ]
     },
-    "#thaumaturgicbases:aspects/nether_logs": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "forbidden"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "forbidden:infernus",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 4
-        }
-      ]
-    },
     "#thaumaturgicbases:aspects/nether_leaves": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
+          "modid": "forsakenmagic"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "forsakenmagic:infernus",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 1
+        }
+      ]
+    },
+    "#thaumaturgicbases:aspects/legacy_nether_leaves": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
           "modid": "forbidden"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
+            "modid": "forsakenmagic"
+          }
         }
       ],
       "value": [
@@ -326,43 +555,67 @@
         }
       ]
     },
-    "thaumaturgicbases:peaceful_log": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 1
-      }
-    ],
-    "thaumaturgicbases:stripped_peaceful_log": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 1
-      }
-    ],
-    "thaumaturgicbases:peaceful_leaves": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 1
-      }
-    ]
+    "thaumaturgicbases:peaceful_log": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:peaceful_log"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:stripped_peaceful_log": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:stripped_peaceful_log"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 1
+        }
+      ]
+    },
+    "thaumaturgicbases:peaceful_leaves": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:peaceful_leaves"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 1
+        }
+      ]
+    }
   }
 }

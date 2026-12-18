@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumaturgicbases:thauminite_spear",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:void_metal_spear",
+      "required": false
+    }
+  ]
+}

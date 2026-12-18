@@ -1,14 +1,44 @@
 {
   "values": [
-    "thaumaturgicbases:glieonia_seed",
-    "thaumaturgicbases:knose_seed",
-    "thaumaturgicbases:lazullia_seeds",
-    "thaumaturgicbases:lucrite_seeds",
-    "thaumaturgicbases:metalleat_seeds",
-    "thaumaturgicbases:plax_seeds",
-    "thaumaturgicbases:redlon_seeds",
-    "thaumaturgicbases:sweed_seeds",
-    "thaumaturgicbases:tobacco_seeds",
-    "thaumaturgicbases:void_plant_seed"
+    {
+      "id": "thaumaturgicbases:glieonia_seed",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:knose_seed",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:lazullia_seeds",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:lucrite_seeds",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:metalleat_seeds",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:plax_seeds",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:redlon_seeds",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:sweed_seeds",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:tobacco_seeds",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:void_plant_seed",
+      "required": false
+    }
   ]
 }

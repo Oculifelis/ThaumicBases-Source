@@ -1,8 +1,20 @@
 {
   "values": [
-    "thaumaturgicbases:ender_planks",
-    "thaumaturgicbases:golden_oak_planks",
-    "thaumaturgicbases:peaceful_planks",
-    "thaumaturgicbases:nether_planks"
+    {
+      "id": "thaumaturgicbases:ender_planks",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:golden_oak_planks",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:peaceful_planks",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:nether_planks",
+      "required": false
+    }
   ]
 }

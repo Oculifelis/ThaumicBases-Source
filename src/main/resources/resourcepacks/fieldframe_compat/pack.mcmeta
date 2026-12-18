@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "Thaumic Bases revolver frames for Fieldframe Arcana",
+    "pack_format": 34,
+    "supported_formats": [
+      34,
+      48
+    ]
+  }
+}

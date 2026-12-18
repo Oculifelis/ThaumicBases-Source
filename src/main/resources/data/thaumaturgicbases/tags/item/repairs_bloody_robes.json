@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:bloody_cloth"
+    {
+      "id": "thaumaturgicbases:bloody_cloth",
+      "required": false
+    }
   ]
 }

@@ -3,6 +3,10 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "bloody_mess"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:bloody_cloth"
     }
   ],
   "type": "thaumaturge:crucible",
@@ -16,7 +20,7 @@
     "item": "thaumaturgicbases:bloody_cloth"
   },
   "research": {
-    "entry": "thaumaturgicbases:iron_spike"
+    "entry": "thaumaturgicbases:spikes"
   },
   "result": {
     "id": "thaumaturge:fabric"

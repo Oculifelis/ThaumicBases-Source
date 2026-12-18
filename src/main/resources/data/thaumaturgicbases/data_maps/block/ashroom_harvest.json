@@ -1,16 +1,24 @@
 {
   "values": {
     "thaumaturgicbases:ashroom": {
-      "aspects": [
-        "thaumaturge:aer",
-        "thaumaturge:terra",
-        "thaumaturge:ignis",
-        "thaumaturge:aqua",
-        "thaumaturge:ordo",
-        "thaumaturge:perditio"
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:ashroom"
+        }
       ],
-      "minimum": 8,
-      "extra": 11.76742
+      "value": {
+        "aspects": [
+          "thaumaturge:aer",
+          "thaumaturge:terra",
+          "thaumaturge:ignis",
+          "thaumaturge:aqua",
+          "thaumaturge:ordo",
+          "thaumaturge:perditio"
+        ],
+        "minimum": 8,
+        "extra": 11.76742
+      }
     }
   }
 }

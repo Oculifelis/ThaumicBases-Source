@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_block_fire"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_slab_fire"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {

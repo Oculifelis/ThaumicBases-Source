@@ -27,6 +27,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
  * <li>Research and research points saved under the old namespace move to the new ids when a player logs in.</li>
  * </ul>
  * Datapack registry entries (enchantments, spell parts, worldgen) were renamed outright; they have no aliases.
+ * Researches that 0.9.0 joined into one entry (data/thaumaturgicbases/research_merges.json) move to that entry the same way.
  */
 public final class LegacyIds {
     private LegacyIds() {}
@@ -86,7 +87,29 @@ public final class LegacyIds {
     }
 
     private static ResourceLocation renamed(ResourceLocation old) {
-        return old.getNamespace().equals(ThaumaturgicBases.LEGACY_MODID) ? ThaumaturgicBases.id(old.getPath().replace(ThaumaturgicBases.LEGACY_MODID, ThaumaturgicBases.MODID)) : null;
+        ResourceLocation now = old.getNamespace().equals(ThaumaturgicBases.LEGACY_MODID)
+                ? ThaumaturgicBases.id(old.getPath().replace(ThaumaturgicBases.LEGACY_MODID, ThaumaturgicBases.MODID)) : old;
+        String merged = now.getNamespace().equals(ThaumaturgicBases.MODID) ? MERGED.get(now.getPath()) : null;
+        if (merged != null) {
+            return ThaumaturgicBases.id(merged);
+        }
+        return now == old ? null : now;
+    }
+
+    /** Old research path to the joined entry's path, written by tools/gen_data.py. */
+    private static final java.util.Map<String, String> MERGED = loadMerged();
+
+    private static java.util.Map<String, String> loadMerged() {
+        java.util.Map<String, String> map = new java.util.HashMap<>();
+        try (var in = LegacyIds.class.getResourceAsStream("/data/" + ThaumaturgicBases.MODID + "/research_merges.json")) {
+            if (in != null) {
+                var json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+                json.getAsJsonObject().entrySet().forEach(e -> map.put(e.getKey(), e.getValue().getAsString()));
+            }
+        } catch (Exception ex) {
+            ThaumaturgicBases.LOG.error("Could not read the joined research list", ex);
+        }
+        return map;
     }
 
     private static void migrateKnowledge(PlayerEvent.PlayerLoggedInEvent event) {
@@ -100,7 +123,7 @@ public final class LegacyIds {
         int moved = migrate(knowledge, com.leclowndu93150.thaumaturge.content.research.ResearchManager.of(player));
         if (moved > 0) {
             knowledge.sync(player);
-            ThaumaturgicBases.LOG.info("Moved {} research records of {} from the old thaumicbases ids", moved,
+            ThaumaturgicBases.LOG.info("Moved {} research records of {} to their current ids", moved,
                     player.getGameProfile().getName());
         }
     }

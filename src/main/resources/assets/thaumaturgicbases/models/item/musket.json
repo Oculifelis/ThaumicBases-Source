@@ -36,6 +36,24 @@
         "thaumaturgicbases:frame": 6
       },
       "model": "thaumaturgicbases:item/musket/bloodletter"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 7
+      },
+      "model": "thaumaturgicbases:item/musket/alchemium"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 8
+      },
+      "model": "thaumaturgicbases:item/musket/bismuth"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 9
+      },
+      "model": "thaumaturgicbases:item/musket/mirror"
     }
   ]
 }

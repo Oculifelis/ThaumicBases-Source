@@ -2,8 +2,8 @@
   "required": true,
   "package": "com.thaumaturgicbases.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["SmithingMenuMixin"],
-  "client": ["PlayerItemInHandLayerMixin", "PlayerModelMixin"],
+  "mixins": ["SmithingMenuMixin", "AnvilCostMixin"],
+  "client": ["AnvilScreenMixin", "PlayerItemInHandLayerMixin", "PlayerModelMixin", "HumanoidArmorLayerMixin"],
   "injectors": {
     "defaultRequire": 1
   }

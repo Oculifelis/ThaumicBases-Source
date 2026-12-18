@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ender_log"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

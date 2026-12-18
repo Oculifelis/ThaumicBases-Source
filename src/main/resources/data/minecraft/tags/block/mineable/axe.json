@@ -1,24 +1,84 @@
 {
   "values": [
-    "thaumaturgicbases:iron_greatwood",
-    "thaumaturgicbases:ender_planks",
-    "thaumaturgicbases:peaceful_log",
-    "thaumaturgicbases:peaceful_wood",
-    "thaumaturgicbases:stripped_peaceful_log",
-    "thaumaturgicbases:stripped_peaceful_wood",
-    "thaumaturgicbases:nether_log",
-    "thaumaturgicbases:nether_wood",
-    "thaumaturgicbases:stripped_nether_log",
-    "thaumaturgicbases:stripped_nether_wood",
-    "thaumaturgicbases:ender_log",
-    "thaumaturgicbases:ender_wood",
-    "thaumaturgicbases:stripped_ender_log",
-    "thaumaturgicbases:stripped_ender_wood",
-    "thaumaturgicbases:relocator",
-    "thaumaturgicbases:inverse_relocator",
-    "thaumaturgicbases:campfire",
-    "thaumaturgicbases:golden_oak_planks",
-    "thaumaturgicbases:nether_planks",
-    "thaumaturgicbases:peaceful_planks"
+    {
+      "id": "thaumaturgicbases:iron_greatwood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:ender_planks",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:peaceful_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:peaceful_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_peaceful_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_peaceful_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:nether_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:nether_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_nether_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_nether_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:ender_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:ender_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_ender_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:stripped_ender_wood",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:relocator",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:inverse_relocator",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:campfire",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:golden_oak_planks",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:nether_planks",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:peaceful_planks",
+      "required": false
+    }
   ]
 }

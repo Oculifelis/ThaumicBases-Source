@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thaumic_anvil"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

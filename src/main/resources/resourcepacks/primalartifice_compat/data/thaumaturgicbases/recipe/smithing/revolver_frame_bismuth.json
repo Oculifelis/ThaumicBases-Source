@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_bismuth"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "thaumaturgicbases:revolver_frame_bismuth"
+  },
+  "base": {
+    "type": "neoforge:difference",
+    "base": {
+      "item": "thaumaturgicbases:revolver"
+    },
+    "subtracted": {
+      "type": "neoforge:components",
+      "items": [
+        "thaumaturgicbases:revolver"
+      ],
+      "components": {
+        "thaumaturgicbases:revolver_frame": {
+          "upgrade": "thaumaturgicbases:bismuth",
+          "level": 1
+        }
+      }
+    }
+  },
+  "addition": {
+    "item": "thaumaturge:salis_mundus"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver",
+    "components": {
+      "thaumaturgicbases:revolver_frame": {
+        "upgrade": "thaumaturgicbases:bismuth",
+        "level": 1
+      }
+    }
+  }
+}

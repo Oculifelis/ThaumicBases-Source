@@ -3,6 +3,10 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "flora"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ender_sapling"
     }
   ],
   "type": "thaumaturge:infusion",
@@ -88,7 +92,7 @@
   ],
   "instability": 7,
   "research": {
-    "entry": "thaumaturgicbases:ender_sapling"
+    "entry": "thaumaturgicbases:strange_saplings"
   },
   "result": {
     "id": "thaumaturgicbases:ender_sapling"

@@ -7,11 +7,14 @@ import com.thaumaturgicbases.ThaumaturgicBases;
 import com.thaumaturgicbases.client.ukulele.UkuleleClient;
 import com.thaumaturgicbases.node.TBNodes;
 import com.thaumaturgicbases.revolver.TBRevolver;
+import com.thaumaturgicbases.TBDevices;
+import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import java.util.List;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.LodestoneTracker;
@@ -32,21 +35,36 @@ public final class TBClient {
             "purity", "sinister", "speed", "stability", "taint");
 
     /** The frames, in the order of the overrides to_1211.py writes into models/item/revolver.json and musket.json, as above. */
-    private static final List<String> FRAME_MODELS = List.of("flintlock", "blunderbuss", "vis", "executioner", "watcher", "bloodletter");
+    private static final List<String> FRAME_MODELS = List.of("flintlock", "blunderbuss", "vis", "executioner", "watcher", "bloodletter",
+            "alchemium", "bismuth", "mirror", "ichorium");
 
     private TBClient() {
     }
 
     public static void init(IEventBus modBus) {
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
-            e.registerEntityRenderer(TBRevolver.BULLET.get(), NoopRenderer::new);
+            if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.REVOLVER)) e.registerEntityRenderer(TBRevolver.BULLET.get(), NoopRenderer::new);
         });
-        modBus.addListener(RegisterMenuScreensEvent.class, e -> e.register(TBRevolver.AMMO_JAR_MENU.get(), AmmoJarScreen::new));
+        modBus.addListener(RegisterMenuScreensEvent.class, e -> {
+            if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.REVOLVER)) e.register(TBRevolver.AMMO_JAR_MENU.get(), AmmoJarScreen::new);
+            if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.ANVILS)) {
+                e.register(TBDevices.THAUMIC_ANVIL_MENU.get(), AnvilScreen::new);
+                e.register(TBDevices.VOID_ANVIL_MENU.get(), AnvilScreen::new);
+            }
+        });
         modBus.addListener(RegisterParticleProvidersEvent.class, BloodParticle::providers);
-        modBus.addListener(RevolverHold::extensions);
-        NeoForge.EVENT_BUS.addListener(RevolverHold::tick);
-        NeoForge.EVENT_BUS.addListener(RevolverHold::render);
-        NeoForge.EVENT_BUS.addListener(LancetBlood::tick);
+        modBus.addListener(ConnectedLampModel::register);
+        modBus.addListener(MachineRenderers::renderers);
+        modBus.addListener(MachineRenderers::tints);
+        if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.REVOLVER)) {
+            modBus.addListener(RevolverHold::extensions);
+            modBus.addListener(GunCooldownOverlay::register);
+            GunButtonsClient.init(modBus);
+            NeoForge.EVENT_BUS.addListener(RevolverHold::tick);
+            NeoForge.EVENT_BUS.addListener(RevolverHold::render);
+        }
+        modBus.addListener(GeoArmor::extensions);
+        if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.TOOLS)) NeoForge.EVENT_BUS.addListener(LancetBlood::tick);
         UkuleleClient.init(modBus);
         modBus.addListener(FMLClientSetupEvent.class, e -> e.enqueueWork(TBClient::itemProperties));
         modBus.addListener(RegisterParticleProvidersEvent.class,
@@ -61,12 +79,13 @@ public final class TBClient {
                     return tracker == null ? null : tracker.target().orElse(null);
                 }));
         // 26.1.2 select on the thaumaturgicbases:node_focus component.
-        ItemProperties.register(TBNodes.NODE_FOCUS.get(), ThaumaturgicBases.id("node_focus"), (stack, level, entity, seed) -> {
+        if (com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.NODE_TOOLS)) ItemProperties.register(TBNodes.NODE_FOCUS.get(), ThaumaturgicBases.id("node_focus"), (stack, level, entity, seed) -> {
             ResourceLocation id = stack.get(TBComponents.NODE_FOCUS.get());
             if (id == null || !id.getNamespace().equals(ThaumaturgicBases.MODID)) return 0.0F;
             return NODE_FOCUS_MODELS.indexOf(id.getPath()) + 1;
         });
         // 26.1.2 select on the frame's component.
+        if (!com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.REVOLVER)) return;
         for (Item gun : List.of(TBRevolver.REVOLVER.get(), TBRevolver.MUSKET.get())) {
             ItemProperties.register(gun, ThaumaturgicBases.id("frame"), (stack, level, entity, seed) -> {
                 TBRevolver.Level frame = stack.get(TBRevolver.SLOT_COMPONENTS.get(TBRevolver.FRAME_SLOT).get());
@@ -76,5 +95,9 @@ public final class TBClient {
                 return FRAME_MODELS.indexOf(id.getPath()) + 1;
             });
         }
+        // 26.1.2 select on the awakened revolver's mode (only there with Thaumic Tinkerer). Property value = mode + 1.
+        BuiltInRegistries.ITEM.getOptional(ThaumaturgicBases.id("awakened_ichorium_revolver")).ifPresent(gun ->
+                ItemProperties.register(gun, ThaumaturgicBases.id("awakened_mode"),
+                        (stack, level, entity, seed) -> stack.getOrDefault(TBRevolver.AWAKENED_MODE.get(), 0) + 1));
     }
 }

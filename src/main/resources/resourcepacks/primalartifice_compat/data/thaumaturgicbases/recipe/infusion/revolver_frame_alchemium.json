@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_alchemium"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:metal_thaumium"
+  },
+  "components": [
+    {
+      "item": "primalartifice:alkimium_plate"
+    },
+    {
+      "item": "primalartifice:alkimium_ingot"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "primalartifice:alkimium_plate"
+    },
+    {
+      "item": "primalartifice:alkimium_ingot"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgicbases:revolver_frames_primal"
+  },
+  "result": {
+    "id": "thaumaturgicbases:revolver_frame_alchemium"
+  }
+}

@@ -1,6 +1,12 @@
 {
   "values": [
-    "thaumaturgicbases:ashroom",
-    "thaumaturgicbases:void_plant"
+    {
+      "id": "thaumaturgicbases:ashroom",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:void_plant",
+      "required": false
+    }
   ]
 }

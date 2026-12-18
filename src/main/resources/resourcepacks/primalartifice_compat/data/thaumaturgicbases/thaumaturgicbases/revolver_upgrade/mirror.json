@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_mirror"
+    }
+  ],
+  "slot": "frame",
+  "frame": {
+    "item": "thaumaturgicbases:revolver_frame_mirror",
+    "damage": 12.0,
+    "speed": 3.3,
+    "delay": 10,
+    "shots": 2,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "bounce": {
+        "range": 8.0,
+        "count": 1
+      }
+    }
+  },
+  "musket": {
+    "damage": 19.0,
+    "speed": 4.5,
+    "delay": 30,
+    "shots": 1,
+    "life": 200,
+    "burn": 0.0,
+    "special": {
+      "bounce": {
+        "range": 8.0,
+        "count": 1
+      }
+    }
+  }
+}

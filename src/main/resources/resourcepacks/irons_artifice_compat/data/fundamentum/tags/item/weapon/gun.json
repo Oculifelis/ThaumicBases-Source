@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "thaumaturgicbases:revolver",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:musket",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:awakened_ichorium_revolver",
+      "required": false
+    }
+  ]
+}

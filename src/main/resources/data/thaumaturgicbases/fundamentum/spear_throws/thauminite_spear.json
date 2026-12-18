@@ -1,0 +1,7 @@
+{
+  "item": "thaumaturgicbases:thauminite_spear",
+  "damage": 9,
+  "velocity": 2.5,
+  "charge_ticks": 10,
+  "sneak": false
+}

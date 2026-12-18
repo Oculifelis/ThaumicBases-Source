@@ -140,7 +140,7 @@ public class TBPlantBlock extends CropBlock {
         BlockPos side = pos.relative(Direction.Plane.HORIZONTAL.getRandomDirection(random));
         for (int dy = 1; dy >= -1; dy--) {
             BlockPos target = side.above(dy);
-            if (level.isEmptyBlock(target) && mayPlaceOn(level.getBlockState(target.below()), level, target.below())) {
+            if (level.isEmptyBlock(target) && defaultBlockState().canSurvive(level, target)) {
                 level.setBlockAndUpdate(target, defaultBlockState());
                 return;
             }

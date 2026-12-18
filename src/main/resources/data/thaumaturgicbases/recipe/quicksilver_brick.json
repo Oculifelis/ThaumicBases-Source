@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:quicksilver_brick"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {

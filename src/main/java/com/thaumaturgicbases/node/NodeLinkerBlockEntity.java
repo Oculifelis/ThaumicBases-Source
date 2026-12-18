@@ -38,11 +38,15 @@ import org.jetbrains.annotations.Nullable;
  * transmitter emptied for good vanishes. Each move risks the link's instability: TB's events (flux gas, flux goo,
  * an arcing zap, a wisp, harm to the transmitter's base aspects, an exploding transmitter) are all kept with TB's odds.
  * A block in {@code thaumaturgicbases:node_linker_stabilizers} on top of the receiver stops the two worst ones.
+ * Both ends of a working link light their core: the receiver while it holds the link, the transmitter while a receiver
+ * keeps linking to it.
  */
 public class NodeLinkerBlockEntity extends BlockEntity {
     public static final TagKey<Block> STABILIZERS = TagKey.create(Registries.BLOCK, ThaumaturgicBases.id("node_linker_stabilizers"));
     private @Nullable BlockPos link;
     private int instability;
+    /** Game time a receiver last found this linker as its transmitter; not saved, the receiver renews it every tick. */
+    private long linkedAt = -100;
 
     public NodeLinkerBlockEntity(BlockPos pos, BlockState state) {
         super(TBNodes.NODE_LINKER_BE.get(), pos, state);
@@ -56,7 +60,19 @@ public class NodeLinkerBlockEntity extends BlockEntity {
         link = pos;
         instability = 0;
         setChanged();
-        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        if (level != null) {
+            BlockState state = getBlockState();
+            if (state.hasProperty(NodeLinkerBlock.ACTIVE) && state.getValue(NodeLinkerBlock.ACTIVE) != lit(level)) {
+                level.setBlock(worldPosition, state.setValue(NodeLinkerBlock.ACTIVE, lit(level)), 3);
+            } else {
+                level.sendBlockUpdated(worldPosition, state, state, 3);
+            }
+        }
+    }
+
+    /** Lit while it holds a link (receiver) or a receiver linked to it within the last two ticks (transmitter). */
+    private boolean lit(Level level) {
+        return link != null || level.getGameTime() - linkedAt <= 2;
     }
 
     private static @Nullable BlockEntityNode node(Level level, BlockPos linker) {
@@ -65,17 +81,25 @@ public class NodeLinkerBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, NodeLinkerBlockEntity be) {
+        if (state.getValue(NodeLinkerBlock.ACTIVE) != be.lit(level)) {  // also links made before the lit core existed
+            level.setBlock(pos, state.setValue(NodeLinkerBlock.ACTIVE, be.lit(level)), 3);
+        }
         if (be.link == null || !(level instanceof ServerLevel server)) {
             return;
         }
+        if (!level.hasChunkAt(be.link)) return;
         if (!(level.getBlockEntity(be.link) instanceof NodeLinkerBlockEntity other) || other.link != null) {
             be.setLink(null);
             return;
         }
+        other.linkedAt = level.getGameTime();
         BlockEntityNode receiver = node(level, pos);
         BlockEntityNode transmitter = node(level, be.link);
         if (receiver == null || transmitter == null) {
-            be.instability = 0;
+            if (be.instability != 0) {
+                be.instability = 0;
+                be.setChanged();
+            }
             return;
         }
         if (level.getGameTime() % 10 != 0) return;
@@ -101,7 +125,7 @@ public class NodeLinkerBlockEntity extends BlockEntity {
             }
         } else {
             int have = receiver.amountOf(a);
-            if (have > 0 && have <= receiver.getAspectsBase().amountOf(a)) {
+            if (have < receiver.getAspectsBase().amountOf(a)) {
                 if (be.instabilityCheck(server)) receiver.fill(a, 1);
             } else if (rand.nextDouble() <= 0.33) {
                 be.instability++;
@@ -212,9 +236,9 @@ public class NodeLinkerBlockEntity extends BlockEntity {
     }
 
     private void beam(ServerLevel level, BlockPos to, BlockPos from) {
-        Vec3 a = Vec3.atCenterOf(from).add(0, 0.325, 0);
-        Vec3 b = Vec3.atCenterOf(to).add(0, 0.325, 0);
-        int n = Math.max(2, (int) (a.distanceTo(b) * 2));
+        Vec3 a = Vec3.atCenterOf(from).add(0, 0.25, 0);  // the lamp core, 12 px up
+        Vec3 b = Vec3.atCenterOf(to).add(0, 0.25, 0);
+        int n = Math.clamp((int) (a.distanceTo(b) * 2), 2, 64);
         for (int i = 0; i <= n; i++) {
             Vec3 p = a.lerp(b, i / (double) n);
             level.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0.0, 0.0, 0.0, 0.0);

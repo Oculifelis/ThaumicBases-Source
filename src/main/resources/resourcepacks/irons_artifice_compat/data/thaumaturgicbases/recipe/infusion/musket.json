@@ -1,0 +1,94 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_artifice"
+    },
+    {
+      "type": "thaumaturgicbases:feature",
+      "feature": "revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:musket"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 32
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:metal_thaumium"
+  },
+  "components": [
+    {
+      "item": "minecraft:crossbow"
+    },
+    [
+      {
+        "item": "minecraft:gunpowder"
+      },
+      {
+        "item": "irons_artifice:blackpowder"
+      }
+    ],
+    {
+      "item": "thaumaturge:log_greatwood"
+    },
+    {
+      "item": "minecraft:iron_block"
+    },
+    [
+      {
+        "item": "minecraft:gunpowder"
+      },
+      {
+        "item": "irons_artifice:blackpowder"
+      }
+    ],
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "item": "thaumaturge:log_greatwood"
+    },
+    [
+      {
+        "item": "minecraft:flint_and_steel"
+      },
+      {
+        "item": "irons_artifice:simple_mechanical_components"
+      }
+    ]
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturgicbases:musket"
+  },
+  "result": {
+    "id": "thaumaturgicbases:musket"
+  }
+}

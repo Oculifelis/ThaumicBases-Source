@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:thauminite_pickaxe"
+    {
+      "id": "thaumaturgicbases:thauminite_pickaxe",
+      "required": false
+    }
   ]
 }

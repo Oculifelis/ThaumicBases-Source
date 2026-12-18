@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "thaumaturgicbases:item/greatwood_pipe"
-  }
+  "parent": "thaumaturgicbases:item/greatwood_pipe_model"
 }

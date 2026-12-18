@@ -22,6 +22,7 @@ public class AmmoJarMenu extends AbstractContainerMenu {
 
     private final Inventory inventory;
     private final int revolverSlot;
+    private final ItemStack openedStack;
     private final SimpleContainer jars = new SimpleContainer(TBRevolver.JAR_SLOTS) {
         @Override
         public void setChanged() {
@@ -36,6 +37,7 @@ public class AmmoJarMenu extends AbstractContainerMenu {
         super(TBRevolver.AMMO_JAR_MENU.get(), id);
         this.inventory = inventory;
         this.revolverSlot = revolverSlot;
+        this.openedStack = inventory.getItem(revolverSlot);
         Player player = inventory.player;
         HolderLookup.Provider registries = player.registryAccess();
         if (!player.level().isClientSide()) {
@@ -47,7 +49,7 @@ public class AmmoJarMenu extends AbstractContainerMenu {
             addSlot(new Slot(jars, i, FIRST_X + i * SPACING, JAR_Y) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return stack.is(TBRevolver.JARS) && RevolverItem.aversio(stack, registries) > 0;
+                    return stack.is(TBRevolver.JARS) && RevolverItem.usableJar(stack, RevolverItem.alchemy(revolver(), registries), registries);
                 }
 
                 @Override
@@ -83,7 +85,8 @@ public class AmmoJarMenu extends AbstractContainerMenu {
     /** The jar the next reload draws from, or -1. */
     public int activeJar() {
         HolderLookup.Provider registries = inventory.player.registryAccess();
-        return RevolverItem.activeJar(jars.getItems(), RevolverItem.reload(revolver(), registries).aversio(), registries);
+        return RevolverItem.activeJar(jars.getItems(), RevolverItem.reload(revolver(), registries).aversio(), registries,
+                RevolverItem.alchemy(revolver(), registries));
     }
 
     public int shots() {
@@ -96,7 +99,7 @@ public class AmmoJarMenu extends AbstractContainerMenu {
 
     private void save() {
         ItemStack revolver = revolver();
-        if (saving && revolver.getItem() instanceof RevolverItem) {
+        if (saving && stillValid(inventory.player)) {
             revolver.set(TBRevolver.JAR_CONTENTS.get(), ItemContainerContents.fromItems(jars.getItems()));
         }
     }
@@ -109,7 +112,8 @@ public class AmmoJarMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return revolver().getItem() instanceof RevolverItem;
+        return revolver().getItem() instanceof RevolverItem
+                && (player.level().isClientSide() || revolver() == openedStack);
     }
 
     @Override

@@ -1,4 +1,22 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:casting_bracelet"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:crystal_block_mixed"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:salis_mundus_block"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:wand_rod_void"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -53,7 +71,7 @@
   ],
   "instability": 8,
   "research": {
-    "entry": "thaumaturgicbases:bracelet_void"
+    "entry": "thaumaturgicbases:bracelets"
   },
   "result": {
     "id": "thaumaturgicbases:casting_bracelet",

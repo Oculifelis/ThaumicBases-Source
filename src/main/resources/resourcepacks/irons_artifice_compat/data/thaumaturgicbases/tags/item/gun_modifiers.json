@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "irons_artifice:venom_capsule_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:scattershot_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:overcharged_powder_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:steel_core_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:lead_core_modifier",
+      "required": false
+    }
+  ]
+}

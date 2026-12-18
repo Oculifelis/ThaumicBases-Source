@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -70,7 +71,7 @@ public class NodeManipulatorBlock extends BaseEntityBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (!(stack.getItem() instanceof NodeFocusItem) || !(level.getBlockEntity(pos) instanceof NodeManipulatorBlockEntity be)
-                || !be.focus().isEmpty()) {
+                || state.getValue(HAS_FOCUS)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide()) be.setFocus(stack.split(1));
@@ -79,8 +80,14 @@ public class NodeManipulatorBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof NodeManipulatorBlockEntity be) || be.focus().isEmpty()) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof NodeManipulatorBlockEntity be) || !state.getValue(HAS_FOCUS)) return InteractionResult.PASS;
         if (!level.isClientSide()) player.getInventory().placeItemBackInInventory(be.takeFocus());
         return InteractionResult.SUCCESS;
+    }
+
+    // 1.21.1 BaseEntityBlock defaults to INVISIBLE; the block model must draw.
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 }

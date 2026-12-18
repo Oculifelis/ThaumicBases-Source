@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:item/generated",
+  "loader": "neoforge:separate_transforms",
+  "textures": {
+    "particle": "thaumaturgicbases:item/thauminite_spear"
+  },
+  "base": {
+    "parent": "thaumaturgicbases:item/thauminite_spear_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/thauminite_spear"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/thauminite_spear"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/thauminite_spear"
+      }
+    }
+  }
+}

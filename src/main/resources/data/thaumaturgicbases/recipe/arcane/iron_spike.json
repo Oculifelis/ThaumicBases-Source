@@ -3,6 +3,10 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "bloody_mess"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:iron_spike"
     }
   ],
   "type": "thaumaturge:arcane_workbench_shaped",
@@ -24,7 +28,7 @@
     "#_#"
   ],
   "research": {
-    "entry": "thaumaturgicbases:iron_spike"
+    "entry": "thaumaturgicbases:spikes"
   },
   "result": {
     "id": "thaumaturgicbases:iron_spike"

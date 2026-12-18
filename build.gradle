@@ -34,11 +34,15 @@ repositories {
 dependencies {
     // Thaumaturge 1.1.0 for 1.21.1 (not committed, see libs/README.md)
     implementation files('libs/thaumaturge-1.21.1-NeoForge-1.1.0.jar')
+    // Fundamentum gives Herobrine's Scythe its scythe moves (data only: a tag and a spec JSON).
+    runtimeOnly files('libs/fundamentum-neoforge-2.1.0+1.21.1.jar')
     // JEI is optional: compat/TBJeiPlugin only loads when JEI finds it.
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     // Caster's Gauntlet (All Rights Reserved): compile-only for the optional compat, never shipped or committed.
     compileOnly files('libs/casters_gauntlet-1.21.1-1.3.0.jar')
+    // Iron's Arms 'n' Artifice (All Rights Reserved): compile-only for the optional compat, never shipped or committed.
+    compileOnly files('libs/irons_artifice-1.21.1-1.1.1.jar')
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     runtimeOnly "maven.modrinth:lithostitched:${lithostitched_version}"
 }
@@ -81,6 +85,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_license              : mod_license,
             mod_version              : mod_version,
             thaumaturge_version_range: thaumaturge_version_range,
+            fundamentum_version_range: fundamentum_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -89,6 +94,13 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
+
+// LGPL-3.0-or-later: the licence text, the GPL it builds on and the credits ship in the jar's META-INF
+tasks.named('jar') {
+    from([file('LICENSE'), file('COPYING'), file('CREDITS.md')]) {
+        into 'META-INF'
+    }
+}
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
@@ -102,6 +114,34 @@ sourceSets {
     }
 }
 neoForge.addModdingDependenciesTo(sourceSets.verification)
+// Primal Artifice, Thaumic Tinkerer and Fieldframe Arcana load only in the check run, to test the revolver frames that come with them.
+// Never a dependency of the mod itself (see libs/README.md).
+dependencies {
+    verificationRuntimeOnly files('libs/primalartifice-1.21.1-0.5.0.jar')
+    verificationRuntimeOnly files('libs/thaumaturgictinkerer-1.21.1-1.7.0.jar')
+    verificationRuntimeOnly files('libs/fieldframe_arcana-1.21.1-0.8.0.1.jar')
+    verificationRuntimeOnly files('libs/fieldframe-0.3.8+1.21.1-neoforge.jar')
+    verificationRuntimeOnly files('libs/metallurgy-recast-1.21.1-neoforge-1.4.8.jar')
+}
+// The check run uses the verification classpath, which also holds compile-only jars; keep those out of the game.
+sourceSets.verification.runtimeClasspath = sourceSets.verification.runtimeClasspath.filter { f ->
+    !f.name.startsWith('casters_gauntlet') && !f.name.startsWith('jei-') && !f.name.startsWith('irons_artifice-')
+}
+// Iron's Arms 'n' Artifice (with Iron's Lib and GeckoLib) loads only in the two IAA check runs: they use this source set,
+// which has no code of its own and adds the three jars to the check classpath.
+sourceSets {
+    verificationIaa {
+        compileClasspath += sourceSets.verification.compileClasspath
+        runtimeClasspath += sourceSets.verification.runtimeClasspath
+    }
+}
+configurations {
+    verificationIaaRuntimeClasspath.extendsFrom runtimeClasspath, verificationRuntimeClasspath
+}
+dependencies {
+    verificationIaaRuntimeOnly files('libs/irons_artifice-1.21.1-1.1.1.jar', 'libs/irons_lib-1.21.1-2.3.0.jar',
+            'libs/geckolib-neoforge-1.21.1-4.9.3.jar')
+}
 def checkedMod = neoForge.mods.getByName(mod_id)
 def checksMod = neoForge.mods.create('thaumaturgicbases_checks') {
     sourceSet sourceSets.verification
@@ -115,12 +155,44 @@ neoForge.runs {
     }
     gameTestServer {
         type = 'gameTestServer'
+        sourceSet = sourceSets.verification
         gameDirectory = project.file('run/verification-gametest')
         loadedMods = [checkedMod, checksMod]
-        systemProperty 'neoforge.enabledGameTestNamespaces', 'thaumaturgicbases_checks'
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'thaumaturgicbases_checks,thaumaturgicbases_groups'
         systemProperty 'thaumaturgicbases.selftest', 'true'
         jvmArgument '-Xmx4G'
         jvmArgument '-XX:ActiveProcessorCount=4'
+    }
+    // All checks without Primal Artifice: the mod boots and none of its frames register.
+    gameTestServerBare {
+        type = 'gameTestServer'
+        gameDirectory = project.file('run/verification-gametest-bare')
+        loadedMods = [checkedMod, checksMod]
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'thaumaturgicbases_checks'
+        jvmArgument '-Xmx3G'
+        jvmArgument '-XX:ActiveProcessorCount=4'
+    }
+    // Every config group switched off (its startup file is written before the run): the mod boots and registers none of them.
+    gameTestServerGroupsOff {
+        type = 'gameTestServer'
+        gameDirectory = project.file('run/verification-gametest-groups-off')
+        loadedMods = [checkedMod, checksMod]
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'thaumaturgicbases_groups'
+        jvmArgument '-Xmx3G'
+        jvmArgument '-XX:ActiveProcessorCount=4'
+    }
+    // The Iron's Arms 'n' Artifice checks: IAA (with Iron's Lib and GeckoLib) loads only in these two runs.
+    ['gameTestServerIaa', 'gameTestServerIaaOff'].each { name ->
+        register(name) {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.verificationIaa
+            gameDirectory = project.file(name == 'gameTestServerIaa' ? 'run/verification-gametest-iaa' : 'run/verification-gametest-iaa-off')
+            loadedMods = [checkedMod, checksMod]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'thaumaturgicbases_checks'
+            systemProperty 'thaumaturgicbases.selftest', 'true'
+            jvmArgument '-Xmx3G'
+            jvmArgument '-XX:ActiveProcessorCount=4'
+        }
     }
     ['defaults', 'override'].each { mode ->
         register("rule${mode.capitalize()}") {
@@ -146,6 +218,15 @@ neoForge.runs {
         jvmArgument '-Xmx6G'
         jvmArgument '-XX:ActiveProcessorCount=6'
     }
+    // Hidden player test of the revolver frames: a client on the check classpath, so Primal Artifice loads.
+    playtestClient {
+        client()
+        sourceSet = sourceSets.verification
+        gameDirectory = project.file('run/playtest-client')
+        loadedMods = [checkedMod, checksMod]
+        jvmArgument '-Xmx6G'
+        jvmArgument '-XX:ActiveProcessorCount=6'
+    }
 }
 
 // Release jar name, the same format for every mod and MC version: <modid>-<mc>-<version>.jar
@@ -153,4 +234,25 @@ afterEvaluate {
     def releaseVersion = project.version.toString().replaceFirst(/\+(?:mc)?\d+(?:\.\d+)*/, '').replaceFirst(/-(?:neoforge|forge|fabric)$/, '')
     def releaseJar = ['remapJar', 'reobfJar', 'jar'].collect { tasks.findByName(it) }.find { it instanceof AbstractArchiveTask }
     if (releaseJar != null) releaseJar.archiveFileName.set("${project.mod_id}-${project.minecraft_version}-${releaseVersion}.jar")
+}
+
+// Each IAA run writes its startup file first: switch on, or IAA loaded with the switch off so none of the compat may load.
+tasks.matching { it.name == 'runGameTestServerIaaOff' || it.name == 'runGameTestServerIaa' }.configureEach { t ->
+    t.doFirst {
+        def config = project.file((t.name == 'runGameTestServerIaa' ? 'run/verification-gametest-iaa' : 'run/verification-gametest-iaa-off') + '/config/thaumaturgicbases-startup.toml')
+        config.parentFile.mkdirs()
+        config.text = '[compat]\nirons_artifice = ' + (t.name == 'runGameTestServerIaa') + '\n'
+    }
+}
+
+// The groups-off run writes a startup file with every [features], [machines] and [compat] switch off.
+tasks.matching { it.name == 'runGameTestServerGroupsOff' }.configureEach { t ->
+    t.doFirst {
+        def config = project.file('run/verification-gametest-groups-off/config/thaumaturgicbases-startup.toml')
+        config.parentFile.mkdirs()
+        def src = project.file('src/main/java/com/thaumaturgicbases/TBConfig.java').text
+        def section = { String name -> (src =~ /([A-Z_]+)\(${name.toUpperCase()}, "/).collect { "enable_" + it[1].toLowerCase() + " = false" }.join('\n') }
+        def compat = (src.substring(src.indexOf('enum Compat')) =~ /\n\s+([A-Z_]+)\("/).collect { it[1].toLowerCase() + " = false" }.join('\n')
+        config.text = "[features]\n${section('features')}\n[machines]\n${section('machines')}\n[compat]\n${compat}\n"
+    }
 }

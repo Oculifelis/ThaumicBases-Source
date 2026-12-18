@@ -1,0 +1,23 @@
+{
+  "parent": "thaumaturgicbases:item/awakened_ichorium_revolver/titan",
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgicbases:awakened_mode": 1
+      },
+      "model": "thaumaturgicbases:item/awakened_ichorium_revolver/titan"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:awakened_mode": 2
+      },
+      "model": "thaumaturgicbases:item/awakened_ichorium_revolver/tunnel"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:awakened_mode": 3
+      },
+      "model": "thaumaturgicbases:item/awakened_ichorium_revolver/storm"
+    }
+  ]
+}

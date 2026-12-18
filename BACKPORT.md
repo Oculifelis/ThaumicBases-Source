@@ -44,4 +44,23 @@ NeoForge 26.1.2 build at the repository root is the reference: same mod id, vers
   arm poses are enum extensions in the 1.21.1 constructor form.
 - Crimson Lancet: a `SwordItem` with a diamond tier and 1200 uses. Its held model and flat icon are `neoforge:separate_transforms`.
 - Smithing recipes use 1.21.1 ingredient objects for `template`, `base` and `addition`, and inside `neoforge:difference`.
+- Crystal lamps: the 26.1.2 blockstate model `thaumaturgicbases:connected_lamp` becomes a block model
+  `models/block/connected/<lamp>.json` with that name as its `loader`; `client/ConnectedLampModel` is a geometry loader whose
+  baked model works out each face quarter's tile in `getModelData` when the chunk is built. Same tiles and joining rules.
+- Overchanter item: a `BlockEntityRenderer` drawing through `ItemRenderer.renderStatic`. Node Manipulator focus colour: a
+  `RegisterColorHandlersEvent.Block` colour for tint index 0.
+- 3D thauminite armour and bloody robes: `GeoArmor` returns its suit model from `getHumanoidArmorModel` and copies the
+  wearer's pose into it; `HumanoidArmorLayerMixin` draws a suit model with the suit texture and then its glow at full
+  brightness, in place of the layer's own draw, so the glow shows only where the armour shows. Babies keep the flat layers.
+- Herobrine's Scythe: the same Fundamentum scythe tag and spec, with Fundamentum 2.1.0+ for 1.21.1 required.
+- Items with a flat icon and a held model in one `display_context` case (Herobrine's Scythe, pipes) are
+  `neoforge:separate_transforms`, with every context of the case using the flat model.
+- Thauminite and void metal spears: 1.21.1 has no vanilla spears, so `item/SpearItem` is a tiered item with the 26.1.2
+  spear's jab damage and speed and one use lost per hit. `to_1211.py` moves the spear tag to `#fundamentum:spears`, writes
+  the vanilla held-spear display into the held model and sets the spear throws to `sneak: false`, since there is no charge
+  attack to share the use key with. Holding use and letting go throws the spear.
+- The `on_shelf` display context is newer than 1.21.1 and is left out of `separate_transforms`.
 - The mixin list is in `src/main/templates/thaumaturgicbases.mixins.json`.
+- Iron's Arms 'n' Artifice support: built against IAA 1.21.1-1.1.1 (same modifiers, effects and gun tag as on 26.1.2),
+  compile only. The shooter's IAA attributes are not read on 1.21.1. The modifier crafting recipe uses the 1.21.1
+  `CustomRecipe` API, and the fitted modifier list is saved as a string list in `minecraft:custom_data`.

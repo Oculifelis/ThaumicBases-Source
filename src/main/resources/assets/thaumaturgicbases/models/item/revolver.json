@@ -36,6 +36,30 @@
         "thaumaturgicbases:frame": 6
       },
       "model": "thaumaturgicbases:item/revolver/bloodletter"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 7
+      },
+      "model": "thaumaturgicbases:item/revolver/alchemium"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 8
+      },
+      "model": "thaumaturgicbases:item/revolver/bismuth"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 9
+      },
+      "model": "thaumaturgicbases:item/revolver/mirror"
+    },
+    {
+      "predicate": {
+        "thaumaturgicbases:frame": 10
+      },
+      "model": "thaumaturgicbases:item/revolver/ichorium"
     }
   ]
 }

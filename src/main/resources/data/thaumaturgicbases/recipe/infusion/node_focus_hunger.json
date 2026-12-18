@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:node_focus"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -49,7 +55,7 @@
   ],
   "instability": 7,
   "research": {
-    "entry": "thaumaturgicbases:node_focus_hunger"
+    "entry": "thaumaturgicbases:node_foci"
   },
   "result": {
     "id": "thaumaturgicbases:node_focus",

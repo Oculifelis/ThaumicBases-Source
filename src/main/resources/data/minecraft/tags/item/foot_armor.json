@@ -1,6 +1,12 @@
 {
   "values": [
-    "thaumaturgicbases:thauminite_boots",
-    "thaumaturgicbases:bloody_boots"
+    {
+      "id": "thaumaturgicbases:thauminite_boots",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:bloody_boots",
+      "required": false
+    }
   ]
 }

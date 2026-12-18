@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:item/generated",
+  "loader": "neoforge:separate_transforms",
+  "textures": {
+    "particle": "thaumaturgicbases:item/void_metal_spear"
+  },
+  "base": {
+    "parent": "thaumaturgicbases:item/void_metal_spear_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/void_metal_spear"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/void_metal_spear"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/void_metal_spear"
+      }
+    }
+  }
+}

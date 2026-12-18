@@ -24,7 +24,7 @@ public class RelocatorBlockEntity extends BlockEntity {
         if (be.power < 0 || be.checkCount++ % 100 == 0) be.power = measure(level, pos, facing);
         if (level.hasNeighborSignal(pos) || be.power <= 0) return;
         BlockPos front = pos.relative(facing);
-        if (level.getBlockState(front).isFaceSturdy(level, front, facing.getOpposite())) return;
+        if (!level.hasChunkAt(front) || level.getBlockState(front).isFaceSturdy(level, front, facing.getOpposite())) return;
 
         boolean inverse = ((RelocatorBlock) state.getBlock()).inverse;
         AABB box = new AABB(pos).expandTowards(facing.getStepX() * be.power, facing.getStepY() * be.power, facing.getStepZ() * be.power);
@@ -41,11 +41,15 @@ public class RelocatorBlockEntity extends BlockEntity {
     /** Free blocks in front, up to 10 per relocator in the column behind (this one included). */
     private static int measure(Level level, BlockPos pos, Direction facing) {
         int chain = 0;
-        while (level.getBlockState(pos.relative(facing.getOpposite(), chain)).getBlock() instanceof RelocatorBlock) ++chain;
+        BlockPos behind = pos;
+        while (level.hasChunkAt(behind) && level.getBlockState(behind).getBlock() instanceof RelocatorBlock) {
+            ++chain;
+            behind = behind.relative(facing.getOpposite());
+        }
         int power = 0;
         for (int i = 1; i <= chain * 10; ++i) {
             BlockPos p = pos.relative(facing, i);
-            if (level.getBlockState(p).isCollisionShapeFullBlock(level, p)) break;
+            if (!level.hasChunkAt(p) || level.getBlockState(p).isCollisionShapeFullBlock(level, p)) break;
             ++power;
         }
         return power;

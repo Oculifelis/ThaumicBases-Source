@@ -65,7 +65,15 @@ public final class RevolverHold {
                 place(pose, player, arm, pt, equip);
                 return true;
             }
-        }, TBRevolver.REVOLVER.get(), TBRevolver.MUSKET.get());
+        }, guns());
+    }
+
+    /** The guns held with the revolver pose: the revolver, the musket and the awakened revolver when Thaumic Tinkerer adds it. */
+    private static net.minecraft.world.item.Item[] guns() {
+        java.util.List<net.minecraft.world.item.Item> out = new java.util.ArrayList<>(java.util.List.of(TBRevolver.REVOLVER.get(), TBRevolver.MUSKET.get()));
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(com.thaumaturgicbases.ThaumaturgicBases.id("awakened_ichorium_revolver"))
+                .ifPresent(out::add);
+        return out.toArray(net.minecraft.world.item.Item[]::new);
     }
 
     public static void tick(ClientTickEvent.Post event) {
@@ -97,34 +105,38 @@ public final class RevolverHold {
         AbstractClientPlayer player = Minecraft.getInstance().player;
         if (player == null || player.isScoping() || player.isInvisible()) return;
         HumanoidArm main = player.getMainArm();
-        float own = main == HumanoidArm.LEFT ? -1.0F : 1.0F;
+        boolean left = main == HumanoidArm.LEFT;
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
         place(pose, player, main, event.getPartialTick(), event.getEquipProgress());
-        fist(event, player, main, own, GRIP_TOP, GUN_YAW, GUN_PITCH, GRIP_Y, GRIP_DEPTH);
+        fist(event, player, main, left, GRIP_TOP, GUN_YAW, GUN_PITCH, GRIP_Y, GRIP_DEPTH);
         if (stack.is(TBRevolver.MUSKET.get()) && player.getOffhandItem().isEmpty()) {
-            fist(event, player, main.getOpposite(), own, FORE_END, FORE_YAW, FORE_PITCH, FORE_Y, FORE_DEPTH);
+            fist(event, player, main.getOpposite(), left, FORE_END, FORE_YAW, FORE_PITCH, FORE_Y, FORE_DEPTH);
         }
         pose.popPose();
     }
 
     /**
      * One fist closed on {@code at} (px in the model): its top face under that point, the forearm along the barrel, turned by
-     * yaw and pitch about the point. {@code own} is 1 for a gun in the right hand, -1 in the left.
+     * yaw and pitch about the point. With the gun in the left hand ({@code mirror}) the whole hold is the right hand's
+     * mirrored across the view, as the gun's left-hand display is: the fist is placed in that mirror and then mirrored
+     * back, so it is not drawn inside out.
      */
-    private static void fist(RenderHandEvent event, AbstractClientPlayer player, HumanoidArm arm, float own, Vector3f at, float yaw, float pitch,
+    private static void fist(RenderHandEvent event, AbstractClientPlayer player, HumanoidArm arm, boolean mirror, Vector3f at, float yaw, float pitch,
             float back, float depth) {
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
+        if (mirror) pose.scale(-1.0F, 1.0F, 1.0F);
         // the point's frame: y along the barrel, z toward the gun's top
-        Vector3f g = modelPoint(at, own);
+        Vector3f g = modelPoint(at);
         pose.translate(g.x, g.y, g.z);
-        pose.mulPose(new Quaternionf().rotationXYZ((float) Math.toRadians(FP_DISPLAY[3]), (float) Math.toRadians(own * FP_DISPLAY[4]),
-            (float) Math.toRadians(own * FP_DISPLAY[5])));
+        pose.mulPose(new Quaternionf().rotationXYZ((float) Math.toRadians(FP_DISPLAY[3]), (float) Math.toRadians(FP_DISPLAY[4]),
+            (float) Math.toRadians(FP_DISPLAY[5])));
         pose.mulPose(new Matrix4f(0.0F, 0.0F, 1.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 1.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(own * yaw));
+        pose.mulPose(Axis.ZP.rotationDegrees(yaw));
         pose.mulPose(Axis.XP.rotationDegrees(pitch));
         pose.translate(0.0F, back / 16.0F, -(FIST_H / 2.0F - depth) / 16.0F);
+        if (mirror) pose.scale(-1.0F, 1.0F, 1.0F);
         boolean right = arm == HumanoidArm.RIGHT;
         pose.translate((right ? 6.0F : -6.0F) / 16.0F, -12.0F / 16.0F, 0.0F);
         var renderer = (PlayerRenderer) Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player);
@@ -138,12 +150,12 @@ public final class RevolverHold {
         pose.popPose();
     }
 
-    /** Where {@code at} lands from the hand pose (blocks): a point of the model (px) with its first-person display applied. */
-    private static Vector3f modelPoint(Vector3f at, float s) {
+    /** Where {@code at} lands from the right hand's pose (blocks): a point of the model (px) with its first-person display applied. */
+    private static Vector3f modelPoint(Vector3f at) {
         float[] d = FP_DISPLAY;
         Matrix4f m = new Matrix4f()
-            .translate(s * d[0] / 16.0F, d[1] / 16.0F, d[2] / 16.0F)
-            .rotateXYZ((float) Math.toRadians(d[3]), (float) Math.toRadians(s * d[4]), (float) Math.toRadians(s * d[5]))
+            .translate(d[0] / 16.0F, d[1] / 16.0F, d[2] / 16.0F)
+            .rotateXYZ((float) Math.toRadians(d[3]), (float) Math.toRadians(d[4]), (float) Math.toRadians(d[5]))
             .scale(d[6])
             .translate(-0.5F, -0.5F, -0.5F);
         return m.transformPosition(new Vector3f(at).div(16.0F));

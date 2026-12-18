@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:ukulele_love"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -68,7 +74,7 @@
   ],
   "instability": 5,
   "research": {
-    "entry": "thaumaturgicbases:ukulele_love"
+    "entry": "thaumaturgicbases:ukulele_songs"
   },
   "result": {
     "id": "thaumaturgicbases:ukulele_love"

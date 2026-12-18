@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:musket"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_dynamo"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "thaumaturgicbases:revolver_frame_dynamo"
+  },
+  "base": {
+    "type": "neoforge:difference",
+    "base": {
+      "item": "thaumaturgicbases:musket"
+    },
+    "subtracted": {
+      "type": "neoforge:components",
+      "items": [
+        "thaumaturgicbases:musket"
+      ],
+      "components": {
+        "thaumaturgicbases:revolver_frame": {
+          "upgrade": "thaumaturgicbases:dynamo",
+          "level": 1
+        }
+      }
+    }
+  },
+  "addition": {
+    "item": "thaumaturge:salis_mundus"
+  },
+  "result": {
+    "id": "thaumaturgicbases:musket",
+    "components": {
+      "thaumaturgicbases:revolver_frame": {
+        "upgrade": "thaumaturgicbases:dynamo",
+        "level": 1
+      }
+    }
+  }
+}

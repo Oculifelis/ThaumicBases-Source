@@ -38,6 +38,12 @@ It adds Thauminite gear, magical crops and trees, node foci and the Revolver.
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
+    modId="fundamentum"
+    type="required"
+    versionRange="${fundamentum_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.${mod_id}]]
     modId="curios"
     type="required"
     versionRange="[9.0.0,)"

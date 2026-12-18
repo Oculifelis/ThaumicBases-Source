@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "thaumaturgicbases:block/quicksilver_brick"
-    }
+    "": [
+      {
+        "model": "thaumaturgicbases:block/quicksilver_brick_1"
+      },
+      {
+        "model": "thaumaturgicbases:block/quicksilver_brick_2"
+      },
+      {
+        "model": "thaumaturgicbases:block/quicksilver_brick_3"
+      },
+      {
+        "model": "thaumaturgicbases:block/quicksilver_brick_4"
+      }
+    ]
   }
 }

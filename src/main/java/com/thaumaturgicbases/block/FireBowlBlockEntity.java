@@ -21,7 +21,7 @@ import net.minecraft.world.phys.AABB;
 
 /** TB TileCampfire / TileBrazier: burn timers, the lit state, and scaring mobs every 10 ticks while lit. */
 public class FireBowlBlockEntity extends BlockEntity {
-    private static final int BRAZIER_ESSENTIA = 6;
+    private static final int BRAZIER_RANGE = 6;
     private static final int BRAZIER_BURN = 1600;
     private int burnTime;
     private int logTime;
@@ -37,7 +37,7 @@ public class FireBowlBlockEntity extends BlockEntity {
 
     boolean addLog(ItemStack stack) {
         Integer time = stack.getItem().builtInRegistryHolder().getData(TBDataMaps.CAMPFIRE_LOGS);
-        if (logTime > 0 || time == null) return false;
+        if (logTime > 0 || time == null || time <= 0) return false;
         logTime = time;
         update();
         return true;
@@ -53,13 +53,14 @@ public class FireBowlBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FireBowlBlockEntity be) {
+        int previousBurn = be.burnTime;
         if (be.isBrazier()) {
             if (be.burnTime > 0) {
                 --be.burnTime;
             } else {
-                if (be.sources == null) be.sources = new EssentiaSources(pos);
+                if (be.sources == null) be.sources = new EssentiaSources(pos, BRAZIER_RANGE);
                 Holder<IAspect> ignis = EssentiaTransportHelper.resolve(level, TTAspects.IGNIS);
-                if (ignis != null && level.getGameTime() % 20 == 0 && be.sources.drain((ServerLevel) level, ignis, BRAZIER_ESSENTIA)) {
+                if (ignis != null && level.getGameTime() % 20 == 0 && be.sources.drain((ServerLevel) level, ignis, BRAZIER_RANGE)) {
                     be.burnTime = BRAZIER_BURN;
                 }
             }
@@ -67,7 +68,11 @@ public class FireBowlBlockEntity extends BlockEntity {
             --be.burnTime;
             if (be.logTime > 0) --be.logTime;
         }
-        be.update();
+        boolean logs = be.isBrazier() || be.logTime > 0;
+        if (be.burnTime != previousBurn || state.getValue(FireBowlBlock.LOGS) != logs
+                || state.getValue(FireBowlBlock.LIT) != (logs && be.burnTime > 0)) {
+            be.update();
+        }
         if (be.burnTime > 0 && (be.isBrazier() || be.logTime > 0) && level.getGameTime() % 10 == 0) {
             for (PathfinderMob mob : level.getEntitiesOfClass(PathfinderMob.class, new AABB(pos).inflate(12, 6, 12))) {
                 AvoidFireBowlGoal.scare(mob, pos);

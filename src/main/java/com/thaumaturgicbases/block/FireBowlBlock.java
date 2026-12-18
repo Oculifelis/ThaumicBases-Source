@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -32,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * TB's Campfire and Brazier: while burning they scare nearby mobs away ({@link com.thaumaturgicbases.entity.AvoidFireBowlGoal}).
  * The campfire takes a log (the {@code thaumaturgicbases:campfire_logs} item data map gives its burn time) and then any
- * furnace fuel; the brazier burns 6 Ignis essentia from nearby jars for 1600 ticks.
+ * furnace fuel; the brazier burns one Ignis from jars within six blocks for 1600 ticks.
  */
 public class FireBowlBlock extends BaseEntityBlock {
     public static final BooleanProperty LOGS = BooleanProperty.create("logs");
@@ -84,8 +85,19 @@ public class FireBowlBlock extends BaseEntityBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level.isClientSide()) return ItemInteractionResult.sidedSuccess(level.isClientSide());
-        if (fire.addLog(stack) || fire.addFuel(stack)) {
+        if (fire.addLog(stack)) {
             stack.consume(1, player);
+            return ItemInteractionResult.CONSUME;
+        }
+        if (fire.addFuel(stack)) {
+            if (!player.hasInfiniteMaterials()) {
+                ItemStack remainder = stack.getCraftingRemainingItem();
+                stack.shrink(1);
+                if (!remainder.isEmpty()) {
+                    if (stack.isEmpty()) player.setItemInHand(hand, remainder);
+                    else player.getInventory().placeItemBackInInventory(remainder);
+                }
+            }
             return ItemInteractionResult.CONSUME;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -104,5 +116,11 @@ public class FireBowlBlock extends BaseEntityBlock {
         if (r.nextInt(8) == 0) {
             level.playLocalSound(pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.6F, 0.8F + r.nextFloat() * 0.4F, false);
         }
+    }
+
+    // 1.21.1 BaseEntityBlock defaults to INVISIBLE; the block model must draw.
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 }

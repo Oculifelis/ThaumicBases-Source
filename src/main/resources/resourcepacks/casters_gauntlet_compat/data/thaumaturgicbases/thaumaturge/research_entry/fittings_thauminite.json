@@ -1,9 +1,35 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:finger_caps_thauminite"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_block"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_ingot"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_nugget"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thauminite_plate"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:wand_cap_thauminite"
+    }
+  ],
   "category": "casters_gauntlet:casters_gauntlet",
   "name": "research.thaumaturgicbases.fittings_thauminite.title",
   "parents": [
     "casters_gauntlet:fittings_thaumium",
-    "thaumaturgicbases:cap_thauminite"
+    "thaumaturgicbases:wand_parts"
   ],
   "column": 4,
   "row": 2,

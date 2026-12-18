@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicbases:salis_mundus_block"
+    {
+      "id": "thaumaturgicbases:salis_mundus_block",
+      "required": false
+    }
   ]
 }

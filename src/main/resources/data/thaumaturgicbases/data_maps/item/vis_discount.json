@@ -1,11 +1,67 @@
 {
   "values": {
-    "thaumaturgicbases:thauminite_helmet": 5,
-    "thaumaturgicbases:thauminite_chestplate": 2,
-    "thaumaturgicbases:thauminite_leggings": 3,
-    "thaumaturgicbases:thauminite_boots": 1,
-    "thaumaturgicbases:bloody_chestplate": 4,
-    "thaumaturgicbases:bloody_leggings": 3,
-    "thaumaturgicbases:bloody_boots": 2
+    "thaumaturgicbases:thauminite_helmet": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:thauminite_helmet"
+        }
+      ],
+      "value": 5
+    },
+    "thaumaturgicbases:thauminite_chestplate": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:thauminite_chestplate"
+        }
+      ],
+      "value": 2
+    },
+    "thaumaturgicbases:thauminite_leggings": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:thauminite_leggings"
+        }
+      ],
+      "value": 3
+    },
+    "thaumaturgicbases:thauminite_boots": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:thauminite_boots"
+        }
+      ],
+      "value": 1
+    },
+    "thaumaturgicbases:bloody_chestplate": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:bloody_chestplate"
+        }
+      ],
+      "value": 4
+    },
+    "thaumaturgicbases:bloody_leggings": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:bloody_leggings"
+        }
+      ],
+      "value": 3
+    },
+    "thaumaturgicbases:bloody_boots": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:bloody_boots"
+        }
+      ],
+      "value": 2
+    }
   }
 }

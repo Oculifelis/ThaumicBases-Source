@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c_earth": "thaumaturgicbases:block/crystal_block_earth",
+  "particle": "thaumaturgicbases:block/crystal_block_earth"
+ },
+ "elements": [
+  {
+   "from": [
+    13.5,
+    3.03,
+    2.7
+   ],
+   "to": [
+    15.5,
+    5.03,
+    4.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_earth"
+    },
+    "south": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_earth"
+    },
+    "east": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_earth"
+    },
+    "west": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_earth"
+    },
+    "up": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_earth"
+    }
+   }
+  }
+ ]
+}

@@ -3,6 +3,14 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "tobacco"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_eldritch"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_pile"
     }
   ],
   "type": "thaumaturge:infusion",
@@ -29,7 +37,7 @@
   ],
   "instability": 1,
   "research": {
-    "entry": "thaumaturgicbases:tobacco_eldritch"
+    "entry": "thaumaturgicbases:tobacco_blends"
   },
   "result": {
     "id": "thaumaturgicbases:tobacco_eldritch"

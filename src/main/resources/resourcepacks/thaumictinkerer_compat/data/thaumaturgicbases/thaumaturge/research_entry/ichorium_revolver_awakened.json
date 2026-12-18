@@ -1,0 +1,70 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:awakened_ichorium_revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_flintlock"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver_frame_ichorium"
+    }
+  ],
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgicbases.ichorium_revolver_awakened.title",
+  "column": 16,
+  "row": 11,
+  "icons": [
+    "thaumaturgicbases:awakened_ichorium_revolver"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.ichorium_revolver_awakened.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.ichorium_revolver_awakened.stage_1",
+      "recipes": [
+        "thaumaturgicbases:infusion/awakened_ichorium_revolver"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor_tools",
+    "thaumaturgicbases:revolver_frames_ichorium"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

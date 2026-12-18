@@ -1,6 +1,12 @@
 {
   "values": [
-    "thaumaturgicbases:thaumic_anvil",
-    "thaumaturgicbases:void_anvil"
+    {
+      "id": "thaumaturgicbases:thaumic_anvil",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:void_anvil",
+      "required": false
+    }
   ]
 }

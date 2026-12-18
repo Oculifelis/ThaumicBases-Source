@@ -21,6 +21,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * assembly recipe from them; the bracelets are crafted whole (tools/tbgen/phase6.py).
  */
 public final class TBBracelets {
+    static {
+        TBConfig.enter(TBConfig.Feature.BRACELETS);
+    }
+
     /** kind -> (bracelet capacity in vis, wand cap it copies, wand rod whose regeneration it keeps). */
     public record Kind(String name, int capacity, Supplier<WandCap> cap, Supplier<WandRod> rod) {
     }
@@ -48,6 +52,7 @@ public final class TBBracelets {
 
     static {
         for (Kind k : KINDS) {
+            if (!TBConfig.enabled(TBConfig.Feature.BRACELETS)) break;
             CAPS.put(k.name(), TBWandParts.CAPS.register("bracelet_" + k.name(), () -> {
                 WandCap base = k.cap().get();
                 return new WandCap(base.baseCostModifier() / DISCOUNT, base.specialCostAspects(), base.specialCostModifier() / DISCOUNT,
@@ -67,7 +72,7 @@ public final class TBBracelets {
             CastingBraceletItem::new, p -> p.stacksTo(1));
 
     static {
-        TBRegistry.TAB_STACKS.add(r -> all());
+        TBRegistry.TAB_STACKS.add(r -> CASTING_BRACELET.isBound() ? all() : java.util.List.of());
     }
 
     private TBBracelets() {
@@ -87,5 +92,8 @@ public final class TBBracelets {
     }
 
     static void init() {
+    }
+    static {
+        TBConfig.leave();
     }
 }

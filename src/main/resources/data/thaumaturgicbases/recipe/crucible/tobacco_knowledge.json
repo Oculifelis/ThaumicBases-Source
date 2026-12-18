@@ -3,6 +3,14 @@
     {
       "type": "thaumaturgicbases:feature",
       "feature": "tobacco"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_knowledge"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:tobacco_pile"
     }
   ],
   "type": "thaumaturge:crucible",
@@ -20,7 +28,7 @@
     "item": "thaumaturgicbases:tobacco_pile"
   },
   "research": {
-    "entry": "thaumaturgicbases:tobacco_knowledge"
+    "entry": "thaumaturgicbases:tobacco_blends"
   },
   "result": {
     "id": "thaumaturgicbases:tobacco_knowledge"

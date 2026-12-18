@@ -1,7 +1,40 @@
 {
   "values": {
-    "thaumaturgicbases:void_flint_and_steel": 20,
-    "thaumaturgicbases:void_shears": 20,
-    "thaumaturgicbases:herobrines_scythe": 20
+    "thaumaturgicbases:void_flint_and_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:void_flint_and_steel"
+        }
+      ],
+      "value": 20
+    },
+    "thaumaturgicbases:void_shears": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:void_shears"
+        }
+      ],
+      "value": 20
+    },
+    "thaumaturgicbases:herobrines_scythe": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:herobrines_scythe"
+        }
+      ],
+      "value": 20
+    },
+    "thaumaturgicbases:void_metal_spear": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicbases:exists",
+          "id": "thaumaturgicbases:void_metal_spear"
+        }
+      ],
+      "value": 20
+    }
   }
 }

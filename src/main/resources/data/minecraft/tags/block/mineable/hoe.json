@@ -1,8 +1,20 @@
 {
   "values": [
-    "thaumaturgicbases:golden_oak_leaves",
-    "thaumaturgicbases:peaceful_leaves",
-    "thaumaturgicbases:nether_leaves",
-    "thaumaturgicbases:ender_leaves"
+    {
+      "id": "thaumaturgicbases:golden_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:peaceful_leaves",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:nether_leaves",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:ender_leaves",
+      "required": false
+    }
   ]
 }

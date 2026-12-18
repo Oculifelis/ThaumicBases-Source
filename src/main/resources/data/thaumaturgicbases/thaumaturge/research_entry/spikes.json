@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:iron_spike"
+    }
+  ],
+  "category": "thaumaturgicbases:thaumaturgicbases",
+  "name": "research.thaumaturgicbases.spikes.title",
+  "parents": [
+    "thaumaturge:base_artifice"
+  ],
+  "column": 10,
+  "row": -3,
+  "icons": [
+    "thaumaturgicbases:iron_spike"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgicbases.spikes.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgicbases.spikes.stage_1",
+      "recipes": [
+        "thaumaturgicbases:arcane/iron_spike",
+        "thaumaturgicbases:crucible/clean_bloody_cloth",
+        "thaumaturgicbases:arcane/thaumic_spike",
+        "thaumaturgicbases:arcane/void_spike"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    }
+  ],
+  "complexity": 2
+}

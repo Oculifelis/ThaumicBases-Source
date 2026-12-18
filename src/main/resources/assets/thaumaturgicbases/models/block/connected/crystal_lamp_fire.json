@@ -1,0 +1,7 @@
+{
+  "loader": "thaumaturgicbases:connected_lamp",
+  "tiles": "thaumaturgicbases:block/ctm/crystal_lamp_fire",
+  "textures": {
+    "particle": "thaumaturgicbases:block/ctm/crystal_lamp_fire/0"
+  }
+}

@@ -1,6 +1,30 @@
 {
-  "parent": "minecraft:item/handheld",
+  "parent": "minecraft:item/generated",
+  "loader": "neoforge:separate_transforms",
   "textures": {
-    "layer0": "thaumaturgicbases:item/herobrines_scythe"
+    "particle": "thaumaturgicbases:item/herobrines_scythe"
+  },
+  "base": {
+    "parent": "thaumaturgicbases:item/herobrines_scythe_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/herobrines_scythe"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/herobrines_scythe"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "thaumaturgicbases:item/herobrines_scythe"
+      }
+    }
   }
 }

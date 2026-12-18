@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:thaumic_anvil"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:void_anvil"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -40,7 +50,7 @@
   ],
   "instability": 3,
   "research": {
-    "entry": "thaumaturgicbases:void_anvil"
+    "entry": "thaumaturgicbases:anvils"
   },
   "result": {
     "id": "thaumaturgicbases:void_anvil"

@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -104,5 +105,11 @@ public class RelocatorBlock extends BaseEntityBlock implements IInteractWithCast
         double v = inverse ? -0.25 : 0.25;
         level.addParticle(inverse ? PULL : PUSH, x + d.getStepX() * out, y + d.getStepY() * out, z + d.getStepZ() * out,
                 d.getStepX() * v, d.getStepY() * v, d.getStepZ() * v);
+    }
+
+    // 1.21.1 BaseEntityBlock defaults to INVISIBLE; the block model must draw.
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 }

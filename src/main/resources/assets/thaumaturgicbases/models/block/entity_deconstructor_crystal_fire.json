@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c_fire": "thaumaturgicbases:block/crystal_block_fire",
+  "particle": "thaumaturgicbases:block/crystal_block_fire"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    3.03,
+    2.7
+   ],
+   "to": [
+    2.5,
+    5.03,
+    4.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_fire"
+    },
+    "south": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_fire"
+    },
+    "east": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_fire"
+    },
+    "west": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_fire"
+    },
+    "up": {
+     "uv": [
+      4,
+      12,
+      6,
+      14
+     ],
+     "texture": "#c_fire"
+    }
+   }
+  }
+ ]
+}

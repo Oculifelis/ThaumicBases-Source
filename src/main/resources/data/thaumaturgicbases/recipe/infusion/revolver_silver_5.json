@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:musket"
+    },
+    {
+      "type": "thaumaturgicbases:exists",
+      "id": "thaumaturgicbases:revolver"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -46,7 +56,7 @@
   ],
   "instability": 12,
   "research": {
-    "entry": "thaumaturgicbases:revolver_silver"
+    "entry": "thaumaturgicbases:revolver_upgrades"
   },
   "catalyst_patch": {
     "thaumaturgicbases:revolver_damage": {

@@ -1,0 +1,12 @@
+{
+  "effect.thaumaturgicbases.cracked_armor": "Cracked Armor",
+  "item.thaumaturgicbases.revolver_frame_alchemium": "Alchemium Frame",
+  "item.thaumaturgicbases.revolver_frame_bismuth": "Bismuth Frame",
+  "item.thaumaturgicbases.revolver_frame_mirror": "Mirror Frame",
+  "research.thaumaturgicbases.revolver_frames_primal.stage_0": "Primal metals take to a gun frame as well as thaumium does.",
+  "research.thaumaturgicbases.revolver_frames_primal.stage_1": "The Alchemium Frame uses plain Aversio first. Once that runs out, it reloads from any other essentia. Each point breaks down into one random primal from that essentia's own recipe, and two primal points count as one point of Aversio. A primal stays as it is. No flux is made. Its shots carry the primal of their reload. Ignis sets the target on fire for three seconds. Aqua knocks it back. Terra slows it for three seconds. Aer throws it upward. Ordo hits armoured targets a quarter harder. Perditio cracks the target's armour once more. Shots loaded from plain Aversio carry none of these. The Bismuth Frame cracks the armour of what it hits for five seconds, and each hit cracks it further, up to three times. The Mirror Frame's shots bounce once off what they hit, on to the nearest other enemy within eight blocks. Fit them like any other frame.",
+  "research.thaumaturgicbases.revolver_frames_primal.title": "Frames of Primal Metal",
+  "revolver_upgrade.thaumaturgicbases.alchemium": "Alchemium Frame",
+  "revolver_upgrade.thaumaturgicbases.bismuth": "Bismuth Frame",
+  "revolver_upgrade.thaumaturgicbases.mirror": "Mirror Frame"
+}

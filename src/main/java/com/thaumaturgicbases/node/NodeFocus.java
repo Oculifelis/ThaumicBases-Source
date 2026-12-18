@@ -3,6 +3,7 @@ package com.thaumaturgicbases.node;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeType;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thaumaturgicbases.ThaumaturgicBases;
 import java.util.List;
@@ -32,11 +33,24 @@ public record NodeFocus(int color, List<Step> steps, int orbInterval, float refu
      */
     public record Step(Optional<NodeType> type, Optional<List<String>> modifiers, Optional<NodeType> setType,
                        Optional<String> setModifier, int ticks) {
+        private static final Codec<String> MODIFIER = modifierCodec(false);
+        private static final Codec<String> RESULT = modifierCodec(true);
+
+        private static Codec<String> modifierCodec(boolean result) {
+            return Codec.STRING.comapFlatMap(value -> {
+                if (NONE.equals(value) || result && DESTROY.equals(value)) return DataResult.success(value);
+                for (NodeModifier modifier : NodeModifier.values()) {
+                    if (name(modifier).equalsIgnoreCase(value)) return DataResult.success(name(modifier));
+                }
+                return DataResult.error(() -> "Unknown node modifier " + value);
+            }, value -> value);
+        }
+
         public static final Codec<Step> CODEC = RecordCodecBuilder.create(i -> i.group(
                 NodeType.CODEC.optionalFieldOf("type").forGetter(Step::type),
-                Codec.STRING.listOf().optionalFieldOf("modifiers").forGetter(Step::modifiers),
+                MODIFIER.listOf().optionalFieldOf("modifiers").forGetter(Step::modifiers),
                 NodeType.CODEC.optionalFieldOf("set_type").forGetter(Step::setType),
-                Codec.STRING.optionalFieldOf("set_modifier").forGetter(Step::setModifier),
+                RESULT.optionalFieldOf("set_modifier").forGetter(Step::setModifier),
                 Codec.INT.fieldOf("ticks").forGetter(Step::ticks)).apply(i, Step::new));
 
         public boolean matches(NodeType nodeType, @Nullable NodeModifier modifier) {
