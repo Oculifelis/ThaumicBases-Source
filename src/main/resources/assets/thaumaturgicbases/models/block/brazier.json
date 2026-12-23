@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "thaumaturge:block/arcane_stone_1",
     "stone": "thaumaturge:block/arcane_stone_1",
@@ -96,10 +97,22 @@
           "texture": "#bowl"
         },
         "up": {
-          "texture": "#bowl"
+          "texture": "#bowl",
+          "uv": [
+            2,
+            0,
+            14,
+            7
+          ]
         },
         "down": {
-          "texture": "#bowl"
+          "texture": "#bowl",
+          "uv": [
+            2,
+            0,
+            14,
+            7
+          ]
         }
       }
     },
