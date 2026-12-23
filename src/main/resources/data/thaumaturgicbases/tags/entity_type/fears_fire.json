@@ -30,7 +30,23 @@
       "required": false
     },
     {
-      "id": "thaumaturge:cultist",
+      "id": "thaumaturge:cultist_knight",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_cleric",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_ranger",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_ranger_captain",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_leader",
       "required": false
     },
     {

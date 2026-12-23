@@ -5,9 +5,8 @@ import com.thaumaturgicbases.menu.TBAnvilMenu;
 import net.minecraft.world.inventory.AnvilMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
+/** Raises the anvil limit for TB's own anvils. A higher limit from another mod is kept. */
 @Mixin(AnvilMenu.class)
 abstract class AnvilCostMixin {
     @ModifyExpressionValue(method = "createResultInternal", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(JJJ)J"))
@@ -15,13 +14,13 @@ abstract class AnvilCostMixin {
         return (Object) this instanceof TBAnvilMenu menu ? menu.operationCost(cost) : cost;
     }
 
-    @ModifyConstant(method = "createResultInternal", constant = @Constant(intValue = 40))
+    @ModifyExpressionValue(method = "createResultInternal", at = @At(value = "CONSTANT", args = "intValue=40"))
     private int thaumaturgicbases$levelLimit(int limit) {
-        return (Object) this instanceof TBAnvilMenu menu ? menu.levelLimit() : limit;
+        return (Object) this instanceof TBAnvilMenu menu ? Math.max(limit, menu.levelLimit()) : limit;
     }
 
-    @ModifyConstant(method = "createResultInternal", constant = @Constant(intValue = 39))
+    @ModifyExpressionValue(method = "createResultInternal", at = @At(value = "CONSTANT", args = "intValue=39"))
     private int thaumaturgicbases$renameLimit(int limit) {
-        return (Object) this instanceof TBAnvilMenu menu ? menu.levelLimit() - 1 : limit;
+        return (Object) this instanceof TBAnvilMenu menu ? Math.max(limit, menu.levelLimit() - 1) : limit;
     }
 }

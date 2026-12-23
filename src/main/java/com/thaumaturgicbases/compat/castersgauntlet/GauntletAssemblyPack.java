@@ -55,7 +55,7 @@ public final class GauntletAssemblyPack implements PackResources {
         this.location = location;
     }
 
-    /** Adds the generated pack for this mod. Call from the mod bus only when Caster's Gauntlet is loaded. */
+    /** Adds the built-in pack for this mod. Call from the mod bus only when Caster's Gauntlet is loaded. */
     public static void addPackFinder(AddPackFindersEvent event, String modid) {
         if (event.getPackType() != PackType.SERVER_DATA) {
             return;

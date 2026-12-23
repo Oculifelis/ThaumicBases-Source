@@ -96,10 +96,22 @@
           "texture": "#bowl"
         },
         "up": {
-          "texture": "#bowl"
+          "texture": "#bowl",
+          "uv": [
+            2,
+            0,
+            14,
+            7
+          ]
         },
         "down": {
-          "texture": "#bowl"
+          "texture": "#bowl",
+          "uv": [
+            2,
+            0,
+            14,
+            7
+          ]
         }
       }
     },
