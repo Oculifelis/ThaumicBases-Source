@@ -22,7 +22,7 @@ abstract class SmithingMenuMixin extends ItemCombinerMenu {
         super(type, id, inventory, access, slots);
     }
 
-    @Inject(method = "onTake", at = @At("HEAD"))
+    @Inject(method = "onTake", at = @At("HEAD"), require = 0)
     private void thaumaturgicbases$returnFrame(Player player, ItemStack taken, CallbackInfo ci) {
         ItemStack gun = getSlot(SmithingMenu.BASE_SLOT).getItem();
         if (player.level().isClientSide() || !(gun.getItem() instanceof RevolverItem)

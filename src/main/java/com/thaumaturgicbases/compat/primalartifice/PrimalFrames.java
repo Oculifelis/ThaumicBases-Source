@@ -52,7 +52,7 @@ public final class PrimalFrames {
     }
 
     private static void addPacks(AddPackFindersEvent event) {
-        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumic Bases: Primal Artifice"),
+        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumaturgic Bases: Primal Artifice"),
                 PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 

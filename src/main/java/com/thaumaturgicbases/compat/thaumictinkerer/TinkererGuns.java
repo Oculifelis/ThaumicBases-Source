@@ -55,7 +55,7 @@ public final class TinkererGuns {
     }
 
     private static void addPacks(AddPackFindersEvent event) {
-        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumic Bases: Thaumic Tinkerer"),
+        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumaturgic Bases: Thaumic Tinkerer"),
                 PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 

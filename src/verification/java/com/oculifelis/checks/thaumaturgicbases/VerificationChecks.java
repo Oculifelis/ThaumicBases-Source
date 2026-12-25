@@ -82,6 +82,7 @@ public final class VerificationChecks {
         GunSetChecks.register(bus);
         IaaChecks.register(bus);
         GroupChecks.register(bus);
+        FaultChecks.register(bus);
     }
 
     private static void registerTests(RegisterGameTestsEvent event) {

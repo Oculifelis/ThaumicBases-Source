@@ -16,9 +16,13 @@ import net.minecraft.world.phys.Vec3;
 public class AvoidFireBowlGoal extends Goal {
     private static final double NEAR_SPEED = 1.5;
     private static final double FAR_SPEED = 1.25;
+    private static final int SCARE_TICKS = 100;
+    private static final int LOOK_TICKS = 20;
     private final PathfinderMob mob;
     private BlockPos fire = BlockPos.ZERO;
-    private int scareTimer;
+    /** Game times: how long the scare lasts, and when to look for a way out again after a failed or finished run. */
+    private long scaredUntil;
+    private long nextLook;
     private Path path;
 
     public AvoidFireBowlGoal(PathfinderMob mob) {
@@ -31,7 +35,7 @@ public class AvoidFireBowlGoal extends Goal {
         for (WrappedGoal wrapped : mob.goalSelector.getAvailableGoals()) {
             if (wrapped.getGoal() instanceof AvoidFireBowlGoal goal) {
                 goal.fire = fire;
-                goal.scareTimer = 100;
+                goal.scaredUntil = mob.level().getGameTime() + SCARE_TICKS;
                 return;
             }
         }
@@ -39,7 +43,9 @@ public class AvoidFireBowlGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (scareTimer <= 0) return false;
+        long now = mob.level().getGameTime();
+        if (now >= scaredUntil || now < nextLook) return false;
+        nextLook = now + LOOK_TICKS;
         Vec3 away = DefaultRandomPos.getPosAway(mob, 16, 10, Vec3.atBottomCenterOf(fire));
         if (away == null) return false;
         path = mob.getNavigation().createPath(away.x, away.y, away.z, 0);
@@ -48,7 +54,7 @@ public class AvoidFireBowlGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return !mob.getNavigation().isDone() && scareTimer > 0;
+        return !mob.getNavigation().isDone() && mob.level().getGameTime() < scaredUntil;
     }
 
     @Override
@@ -58,7 +64,6 @@ public class AvoidFireBowlGoal extends Goal {
 
     @Override
     public void tick() {
-        --scareTimer;
         mob.getNavigation().setSpeedModifier(mob.distanceToSqr(Vec3.atBottomCenterOf(fire)) < 49.0 ? NEAR_SPEED : FAR_SPEED);
     }
 

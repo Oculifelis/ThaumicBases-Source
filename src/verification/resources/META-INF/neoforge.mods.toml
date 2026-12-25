@@ -5,7 +5,7 @@ license="CC0-1.0"
 [[mods]]
 modId="thaumaturgicbases_checks"
 version="1.0"
-displayName="ThaumicBases development checks"
+displayName="Thaumaturgic Bases development checks"
 authors="Oculifelis"
 
 [[dependencies.thaumaturgicbases_checks]]

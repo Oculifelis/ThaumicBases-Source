@@ -46,6 +46,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import net.neoforged.neoforge.event.GrindstoneEvent;
 
 /**
  * TB ItemRevolver. Right-click fires a bullet while the cylinder holds shots. An empty one reloads from the jars kept in
@@ -356,7 +359,7 @@ public class RevolverItem extends Item {
      */
     public static InteractionResult releaseCharged(net.minecraft.world.level.Level level, Player player, InteractionHand hand, int held) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!(stack.getItem() instanceof RevolverItem) || !(level instanceof ServerLevel)) return InteractionResult.PASS;
+        if (!(stack.getItem() instanceof RevolverItem) || !(level instanceof ServerLevel) || player.isSpectator()) return InteractionResult.PASS;
         Optional<RevolverUpgrade.Capacitor> cap = rf(stack, level.registryAccess()).flatMap(RevolverUpgrade.Rf::capacitor);
         if (cap.isEmpty() || stack.getOrDefault(TBRevolver.SHOTS.get(), 0) <= 0) return fire(level, player, hand);
         float charge = Math.min(1.0F, Math.max(0, held) / (float) cap.get().chargeTicks());
@@ -377,7 +380,7 @@ public class RevolverItem extends Item {
     /** {@link #fire(net.minecraft.world.level.Level, Player, InteractionHand)}, the shot's damage multiplied by {@code boost}. */
     public static InteractionResult fire(net.minecraft.world.level.Level level, Player player, InteractionHand hand, float boost) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!(stack.getItem() instanceof RevolverItem)) return InteractionResult.PASS;
+        if (!(stack.getItem() instanceof RevolverItem) || player.isSpectator()) return InteractionResult.PASS;
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         int shots = stack.getOrDefault(TBRevolver.SHOTS.get(), 0);
         GunCooldown.start(stack, level, frame(stack, level.registryAccess()).delay());
@@ -406,7 +409,7 @@ public class RevolverItem extends Item {
         }
         frame(stack, level.registryAccess()).special().echo().ifPresent(e -> EchoShots.queue(server, player, stack, e.delay()));
         stack.set(TBRevolver.SHOTS.get(), Math.max(0, shots - 1));
-        stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+        wear(stack, 1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), TBRevolver.SHOT.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         return InteractionResult.SUCCESS;
     }
@@ -538,7 +541,49 @@ public class RevolverItem extends Item {
 
     @Override
     public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        stack.hurtAndBreak(2, attacker, EquipmentSlot.MAINHAND);
+        wear(stack, 2, attacker, EquipmentSlot.MAINHAND);
+    }
+
+    /** Wears the gun. When that breaks it, its jars and frame go back to the one holding it. */
+    private static void wear(ItemStack stack, int amount, LivingEntity holder, EquipmentSlot slot) {
+        ItemStack before = stack.copy();
+        stack.hurtAndBreak(amount, holder, slot);
+        if (!stack.isEmpty() || !(holder.level() instanceof ServerLevel server)) return;
+        List<ItemStack> parts = new ArrayList<>(jars(before));
+        parts.add(frameItem(before, server.registryAccess()));
+        for (ItemStack part : parts) {
+            if (part.isEmpty()) continue;
+            if (holder instanceof Player player) player.getInventory().placeItemBackInInventory(part);
+            else holder.spawnAtLocation(server, part);
+        }
+    }
+
+    /** Whether a gun carries jars, a frame or upgrades, which would be lost if it were used up to repair another. */
+    public static boolean fitted(ItemStack stack) {
+        if (!(stack.getItem() instanceof RevolverItem)) return false;
+        for (ItemStack jar : jars(stack)) if (!jar.isEmpty()) return true;
+        for (var slot : TBRevolver.SLOT_COMPONENTS.values()) {
+            Level level = stack.get(slot.get());
+            if (level != null && !level.empty()) return true;
+        }
+        return false;
+    }
+
+    /** Two guns make one better gun in the crafting grid only while neither is fitted out. */
+    @Override
+    public boolean isCombineRepairable(ItemStack stack) {
+        return super.isCombineRepairable(stack) && !fitted(stack);
+    }
+
+    /** The same at the grindstone and the anvil, where one gun is used up on the other. */
+    static void registerRepairGuards() {
+        NeoForge.EVENT_BUS.addListener((GrindstoneEvent.OnPlaceItem event) -> {
+            if (event.getTopItem().getItem() instanceof RevolverItem && event.getBottomItem().getItem() instanceof RevolverItem
+                    && (fitted(event.getTopItem()) || fitted(event.getBottomItem()))) event.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener((AnvilUpdateEvent event) -> {
+            if (event.getLeft().getItem() instanceof RevolverItem && fitted(event.getRight())) event.setCanceled(true);
+        });
     }
 
     @Override

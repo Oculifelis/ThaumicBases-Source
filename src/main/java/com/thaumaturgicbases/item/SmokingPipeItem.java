@@ -75,7 +75,7 @@ public class SmokingPipeItem extends Item {
         }
         ItemStack tobacco = player.getInventory().getItem(slot);
         TobaccoEffect effect = tobacco.typeHolder().getData(TBDataMaps.TOBACCO);
-        tobacco.shrink(1);
+        if (!player.hasInfiniteMaterials()) tobacco.shrink(1);
         if (effect != null && player instanceof ServerPlayer sp && effect.smoke(sp, wood)) {
             player.onEquippedItemBroken(stack.getItem(), user.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             return ItemStack.EMPTY;

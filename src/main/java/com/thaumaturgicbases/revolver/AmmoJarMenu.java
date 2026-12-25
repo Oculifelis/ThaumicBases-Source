@@ -32,6 +32,8 @@ public class AmmoJarMenu extends AbstractContainerMenu {
     };
     /** Set once the jars are read in, and only on the server: from then on every change is written to the revolver. */
     private boolean saving;
+    /** The gun's jars as this screen last read or wrote them. */
+    private ItemContainerContents seen = ItemContainerContents.EMPTY;
 
     public AmmoJarMenu(int id, Inventory inventory, int revolverSlot) {
         super(TBRevolver.AMMO_JAR_MENU.get(), id);
@@ -41,9 +43,7 @@ public class AmmoJarMenu extends AbstractContainerMenu {
         Player player = inventory.player;
         HolderLookup.Provider registries = player.registryAccess();
         if (!player.level().isClientSide()) {
-            NonNullList<ItemStack> held = RevolverItem.jars(revolver());
-            for (int i = 0; i < held.size(); i++) jars.setItem(i, held.get(i));
-            saving = true;
+            load();
         }
         for (int i = 0; i < TBRevolver.JAR_SLOTS; i++) {
             addSlot(new Slot(jars, i, FIRST_X + i * SPACING, JAR_Y) {
@@ -100,13 +100,38 @@ public class AmmoJarMenu extends AbstractContainerMenu {
     private void save() {
         ItemStack revolver = revolver();
         if (saving && stillValid(inventory.player)) {
-            revolver.set(TBRevolver.JAR_CONTENTS.get(), ItemContainerContents.fromItems(jars.getItems()));
+            seen = ItemContainerContents.fromItems(jars.getItems());
+            revolver.set(TBRevolver.JAR_CONTENTS.get(), seen);
         }
+    }
+
+    private void load() {
+        saving = false;
+        NonNullList<ItemStack> held = RevolverItem.jars(revolver());
+        for (int i = 0; i < held.size(); i++) jars.setItem(i, held.get(i));
+        seen = contents();
+        saving = true;
+    }
+
+    private ItemContainerContents contents() {
+        return revolver().getOrDefault(TBRevolver.JAR_CONTENTS.get(), ItemContainerContents.EMPTY);
+    }
+
+    /** Reads the jars in again when the gun changed them itself: a reload or a kill refund while the screen is open. */
+    private void refresh() {
+        if (saving && stillValid(inventory.player) && !contents().equals(seen)) load();
+    }
+
+    @Override
+    public void broadcastChanges() {
+        refresh();
+        super.broadcastChanges();
     }
 
     @Override
     public void clicked(int slot, int button, ContainerInput input, Player player) {
         if (input == ContainerInput.SWAP && button == revolverSlot) return;
+        refresh();
         super.clicked(slot, button, input, player);
     }
 

@@ -45,11 +45,14 @@ public final class TBBloodyMess {
             21, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, REPAIRS_BLOODY_ROBES, ASSET_BLOODY);
 
     public static final DeferredItem<VisGearArmorItem> BLOODY_CHEST = TBRegistry.item("bloody_chestplate", VisGearArmorItem::new,
-            p -> robe(p, ArmorType.CHESTPLATE, "bloody_chestplate_health", Attributes.MAX_HEALTH, 0.2, EquipmentSlotGroup.CHEST));
+            p -> robe(p, ArmorType.CHESTPLATE, "bloody_chestplate_health", Attributes.MAX_HEALTH, 0.2,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlotGroup.CHEST));
     public static final DeferredItem<VisGearArmorItem> BLOODY_LEGS = TBRegistry.item("bloody_leggings", VisGearArmorItem::new,
-            p -> robe(p, ArmorType.LEGGINGS, "bloody_leggings_knockback", Attributes.KNOCKBACK_RESISTANCE, 0.5, EquipmentSlotGroup.LEGS));
+            p -> robe(p, ArmorType.LEGGINGS, "bloody_leggings_knockback", Attributes.KNOCKBACK_RESISTANCE, 0.5,
+                    AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.LEGS));
     public static final DeferredItem<VisGearArmorItem> BLOODY_BOOTS = TBRegistry.item("bloody_boots", VisGearArmorItem::new,
-            p -> robe(p, ArmorType.BOOTS, "bloody_boots_speed", Attributes.MOVEMENT_SPEED, 0.1, EquipmentSlotGroup.FEET));
+            p -> robe(p, ArmorType.BOOTS, "bloody_boots_speed", Attributes.MOVEMENT_SPEED, 0.1,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlotGroup.FEET));
 
     private TBBloodyMess() {
     }
@@ -58,12 +61,13 @@ public final class TBBloodyMess {
         return p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion();
     }
 
-    /** TB ItemBloodyArmor: each piece multiplies one attribute (operation 2 there, ADD_MULTIPLIED_TOTAL here). */
+    /** TB ItemBloodyArmor: each piece raises one attribute (operation 2 there). Knockback resistance is
+     * added, because a player has none to multiply. */
     private static Item.Properties robe(Item.Properties p, ArmorType type, String id,
                                         net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute,
-                                        double amount, EquipmentSlotGroup slot) {
+                                        double amount, AttributeModifier.Operation operation, EquipmentSlotGroup slot) {
         return p.humanoidArmor(ARMOR_BLOODY, type).rarity(Rarity.UNCOMMON).attributes(ARMOR_BLOODY.createAttributes(type)
-                .withModifierAdded(attribute, new AttributeModifier(ThaumaturgicBases.id(id), amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), slot));
+                .withModifierAdded(attribute, new AttributeModifier(ThaumaturgicBases.id(id), amount, operation), slot));
     }
 
     static void init() {

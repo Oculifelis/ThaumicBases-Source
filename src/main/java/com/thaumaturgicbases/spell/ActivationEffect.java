@@ -15,12 +15,15 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.CommonHooks;
 
 /**
  * TB FociActivation (remote access): sneak-cast at a block to remember it on the caster (the
@@ -74,7 +77,14 @@ public final class ActivationEffect extends AbstractEffectBehavior {
         if (!level.isLoaded(pos)) return;
         BlockState state = level.getBlockState(pos);
         if (state.isAir()) return;
-        state.useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        if (!level.mayInteract(player, pos)) return;
+        InteractionHand hand = caster == player.getMainHandItem() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+        var click = CommonHooks.onRightClickBlock(player, hand, pos, hit);
+        if (click.isCanceled() || click.getUseBlock().isFalse()) return;
+        AbstractContainerMenu before = player.containerMenu;
+        state.useWithoutItem(level, player, hit);
+        if (player.containerMenu != before) RemoteMenu.opened(player, pos, max);
         level.sendParticles(ParticleTypes.PORTAL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0.3);
     }
 }
