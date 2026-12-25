@@ -156,6 +156,16 @@ public class DeconstructorBlockEntity extends BlockEntity {
         return aspect;
     }
 
+    /** Broken: the crystal blocks fitted to it drop. */
+    void dropCrystals(Level level, BlockPos pos) {
+        for (int i = 0; i < 6; ++i) {
+            if ((crystals & 1 << i) != 0 && com.thaumaturgicbases.TBConfig.enabled(com.thaumaturgicbases.TBConfig.Feature.CRYSTAL_BLOCKS)) {
+                Block.popResource(level, pos, new ItemStack(TBRegistry.CRYSTAL_BLOCKS.get(TBRegistry.CRYSTALS.get(i)).asItem()));
+            }
+        }
+        crystals = 0;
+    }
+
     @Override
     protected void saveAdditional(CompoundTag out, HolderLookup.Provider registries) {
         super.saveAdditional(out, registries);

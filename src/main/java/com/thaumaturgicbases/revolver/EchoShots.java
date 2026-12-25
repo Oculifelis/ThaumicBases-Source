@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
@@ -28,6 +29,7 @@ public final class EchoShots {
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener(EchoShots::tick);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> WAITING.clear());
     }
 
     static void queue(ServerLevel level, Player shooter, ItemStack revolver, int delay) {

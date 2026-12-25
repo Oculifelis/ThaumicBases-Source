@@ -1,5 +1,6 @@
 package com.thaumaturgicbases.block;
 
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.LevelAccessor;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -85,6 +86,11 @@ public class CryingObeliskBlock extends Block {
         return obeliskBase(level, pos) != null;
     }
 
+    /** Room to stand in: nothing solid, and no lava, fire or anything else that hurts. */
+    private static boolean free(EntityType<?> type, BlockState state) {
+        return !state.blocksMotion() && !state.getFluidState().is(FluidTags.LAVA) && !type.isBlockDangerous(state);
+    }
+
     @Override
     public Optional<ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState state, EntityType<?> type, LevelReader level, BlockPos pos, float yaw) {
         if (obeliskBase(level, pos) == null) return Optional.empty();
@@ -93,8 +99,8 @@ public class CryingObeliskBlock extends Block {
                 for (int dz = -2; dz <= 2; ++dz) {
                     BlockPos floor = pos.offset(dx, dy, dz);
                     if (level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)
-                            && !level.getBlockState(floor.above()).blocksMotion()
-                            && !level.getBlockState(floor.above(2)).blocksMotion()) {
+                            && !type.isBlockDangerous(level.getBlockState(floor))
+                            && free(type, level.getBlockState(floor.above())) && free(type, level.getBlockState(floor.above(2)))) {
                         return Optional.of(new ServerPlayer.RespawnPosAngle(Vec3.atBottomCenterOf(floor.above()), yaw));
                     }
                 }

@@ -86,6 +86,14 @@ public class DeconstructorBlock extends BaseEntityBlock {
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide() && level.getBlockEntity(pos) instanceof DeconstructorBlockEntity d) {
+            d.dropCrystals(level, pos);
+        }
+        super.onRemove(state, level, pos, newState, moved);
+    }
+
     // 1.21.1 BaseEntityBlock defaults to INVISIBLE; the block model must draw.
     @Override
     protected RenderShape getRenderShape(BlockState state) {

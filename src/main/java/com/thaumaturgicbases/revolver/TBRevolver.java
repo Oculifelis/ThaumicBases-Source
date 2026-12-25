@@ -169,6 +169,7 @@ public final class TBRevolver {
         SOUNDS.register(bus);
         MENUS.register(bus);
         EchoShots.register();
+        RevolverItem.registerRepairGuards();
         bus.addListener(DataPackRegistryEvent.NewRegistry.class,
                 e -> e.dataPackRegistry(RevolverUpgrade.REGISTRY_KEY, RevolverUpgrade.CODEC, RevolverUpgrade.CODEC));
     }

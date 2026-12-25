@@ -60,7 +60,7 @@ final class IaaHooks implements GunHooks.Hooks {
     }
 
     private static void addPacks(AddPackFindersEvent event) {
-        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumic Bases: Iron's Arms 'n' Artifice"),
+        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumaturgic Bases: Iron's Arms 'n' Artifice"),
                 PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 

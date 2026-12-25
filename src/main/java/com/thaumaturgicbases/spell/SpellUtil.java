@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -21,6 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.CommonHooks;
 
 /** Helpers shared by the TB spell effects. */
 final class SpellUtil {
@@ -78,6 +80,17 @@ final class SpellUtil {
             return true;
         }
         return CasterManager.consumeVisFromInventory(player, vis);
+    }
+
+    /**
+     * Whether the caster may change the block at {@code pos}: not under spawn protection, and no other mod (a land claim)
+     * cancels the break event for it. A caster that is no player is not held back.
+     */
+    static boolean mayChange(CastContext ctx, BlockPos pos) {
+        if (!(ctx.caster() instanceof Player player)) return true;
+        if (!ctx.level().mayInteract(player, pos)) return false;
+        return !(player instanceof ServerPlayer sp) || !CommonHooks.fireBlockBreak(ctx.level(), sp.gameMode.getGameModeForPlayer(), sp, pos,
+                ctx.level().getBlockState(pos)).isCanceled();
     }
 
     /** Drops one crystallised essentia of an aspect at a block. */

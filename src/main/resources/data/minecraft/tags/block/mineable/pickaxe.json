@@ -1,7 +1,127 @@
 {
   "values": [
     {
+      "id": "thaumaturgicbases:advanced_alchemical_furnace",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:brazier",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:cracked_quicksilver_brick",
+      "required": false
+    },
+    {
       "id": "thaumaturgicbases:crying_obsidian",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_block_air",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_block_earth",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_block_entropy",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_block_fire",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_block_mixed",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_block_order",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_block_tainted",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_block_water",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_lamp_air",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_lamp_earth",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_lamp_entropy",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_lamp_fire",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_lamp_mixed",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_lamp_order",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_lamp_tainted",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_lamp_water",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_slab_air",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_slab_earth",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_slab_entropy",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_slab_fire",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_slab_mixed",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_slab_order",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_slab_tainted",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:crystal_slab_water",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:eldritch_ark",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:eldritch_ark_slab",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:entity_deconstructor",
       "required": false
     },
     {
@@ -9,7 +129,43 @@
       "required": false
     },
     {
+      "id": "thaumaturgicbases:node_linker",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:node_manipulator",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:old_cobblestone",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:overchanter",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:quicksilver_block",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:quicksilver_brick",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:thaumic_anvil",
+      "required": false
+    },
+    {
       "id": "thaumaturgicbases:thaumic_spike",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:thauminite_block",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicbases:void_anvil",
       "required": false
     },
     {

@@ -33,11 +33,14 @@ public final class TBBloodyMess {
     public static final DeferredItem<Item> BLOODY_CLOTH = TBRegistry.item("bloody_cloth", Item::new);
 
     public static final DeferredItem<VisGearArmorItem> BLOODY_CHEST = TBRegistry.item("bloody_chestplate",
-            p -> robe(p, ArmorItem.Type.CHESTPLATE, "bloody_chestplate_health", Attributes.MAX_HEALTH, 0.2, EquipmentSlotGroup.CHEST));
+            p -> robe(p, ArmorItem.Type.CHESTPLATE, "bloody_chestplate_health", Attributes.MAX_HEALTH, 0.2,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlotGroup.CHEST));
     public static final DeferredItem<VisGearArmorItem> BLOODY_LEGS = TBRegistry.item("bloody_leggings",
-            p -> robe(p, ArmorItem.Type.LEGGINGS, "bloody_leggings_knockback", Attributes.KNOCKBACK_RESISTANCE, 0.5, EquipmentSlotGroup.LEGS));
+            p -> robe(p, ArmorItem.Type.LEGGINGS, "bloody_leggings_knockback", Attributes.KNOCKBACK_RESISTANCE, 0.5,
+                    AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.LEGS));
     public static final DeferredItem<VisGearArmorItem> BLOODY_BOOTS = TBRegistry.item("bloody_boots",
-            p -> robe(p, ArmorItem.Type.BOOTS, "bloody_boots_speed", Attributes.MOVEMENT_SPEED, 0.1, EquipmentSlotGroup.FEET));
+            p -> robe(p, ArmorItem.Type.BOOTS, "bloody_boots_speed", Attributes.MOVEMENT_SPEED, 0.1,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlotGroup.FEET));
 
     private TBBloodyMess() {
     }
@@ -49,10 +52,10 @@ public final class TBBloodyMess {
     /** TB ItemBloodyArmor: each piece multiplies one attribute (operation 2 there, ADD_MULTIPLIED_TOTAL here). */
     private static VisGearArmorItem robe(Item.Properties p, ArmorItem.Type type, String id,
                                          net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute,
-                                         double amount, EquipmentSlotGroup slot) {
+                                         double amount, AttributeModifier.Operation operation, EquipmentSlotGroup slot) {
         return new VisGearArmorItem(TBMaterials.ARMOR_BLOODY, TBMaterials.BLOODY_DURABILITY, type, p.rarity(Rarity.UNCOMMON),
                 new VisGearArmorItem.Extra(attribute,
-                        new AttributeModifier(ThaumaturgicBases.id(id), amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), slot));
+                        new AttributeModifier(ThaumaturgicBases.id(id), amount, operation), slot));
     }
 
     static void init() {

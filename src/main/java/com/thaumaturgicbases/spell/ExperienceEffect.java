@@ -18,8 +18,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Saddleable;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.animal.allay.Allay;
+import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -75,12 +82,13 @@ public final class ExperienceEffect extends AbstractEffectBehavior {
             Optional<LivingEntity> mob = SpellUtil.living(ctx, target, reach);
             if (mob.isPresent()) {
                 LivingEntity eaten = mob.get();
-                if (eaten instanceof Player || eaten.getType().builtInRegistryHolder().is(Tags.EntityTypes.BOSSES)) return;
+                if (!(eaten instanceof Mob prey) || kept(prey) || eaten.getType().builtInRegistryHolder().is(Tags.EntityTypes.BOSSES)) return;
                 float hp = eaten.getHealth();
                 if (!SpellUtil.payExtra(ctx, hp * visPerHealth)) return;
                 ExperienceOrb.award(level, eaten.position(), Math.max(1, Math.round(hp)));
                 level.sendParticles(ParticleTypes.WITCH, eaten.getX(), eaten.getY() + eaten.getBbHeight() / 2, eaten.getZ(), 16,
                         0.3, 0.3, 0.3, 0.0);
+                dropGear(prey);
                 eaten.discard();
                 return;
             }
@@ -91,7 +99,7 @@ public final class ExperienceEffect extends AbstractEffectBehavior {
             BlockState state = level.getBlockState(pos);
             float hardness = state.getDestroySpeed(level, pos);
             if (state.isAir() || hardness <= 0.0F) return;
-            if (ctx.caster() instanceof Player p && !level.mayInteract(p, pos)) return;
+            if (!SpellUtil.mayChange(ctx, pos)) return;
             if (!SpellUtil.payExtra(ctx, hardness * visPerHardness)) return;
             int xp = state.getExpDrop(level, pos, level.getBlockEntity(pos), ctx.caster(), ItemStack.EMPTY);
             if (xp <= 0) xp = potency + 1;
@@ -106,5 +114,17 @@ public final class ExperienceEffect extends AbstractEffectBehavior {
                 }
             }
         });
+    }
+
+    /** Creatures someone owns or loaded with items: the spell leaves them alone. */
+    private static boolean kept(Mob mob) {
+        return mob instanceof TamableAnimal pet && pet.isTame() || mob instanceof AbstractHorse horse && horse.isTamed()
+                || mob instanceof AbstractChestedHorse carrier && carrier.hasChest() || mob instanceof Allay && !mob.getMainHandItem().isEmpty();
+    }
+
+    /** Drops the gear a creature picked up or was given; the spell takes only the creature. */
+    private static void dropGear(Mob mob) {
+        mob.dropPreservedEquipment();
+        if (mob instanceof Saddleable saddled && saddled.isSaddled()) mob.spawnAtLocation(Items.SADDLE);
     }
 }

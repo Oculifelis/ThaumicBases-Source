@@ -85,6 +85,7 @@ public final class FluxScrubEffect extends AbstractEffectBehavior {
             if (left <= 0) break;
             if (!level.getBlockState(pos).is(SCRUBBABLE)) continue;
             BlockPos p = pos.immutable();
+            if (!SpellUtil.mayChange(ctx, p)) continue;
             level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
             left--;
             level.sendParticles(ParticleTypes.WITCH, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0.0);

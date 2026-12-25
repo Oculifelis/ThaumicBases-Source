@@ -18,6 +18,8 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.decoration.BlockAttachedEntity;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.GameMasterBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,6 +39,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.entity.PartEntity;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TB EntityRevolverBullet: a fast, weightless shot (three times an arrow's speed, Speed adds 9% a level) dealing 14
@@ -168,7 +172,7 @@ public class RevolverBullet extends ThrowableProjectile {
     /** A cultist's bullet goes past its own side. */
     @Override
     protected boolean canHitEntity(Entity entity) {
-        if (entity.getId() == skip) return false;
+        if (entity.getId() == skip || entity instanceof PartEntity<?> part && part.getParent().getId() == skip) return false;
         if (getOwner() instanceof EntityCultist && (entity instanceof EntityCultist || entity instanceof EntityCultistPortalLesser
                 || entity instanceof EntityCultistPortalGreater)) return false;
         return super.canHitEntity(entity);
@@ -200,9 +204,16 @@ public class RevolverBullet extends ThrowableProjectile {
 
     @Override
     protected void onHitEntity(EntityHitResult hit) {
-        if (!(level() instanceof ServerLevel server) || !(hit.getEntity() instanceof LivingEntity target)) return;
+        if (!(level() instanceof ServerLevel server)) return;
+        // A many-part creature (the Ender Dragon) is hit on its part; what the hit does is worked out on the whole of it.
+        Entity struck = hit.getEntity();
+        LivingEntity target = living(struck);
+        if (target == null) {
+            hitObject(server, struck);
+            return;
+        }
         if (mobDamage > 0.0F) {
-            boolean hurt = target.hurt(damageSources().thrown(this, getOwner()), mobDamage);
+            boolean hurt = struck.hurt(damageSources().thrown(this, getOwner()), mobDamage);
             discard();
             return;
         }
@@ -232,7 +243,7 @@ public class RevolverBullet extends ThrowableProjectile {
             ItemStack gun = heldGun(owner);
             if (!gun.isEmpty()) gun.set(TBRevolver.TITAN_FAMILY.get(), kind);
         }
-        boolean hurt = target.hurt(source, damage);
+        boolean hurt = struck.hurt(source, damage);
         if (hurt && frame.streakDamage() > 0.0F && owner != null) STREAKS.put(owner, new Streak(target.getId(), hits + 1));
         landed |= hurt;
         if (hurt && frame.burn() > 0.0F) {
@@ -270,6 +281,34 @@ public class RevolverBullet extends ThrowableProjectile {
                 missed();
                 discard();
             }
+        }
+    }
+
+    /** The creature an entity is, or is a part of, or null. */
+    private static @Nullable LivingEntity living(Entity entity) {
+        if (entity instanceof LivingEntity self) return self;
+        return entity instanceof PartEntity<?> part && part.getParent() instanceof LivingEntity whole ? whole : null;
+    }
+
+    /**
+     * A hit on something that is no creature, such as an end crystal: plain damage, with none of the effects on creatures.
+     * The shot flies on through what it cannot hurt, and through pictures, item frames, boats and minecarts.
+     */
+    private void hitObject(ServerLevel server, Entity struck) {
+        if (struck instanceof BlockAttachedEntity || struck instanceof VehicleEntity) return;
+        float damage = mobDamage;
+        if (damage <= 0.0F) {
+            damage = RevolverItem.frame(revolver, server.registryAccess()).damage() * boost * Math.max(0.0F, mods.damage());
+            for (Applied a : RevolverItem.upgrades(revolver, server.registryAccess())) damage *= a.upgrade().finalMultiplier();
+        }
+        if (!struck.hurt(damageSources().thrown(this, getOwner()), damage)) return;
+        landed = true;
+        if (pierce) return;
+        if (pierceLeft > 0) {
+            pierceLeft--;
+            skip = struck.getId();
+        } else {
+            discard();
         }
     }
 
@@ -395,7 +434,7 @@ public class RevolverBullet extends ThrowableProjectile {
         if (state.isAir() || state.getDestroySpeed(server, pos) < 0.0F || state.getBlock() instanceof GameMasterBlock) return false;
         if (!(getOwner() instanceof ServerPlayer player)) return false;
         GameType type = player.gameMode.getGameModeForPlayer();
-        if (player.blockActionRestricted(server, pos, type) || CommonHooks.fireBlockBreak(server, type, player, pos, state).isCanceled()) {
+        if (!server.mayInteract(player, pos) || player.blockActionRestricted(server, pos, type) || CommonHooks.fireBlockBreak(server, type, player, pos, state).isCanceled()) {
             return false;
         }
         return server.destroyBlock(pos, true, player);

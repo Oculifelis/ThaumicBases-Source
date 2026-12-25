@@ -51,7 +51,7 @@ public final class FieldframeFrames {
     }
 
     private static void addPacks(AddPackFindersEvent event) {
-        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumic Bases: Fieldframe Arcana"),
+        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumaturgic Bases: Fieldframe Arcana"),
                 PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 

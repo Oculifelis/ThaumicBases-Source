@@ -29,7 +29,7 @@ public final class GauntletCompat {
     }
 
     private static void addPacks(AddPackFindersEvent event) {
-        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumic Bases: Caster's Gauntlet"),
+        event.addPackFinders(ThaumaturgicBases.id(PACK), event.getPackType(), Component.literal("Thaumaturgic Bases: Caster's Gauntlet"),
                 PackSource.BUILT_IN, true, Pack.Position.TOP);
         if (event.getPackType() == PackType.SERVER_DATA) {
             GauntletAssemblyPack.addPackFinder(event, ThaumaturgicBases.MODID);
